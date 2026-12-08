@@ -1,0 +1,132 @@
+/* Neutral review chrome — intentionally outside both design systems. */
+.vs {
+  position: fixed;
+  left: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 90;
+  font: 500 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.01em;
+  color: #f4f4f5;
+}
+
+.vs__toggle {
+  display: none;
+}
+
+.vs__panel {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(12, 12, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.vs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px 0 8px;
+  border-radius: 999px;
+  color: rgba(244, 244, 245, 0.72);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.vs__item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vs__item.is-active {
+  color: #0b0b0c;
+  background: #f4f4f5;
+}
+
+.vs__item--all {
+  padding: 0 12px;
+}
+
+.vs__code {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.vs__item.is-active .vs__code {
+  background: #0b0b0c;
+  color: #f4f4f5;
+}
+
+.vs__item:focus-visible,
+.vs__toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .vs {
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .vs__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(12, 12, 14, 0.82);
+    color: #f4f4f5;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .vs__toggle-sub {
+    color: rgba(244, 244, 245, 0.55);
+  }
+  .vs__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+  }
+  .vs__panel {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 16px;
+    padding: 6px;
+    min-width: 200px;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .vs--open .vs__panel {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .vs__item {
+    height: 38px;
+    border-radius: 10px;
+  }
+}

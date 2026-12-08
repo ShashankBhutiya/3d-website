@@ -1,0 +1,32 @@
+/* The registration form, embedded inline in each design's Register section.
+   A white card so Tally's dark text reads on any of the (dark) designs. */
+.tally-embed {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.tally-embed__card {
+  overflow: hidden;
+  padding: clamp(14px, 2vw, 26px) clamp(10px, 1.6vw, 20px);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.7);
+}
+
+.tally-embed__card iframe {
+  display: block;
+  width: 100%;
+  min-height: 420px;
+  border: 0;
+}
+
+.tally-embed__alt {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.tally-embed__alt a {
+  color: inherit;
+}

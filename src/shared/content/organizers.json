@@ -1,0 +1,4 @@
+{
+  "_help": "Meet the organizers. Add one object per person to \"people\". Leave empty to show \"Announcing soon\". Fields: name, title (role on the team), linkedin (full URL), photo (optional: image path like /people/asha.jpg, put the file in public/people/; without it a monogram card is shown).",
+  "people": []
+}

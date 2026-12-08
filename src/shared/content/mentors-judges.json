@@ -1,0 +1,4 @@
+{
+  "_help": "Mentors & judges. Add one object per person to \"people\". Leave the list empty to keep the section classified. Fields: name, title (role and company), linkedin (full URL), photo (optional: image path like /people/jane.jpg, put the file in public/people/).",
+  "people": []
+}

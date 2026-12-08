@@ -1,0 +1,110 @@
+/* =============================================================================
+   Policy pages (terms, privacy, refunds, delivery, contact). Built on the
+   guidelines page (rules.css) so legal reading looks like the rest of the site.
+   ========================================================================== */
+
+.cy-policy-hero {
+  padding-bottom: clamp(40px, 7vh, 80px);
+}
+
+.cy-policy-hero__title {
+  margin-top: 26px;
+  max-width: 16ch;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(40px, 6.4vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.cy-policy .cy-lead {
+  max-width: 60ch;
+}
+
+.cy-policy .cy-rules-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.cy-policy-draft {
+  padding: 4px 10px;
+  border: 1px dashed var(--magenta);
+  color: var(--magenta);
+}
+
+.cy-policy-items li {
+  position: relative;
+  padding: 14px 0 14px var(--gutter);
+  border-top: 1px solid var(--line);
+  max-width: calc(64ch + var(--gutter));
+  color: var(--ink-2);
+}
+
+.cy-policy-items li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1.45em;
+  width: 14px;
+  height: 1px;
+  background: var(--cyan);
+}
+
+.cy-policy-prose + .cy-policy-prose,
+.cy-policy-items + .cy-policy-prose {
+  margin-top: 16px;
+}
+
+.cy-policy .cy-rules-docs a:not([class]) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(59, 232, 247, 0.5);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.3s, color 0.3s;
+}
+
+.cy-policy .cy-rules-docs a:not([class]):hover {
+  color: var(--cyan);
+  text-decoration-color: var(--cyan);
+}
+
+.cy-policy-card dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 32px;
+  margin-top: 26px;
+}
+
+.cy-policy-card dd {
+  margin-top: 8px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.cy-policy-card dd a {
+  color: var(--ink);
+}
+
+.cy-policy-card dd.is-missing {
+  color: var(--magenta);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cy-policy-end p {
+  max-width: 24ch;
+}
+
+@media (max-width: 720px) {
+  .cy-policy-items li {
+    padding-left: 28px;
+  }
+  .cy-policy-card dl {
+    grid-template-columns: 1fr;
+  }
+}

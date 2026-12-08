@@ -1,0 +1,10 @@
+node_modules
+dist
+data/registrations.json
+.claude/
+*.log
+
+.vercel
+tsconfig.tsbuildinfo
+.env*
+/Codex Image *.png

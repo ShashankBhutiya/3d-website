@@ -1,0 +1,132 @@
+/* Home-page loader: ζ(½ + it). Lives outside .cy, so colours are literals (the city's night,
+   cyan and builder-warm). No text-transform anywhere: uppercase would turn ζ into Ζ and t into T. */
+.zl {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 16px 0 max(16px, env(safe-area-inset-bottom));
+  background: #06071a;
+  transition: opacity 1.1s ease 0.2s, visibility 0s linear 1.3s;
+}
+
+.zl.is-ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.zl__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The base frame of the curve is 5.6 × 5 world units, hence the 1.12 ratio. The height term leaves
+   room for the readout and the button on short (landscape phone) screens. */
+.zl__stage {
+  width: min(100vw - 32px, 66svh * 1.12, (100svh - 150px) * 1.12, 760px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the readout must never widen the stage */
+  gap: 14px;
+  container-type: inline-size;
+}
+
+.zl__curve {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12;
+}
+
+.zl__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.zl__meta {
+  display: flex;
+  flex-wrap: wrap; /* a long readout pushes the caption onto its own line rather than off-screen */
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0 16px;
+  font: 12px/1.4 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.18em;
+  color: #8a95c8;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.zl__readout {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@container (max-width: 420px) {
+  .zl__meta {
+    padding: 0 4px;
+    letter-spacing: 0.08em;
+  }
+}
+
+.zl__caption {
+  margin-left: auto;
+  letter-spacing: 0.08em;
+  color: #b9c2ec;
+}
+
+/* "keep watching ∞" / "enter the city →": quiet until hovered; the loader stays the spiral's. */
+.zl__action {
+  flex: none;
+  padding: 11px 20px;
+  border: 1px solid rgba(59, 232, 247, 0.32);
+  border-radius: 999px;
+  background: rgba(6, 7, 26, 0.6);
+  font: 12px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  color: #cfeefa;
+  cursor: pointer;
+  white-space: nowrap;
+  animation: zl-in 0.8s ease 1.2s both;
+  transition: border-color 0.3s, box-shadow 0.3s, color 0.3s;
+}
+
+.zl.is-watching .zl__action {
+  animation-delay: 0s;
+}
+
+.zl__action:hover,
+.zl__action:focus-visible {
+  border-color: rgba(59, 232, 247, 0.8);
+  box-shadow: 0 0 24px rgba(59, 232, 247, 0.25);
+  color: #fff;
+  outline: none;
+}
+
+@keyframes zl-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* Kept in the layout when not offered, so the spiral never jumps as the button comes and goes. */
+.zl__action.is-hidden {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zl__action {
+    animation: none;
+  }
+}

@@ -1,0 +1,342 @@
+/* =============================================================================
+   /travel — Travel together. Built on the guidelines page (rules.css) and the
+   city tokens (.cy). Cool palette throughout; warm stays on Register.
+   ========================================================================== */
+
+/* ---------- Hero ---------------------------------------------------------- */
+.cy-travel-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+}
+
+.cy-travel-hero__title {
+  font-size: clamp(44px, 5.6vw, 100px);
+  text-wrap: balance;
+}
+
+.cy-travel-hero__actions {
+  margin-top: 32px;
+}
+
+.cy-travel-hero__actions .cy-btn {
+  text-decoration: none;
+}
+
+/* ---------- Route map ----------------------------------------------------- */
+.cy-travel-map {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  justify-self: end;
+  aspect-ratio: 1;
+  overflow: visible;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+
+.cy-travel-map__ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 2 7;
+}
+
+.cy-travel-map__route {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-opacity: 0.42;
+  stroke-width: 1.2;
+}
+
+.cy-travel-map__route.is-violet {
+  stroke: var(--violet);
+  stroke-opacity: 0.6;
+}
+
+.cy-travel-map__flow {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 9.99;
+}
+
+.cy-travel-map__origin {
+  fill: var(--night);
+  stroke: var(--cyan);
+  stroke-opacity: 0.7;
+  stroke-width: 1.2;
+}
+
+.cy-travel-map__hub {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 8px rgba(59, 232, 247, 0.9));
+}
+
+.cy-travel-map__pulse {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+/* A night-coloured halo keeps the label readable where routes pass behind it. */
+.cy-travel-map__name,
+.cy-travel-map__coords {
+  paint-order: stroke;
+  stroke: var(--night);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.cy-travel-map__name {
+  font-family: var(--f-display);
+  font-size: 22px;
+  fill: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.cy-travel-map__coords {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  fill: var(--dim);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cy-travel-map__route {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: cy-travel-draw 1.8s var(--ease) forwards;
+    animation-delay: calc(0.3s + var(--i) * 0.09s);
+  }
+  .cy-travel-map__flow {
+    opacity: 0;
+    animation:
+      cy-travel-show 0.6s ease forwards calc(1.4s + var(--i) * 0.09s),
+      cy-travel-flow calc(2.6s + var(--i) * 0.23s) linear infinite;
+  }
+  .cy-travel-map__origin {
+    opacity: 0;
+    animation: cy-travel-show 0.5s ease forwards calc(0.2s + var(--i) * 0.09s);
+  }
+  .cy-travel-map__pulse {
+    animation: cy-travel-pulse 2.8s var(--ease) infinite 1.8s;
+  }
+}
+
+@keyframes cy-travel-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cy-travel-show {
+  to {
+    opacity: 1;
+  }
+}
+
+/* One pattern length (10 of 100) per loop, so the dots travel toward Indore without a jump. */
+@keyframes cy-travel-flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@keyframes cy-travel-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.2);
+  }
+}
+
+/* ---------- How it works + sign-up ----------------------------------------- */
+.cy-travel-signup {
+  padding: clamp(72px, 12vh, 140px) 0 0;
+}
+
+.cy-travel-signup__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 110px);
+}
+
+.cy-travel-steps {
+  margin-top: clamp(32px, 5vh, 52px);
+  border-top: 1px solid var(--line-2);
+}
+
+.cy-travel-steps li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  padding: 24px 0 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cy-travel-steps__no {
+  padding-top: 7px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+}
+
+.cy-travel-steps h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.1;
+}
+
+.cy-travel-steps p {
+  margin-top: 8px;
+  max-width: 44ch;
+  color: var(--ink-2);
+}
+
+.cy-travel-bonus {
+  margin-top: 28px;
+  padding: 14px 18px;
+  border: 1px solid rgba(59, 232, 247, 0.5);
+  background: rgba(59, 232, 247, 0.07);
+  color: var(--ink);
+}
+
+/* The Tally form, on a white card like the registration popup (Tally's text is dark). */
+.cy-travel-form__card {
+  overflow: hidden;
+  padding: clamp(14px, 2vw, 26px) clamp(10px, 1.6vw, 20px);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.7);
+}
+
+.cy-travel-form__card iframe {
+  display: block;
+  width: 100%;
+  min-height: 420px;
+  border: 0;
+}
+
+.cy-travel-form__done {
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border: 1px solid rgba(59, 232, 247, 0.5);
+  background: rgba(59, 232, 247, 0.07);
+  color: var(--ink);
+}
+
+.cy-travel-form__alt {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.cy-travel-form__alt a {
+  color: var(--ink);
+}
+
+.cy-travel-soon__title {
+  margin-top: 22px;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.05;
+}
+
+.cy-travel-soon__body {
+  margin: 14px 0 28px;
+  max-width: 46ch;
+  color: var(--ink-2);
+}
+
+.cy-travel-soon .cy-btn {
+  text-decoration: none;
+}
+
+.cy-travel-soon__fine {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.cy-travel-soon__fine a {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Good to know --------------------------------------------------- */
+.cy-travel-know {
+  padding-top: clamp(96px, 15vh, 180px);
+}
+
+.cy-travel-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 96px);
+  margin-top: clamp(32px, 5vh, 52px);
+}
+
+.cy-travel-facts li {
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--line);
+}
+
+.cy-travel-facts h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1.15;
+}
+
+.cy-travel-facts p {
+  margin-top: 10px;
+  max-width: 52ch;
+  color: var(--ink-2);
+}
+
+/* ---------- Responsive ------------------------------------------------------ */
+/* Side by side, the sign-up stays in view while the steps are read. */
+@media (min-width: 921px) {
+  .cy-travel-signup__grid > :last-child {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+@media (max-width: 920px) {
+  .cy-travel-hero__grid,
+  .cy-travel-signup__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cy-travel-map {
+    max-width: 420px;
+    justify-self: center;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  .cy-travel-hero__title {
+    font-size: clamp(38px, 11vw, 64px);
+  }
+  .cy-travel-map {
+    max-width: 340px;
+  }
+  .cy-travel-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cy-travel-steps li {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+}

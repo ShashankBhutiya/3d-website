@@ -1,0 +1,503 @@
+/* =============================================================================
+   Guidelines & Code of Conduct — a reading page in the city's design system.
+   Builds on city.css tokens (.cy). Cool palette for the text; warm stays on Register.
+   ========================================================================== */
+
+.cy-rules [id] {
+  scroll-margin-top: 104px;
+}
+
+/* Jumps move focus to the target section; the scroll shows where you are, so no box around it. */
+.cy-rules [tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* ---------- Bar ----------------------------------------------------------- */
+.cy-rules-bar__back {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dim);
+  transition: color 0.3s;
+}
+
+.cy-rules-bar__back:hover {
+  color: var(--ink);
+}
+
+.cy-rules-bar__cta {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 11px;
+}
+
+/* ---------- Hero ---------------------------------------------------------- */
+.cy-rules-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(140px, 22vh, 230px) 0 clamp(64px, 10vh, 120px);
+}
+
+.cy-rules-hero__sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 86%, transparent 100%);
+}
+
+/* The moon would sit behind the headline; the skyline and the builder stay. */
+.cy-rules-hero__sky circle {
+  display: none;
+}
+
+.cy-rules-hero__title {
+  display: grid;
+  margin-top: 26px;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(52px, 9vw, 148px);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  /* Room for the descender of "Play" above the lead. */
+  padding-bottom: 0.14em;
+}
+
+.cy-rules-hero__outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cyan);
+}
+
+.cy-rules-hero__meta {
+  margin-top: 22px;
+}
+
+.cy-rules-doors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1100px;
+  margin-top: clamp(40px, 7vh, 72px);
+  border-top: 1px solid var(--line-2);
+}
+
+.cy-rules-door {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "code title arrow"
+    "code desc arrow";
+  column-gap: 20px;
+  row-gap: 6px;
+  padding: 26px 28px 28px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(6, 7, 26, 0.55), rgba(6, 7, 26, 0));
+}
+
+.cy-rules-door + .cy-rules-door {
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+}
+
+.cy-rules-door::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+
+.cy-rules-door:hover::after,
+.cy-rules-door:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.cy-rules-door__code {
+  grid-area: code;
+  padding-top: 9px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+}
+
+.cy-rules-door__title {
+  grid-area: title;
+  font-family: var(--f-display);
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.05;
+}
+
+.cy-rules-door__desc {
+  grid-area: desc;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.cy-rules-door .cy-arrow {
+  grid-area: arrow;
+  align-self: center;
+  color: var(--cyan);
+}
+
+.cy-rules-door:hover .cy-arrow {
+  transform: translateX(6px);
+}
+
+/* ---------- Body: sticky index + documents --------------------------------- */
+.cy-rules-body {
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 110px);
+  align-items: start;
+  padding-top: clamp(56px, 9vh, 100px);
+}
+
+.cy-rules-toc {
+  position: sticky;
+  top: 110px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+
+.cy-rules-toc .cy-label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.cy-rules-toc ul + .cy-label {
+  margin-top: 34px;
+}
+
+.cy-rules-toc ul {
+  border-left: 1px solid var(--line);
+}
+
+.cy-rules-toc a {
+  display: flex;
+  gap: 12px;
+  margin-left: -1px;
+  padding: 7px 0 7px 16px;
+  border-left: 2px solid transparent;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--dim);
+  text-decoration: none;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.cy-rules-toc a span {
+  flex: none;
+  padding-top: 2px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.cy-rules-toc a:hover {
+  color: var(--ink);
+}
+
+.cy-rules-toc a.is-active {
+  color: var(--ink);
+  border-left-color: var(--cyan);
+}
+
+.cy-rules-docs {
+  max-width: 860px;
+}
+
+.cy-rules-doc + .cy-rules-doc {
+  margin-top: clamp(96px, 15vh, 170px);
+}
+
+.cy-rules-doc__head {
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.cy-rules-doc__code {
+  display: block;
+  font-family: var(--f-display);
+  font-size: clamp(64px, 8vw, 120px);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(59, 232, 247, 0.55);
+}
+
+.cy-rules-doc__head .cy-h2 {
+  margin-top: 20px;
+}
+
+/* ---------- Groups and lists ------------------------------------------------ */
+.cy-rules {
+  --gutter: 56px;
+}
+
+.cy-rules-group {
+  padding-top: clamp(44px, 6vh, 64px);
+}
+
+.cy-rules-group__title {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  align-items: baseline;
+  margin-bottom: 18px;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.1;
+}
+
+.cy-rules-group__title .cy-label {
+  color: var(--cyan);
+}
+
+.cy-rules-list li,
+.cy-rules-nots li,
+.cy-rules-steps li {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cy-rules-list__num,
+.cy-rules-steps li::before {
+  padding-top: 4px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+.cy-rules-list h4 {
+  font-family: var(--f-body);
+  font-size: clamp(17px, 1.25vw, 19px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cy-rules-list p {
+  margin-top: 6px;
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+
+.cy-rules-nots li {
+  padding: 15px 0;
+}
+
+.cy-rules-nots li::before {
+  content: "×";
+  font-family: var(--f-mono);
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--magenta);
+}
+
+.cy-rules-steps {
+  counter-reset: step;
+}
+
+.cy-rules-steps li {
+  counter-increment: step;
+  padding: 15px 0;
+  color: var(--ink-2);
+}
+
+.cy-rules-steps li::before {
+  content: counter(step, decimal-leading-zero);
+}
+
+.cy-rules-prose {
+  max-width: 64ch;
+  padding-left: var(--gutter);
+  color: var(--ink-2);
+}
+
+/* ---------- Code of conduct specifics --------------------------------------- */
+.cy-rules-pledge {
+  margin: 44px 0 0;
+  padding-left: clamp(20px, 2.4vw, 32px);
+  border-left: 2px solid var(--cyan);
+  border-image: linear-gradient(180deg, var(--cyan), var(--violet)) 1;
+}
+
+.cy-rules-pledge p {
+  font-family: var(--f-display);
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.cy-rules-commit {
+  max-width: 64ch;
+  margin-top: 26px;
+  color: var(--ink-2);
+}
+
+.cy-rules-report {
+  margin-top: clamp(48px, 7vh, 80px);
+}
+
+.cy-rules-report__title {
+  margin-top: 22px;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.8vw, 40px);
+  line-height: 1.1;
+}
+
+.cy-rules-report__body {
+  max-width: 60ch;
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+
+.cy-rules-report__mail {
+  display: inline-block;
+  margin-top: 22px;
+  font-family: var(--f-display);
+  font-size: clamp(22px, 3vw, 40px);
+  line-height: 1.2;
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(59, 232, 247, 0.4);
+  overflow-wrap: anywhere;
+  transition: border-color 0.3s, text-shadow 0.3s;
+}
+
+.cy-rules-report__mail:hover {
+  border-bottom-color: var(--cyan);
+  text-shadow: 0 0 24px rgba(59, 232, 247, 0.45);
+}
+
+.cy-rules-report__sos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.cy-rules-report__sos .cy-label {
+  color: var(--magenta);
+}
+
+.cy-rules-report__sos a {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cy-rules-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(80px, 12vh, 140px);
+  padding-top: 36px;
+  border-top: 1px solid var(--line-2);
+}
+
+.cy-rules-end p {
+  max-width: 28ch;
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.2;
+}
+
+.cy-rules .cy-footer {
+  padding-top: clamp(96px, 16vh, 180px);
+  background: none;
+}
+
+/* ---------- Entrance -------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cy-rules-hero__inner > * {
+    animation: cy-rules-rise 0.9s var(--ease) both;
+  }
+  .cy-rules-hero__inner > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .cy-rules-hero__inner > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .cy-rules-hero__inner > :nth-child(4) {
+    animation-delay: 0.2s;
+  }
+  .cy-rules-hero__inner > :nth-child(5) {
+    animation-delay: 0.28s;
+  }
+}
+
+@keyframes cy-rules-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* ---------- Responsive ------------------------------------------------------ */
+@media (max-width: 1000px) {
+  .cy-rules-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cy-rules-toc {
+    display: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .cy-rules-bar__back {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .cy-rules {
+    --gutter: 40px;
+  }
+  .cy-rules-bar {
+    gap: 16px;
+  }
+  .cy-rules-bar__cta {
+    height: 38px;
+    padding: 0 14px;
+  }
+  .cy-rules-doors {
+    grid-template-columns: 1fr;
+  }
+  .cy-rules-door,
+  .cy-rules-door + .cy-rules-door {
+    padding: 22px 0 24px;
+    border-left: 0;
+  }
+  .cy-rules-prose {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .cy-rules-bar__back {
+    display: none;
+  }
+  .cy-rules-bar__cta {
+    margin-left: auto;
+  }
+}

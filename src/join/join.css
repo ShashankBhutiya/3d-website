@@ -1,0 +1,317 @@
+/* =============================================================================
+   /join — volunteer or join the core team. Built on rules.css + travel.css and the
+   city tokens (.cy). Core team carries violet, volunteers cyan; warm stays on Register.
+   ========================================================================== */
+
+.cy-join .is-core {
+  --accent: var(--violet);
+}
+
+.cy-join .is-vol,
+.cy-join .is-volunteer {
+  --accent: var(--cyan);
+}
+
+/* ---------- Hero ---------------------------------------------------------- */
+.cy-join-rewards {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-2);
+}
+
+.cy-join-rewards li {
+  display: grid;
+  gap: 6px;
+  padding: 16px 32px 0 0;
+}
+
+.cy-join-rewards li + li {
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+}
+
+.cy-join-rewards .cy-label {
+  color: var(--accent);
+}
+
+.cy-join-rewards strong {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.05;
+}
+
+/* ---------- Tower --------------------------------------------------------- */
+/* Legend above the tower: below it would sit on the skyline's builder. */
+.cy-join-tower {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-self: end;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 0 clamp(40px, 8vh, 90px);
+}
+
+.cy-join-tower svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cy-join-tower__mast {
+  stroke: var(--cyan);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(59, 232, 247, 0.8));
+}
+
+.cy-join-tower__win {
+  fill: rgba(140, 190, 255, 0.07);
+}
+
+.cy-join-tower__win.is-vol {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 5px rgba(59, 232, 247, 0.7));
+}
+
+.cy-join-tower__win.is-core {
+  fill: var(--violet);
+  filter: drop-shadow(0 0 6px rgba(143, 107, 255, 0.9));
+}
+
+.cy-join-tower__key {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 18px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.cy-join-tower__key span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 12px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cy-join-tower__win.is-vol,
+  .cy-join-tower__win.is-core {
+    opacity: 0;
+    animation: cy-join-on 0.5s steps(2, end) forwards;
+    animation-delay: calc(0.4s + var(--d) * 2.2s);
+  }
+}
+
+@keyframes cy-join-on {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- The two paths ------------------------------------------------- */
+.cy-join-paths {
+  padding-top: clamp(72px, 12vh, 140px);
+}
+
+.cy-join-paths__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(32px, 5vh, 52px);
+  border-top: 1px solid var(--line-2);
+}
+
+.cy-join-path {
+  padding: 30px clamp(24px, 4vw, 64px) 36px 0;
+}
+
+.cy-join-path + .cy-join-path {
+  padding: 30px 0 36px clamp(24px, 4vw, 64px);
+  border-left: 1px solid var(--line);
+}
+
+.cy-join-path__name {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cy-join-path__reward {
+  margin-top: 12px;
+  font-family: var(--f-display);
+  font-size: clamp(36px, 4vw, 64px);
+  line-height: 1;
+}
+
+.cy-join-path__summary {
+  margin-top: 16px;
+  max-width: 46ch;
+  color: var(--ink-2);
+}
+
+.cy-join-path__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.cy-join-path h4 {
+  margin: 0;
+}
+
+.cy-join-path .cy-path__list li::before {
+  background: var(--accent);
+}
+
+.cy-join-path__teams-label {
+  margin-top: 36px !important;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.cy-join-teams {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cy-join-teams li {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cy-join-teams strong {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.cy-join-teams span {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+/* ---------- Comparison ---------------------------------------------------- */
+.cy-join-compare {
+  margin-top: clamp(64px, 10vh, 120px);
+}
+
+.cy-join-compare table {
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 18px;
+  border-collapse: collapse;
+}
+
+.cy-join-compare th,
+.cy-join-compare td {
+  padding: 16px 20px 16px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cy-join-compare thead th {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(20px, 1.8vw, 28px);
+  color: var(--accent);
+  border-bottom-color: var(--line-2);
+}
+
+.cy-join-compare tbody th {
+  width: 22%;
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding-top: 20px;
+}
+
+.cy-join-compare tbody td {
+  color: var(--ink-2);
+}
+
+.cy-join-rule {
+  margin-top: 22px;
+  padding: 14px 18px;
+  max-width: 1100px;
+  border-left: 2px solid var(--violet);
+  background: rgba(143, 107, 255, 0.08);
+  color: var(--ink);
+}
+
+/* ---------- Apply --------------------------------------------------------- */
+.cy-join-apply__panel .cy-form__heading {
+  margin-top: 10px;
+}
+
+.cy-join .cy-rules-bar__cta {
+  text-decoration: none;
+}
+
+/* ---------- Responsive ---------------------------------------------------- */
+@media (max-width: 920px) {
+  .cy-join-tower {
+    justify-self: center;
+    max-width: 260px;
+  }
+  .cy-join-paths__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cy-join-path,
+  .cy-join-path + .cy-join-path {
+    padding: 30px 0 36px;
+    border-left: 0;
+  }
+  .cy-join-path + .cy-join-path {
+    border-top: 1px solid var(--line-2);
+  }
+}
+
+@media (max-width: 720px) {
+  .cy-join-path__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cy-join-teams li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cy-join-rewards li,
+  .cy-join-rewards li + li {
+    padding-right: 16px;
+  }
+  .cy-join-rewards li + li {
+    padding-left: 16px;
+  }
+  .cy-join-rewards strong {
+    font-size: 20px;
+  }
+  .cy-join-compare th,
+  .cy-join-compare td {
+    padding-right: 12px;
+    font-size: 15px;
+  }
+  .cy-join-compare tbody th {
+    width: 28%;
+    font-size: 10px;
+  }
+}
