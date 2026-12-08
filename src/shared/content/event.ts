@@ -255,7 +255,7 @@ export const faqs: Faq[] = [
   { q: "When does registration close?", a: `Registration is open now and closes on ${event.registrationDeadline}.` },
   {
     q: "Is there a selection round?",
-    a: `Yes. Registration closes on ${event.registrationDeadline}. Round 1 is an online PPT screening round, ${rounds[0].when}. The shortlist is announced on ${rounds[1].when} and shortlisted teams confirm ${rounds[2].when.toLowerCase()}. The finale is on-site in Indore, planned for ${finale.startLabel} (evening, not final).`,
+    a: `Yes. Registration closes on ${event.registrationDeadline}. Round 1 is an online PPT screening round, ${rounds[0].when}. The shortlist is announced on ${rounds[1].when} and shortlisted teams confirm ${rounds[2].when.replace(/^By /, "by ")}. The finale is on-site in Indore, planned for ${finale.startLabel} (evening, not final).`,
   },
   {
     q: "Why are the problem statements, judges and schedule hidden?",
