@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Link, Route, Routes, useLocation } from "react-router";
+import { Analytics } from "@vercel/analytics/react";
 import { beginLoader, endLoader } from "./shared/loader/gate";
 import { useLoaderPhase, useLoaderRun } from "./shared/loader/useLoader";
 import { ZetaLoader } from "./shared/loader/ZetaLoader";
@@ -105,6 +106,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      <Analytics />
     </>
   );
 }
