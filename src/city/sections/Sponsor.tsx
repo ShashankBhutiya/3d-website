@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
-import { event, sponsorship } from "../../shared/content/event";
+import { sponsorship } from "../../shared/content/event";
 import { sponsorPitch } from "../../shared/content/derived";
 import { Arrow } from "./Chrome";
+import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 
-/* 8b · Sponsor — right after the partner billboards: the empty skyline is the pitch.
-   The enquiry opens as a pre-filled email to the organisers (no backend needed). */
+/* 8b · Sponsor — right after the partner billboards: the empty skyline is the pitch. */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // same rule as registration
 const OTHER = { id: "other", title: "Something else" };
@@ -22,33 +22,13 @@ function validate(v: Values) {
   return errors;
 }
 
-function compose(v: Values) {
-  const picked = CHOICES.filter((c) => v.ways.includes(c.id)).map((c) => c.title);
-  const subject = `Sponsoring ${event.name} · ${v.company.trim()}`;
-  const body = [
-    `Hi ${event.shortName.charAt(0) + event.shortName.slice(1).toLowerCase()} team,`,
-    "",
-    `I'd like to talk about sponsoring ${event.name}.`,
-    "",
-    `Name: ${v.name.trim()}`,
-    `Company: ${v.company.trim()}`,
-    `Email: ${v.email.trim()}`,
-    `Interested in: ${picked.length ? picked.join(", ") : "Open to ideas"}`,
-    ...(v.message.trim() ? ["", v.message.trim()] : []),
-    "",
-  ].join("\n");
-  const href = `mailto:${event.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  return { subject, body, href };
-}
-
 export function Sponsor() {
   const [v, setV] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [sent, setSent] = useState(false);
-  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
+  const [submitError, setSubmitError] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const doneTitle = useRef<HTMLHeadingElement>(null);
-  const mail = compose(v);
 
   const set = (name: Field | "message", value: string) => {
     setV((p) => ({ ...p, [name]: value }));
@@ -56,7 +36,7 @@ export function Sponsor() {
   };
   const toggle = (id: string) => setV((p) => ({ ...p, ways: p.ways.includes(id) ? p.ways.filter((w) => w !== id) : [...p.ways, id] }));
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const found = validate(v);
     setErrors(found);
@@ -65,18 +45,13 @@ export function Sponsor() {
       form.current?.querySelector<HTMLInputElement>(`#sp-${first}`)?.focus();
       return;
     }
-    window.location.href = mail.href;
-    setSent(true);
-    setCopied("idle");
-    requestAnimationFrame(() => doneTitle.current?.focus());
-  };
-
-  const copy = async () => {
+    setSubmitError("");
     try {
-      await navigator.clipboard.writeText(`To: ${event.contactEmail}\nSubject: ${mail.subject}\n\n${mail.body}`);
-      setCopied("done");
-    } catch {
-      setCopied("failed");
+      await submitToGoogleSheet("Sponsor", { ...v, ways: CHOICES.filter((c) => v.ways.includes(c.id)).map((c) => c.title) });
+      setSent(true);
+      requestAnimationFrame(() => doneTitle.current?.focus());
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Could not save your enquiry.");
     }
   };
 
@@ -138,19 +113,7 @@ export function Sponsor() {
               <h3 className="cy-done__title" tabIndex={-1} ref={doneTitle}>
                 Thanks, {v.name.trim().split(/\s+/)[0]}.
               </h3>
-              <p className="cy-sponsor__fine">
-                Your email app should have opened with the enquiry ready to send to{" "}
-                <a href={`mailto:${event.contactEmail}`}>{event.contactEmail}</a>. Nothing opened? Copy it and send it from wherever you write email.
-              </p>
-              <div className="cy-sponsor__actions">
-                <button type="button" className="cy-btn cy-btn--cool" onClick={copy}>
-                  {copied === "done" ? "Copied" : "Copy enquiry"}
-                </button>
-                <a className="cy-link" href={mail.href}>
-                  Open email again
-                </a>
-              </div>
-              {copied === "failed" && <p className="cy-field__err">Couldn't copy here. Select the address above and write to us directly.</p>}
+              <p className="cy-sponsor__fine">Your enquiry has been saved. The Yugma team will contact you with the next steps.</p>
               <button type="button" className="cy-link" onClick={() => setSent(false)}>
                 ← Edit enquiry
               </button>
@@ -194,9 +157,8 @@ export function Sponsor() {
                 <button type="submit" className="cy-btn cy-btn--cool cy-btn--lg">
                   Send enquiry <Arrow />
                 </button>
-                <p className="cy-sponsor__fine">
-                  {sponsorship.note} This opens your email app, addressed to <a href={`mailto:${event.contactEmail}`}>{event.contactEmail}</a>.
-                </p>
+                <p className="cy-sponsor__fine">{sponsorship.note}</p>
+                {submitError && <p className="cy-field__err" role="alert">{submitError}</p>}
               </div>
             </form>
           )}

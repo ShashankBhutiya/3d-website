@@ -15,6 +15,7 @@ const NAV = [
   { id: "rewards", label: "Rewards" },
   { id: "evaluation", label: "Judging" },
   { id: "judges", label: "Judges" },
+  { id: "partners", label: "Sponsors" },
   { id: "organizers", label: "Organizers" },
   { id: "sponsor", label: "Sponsor" },
   { id: "join", label: "Join" },
@@ -204,15 +205,6 @@ export function Footer() {
             >
               Become a sponsor
             </a>
-            <a
-              href="#join"
-              onClick={(e) => {
-                e.preventDefault();
-                goTo("join");
-              }}
-            >
-              Volunteer or join the core team
-            </a>
           </div>
           <div>
             <span className="cy-label">Before you build</span>
@@ -225,9 +217,6 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/travel">Travel together</Link>
-              </li>
-              <li>
-                <Link to="/join">Join the team</Link>
               </li>
             </ul>
           </div>

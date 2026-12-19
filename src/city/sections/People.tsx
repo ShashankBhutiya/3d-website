@@ -1,8 +1,12 @@
-import { judges, partners, sealed } from "../../shared/content/event";
+import { Fragment } from "react";
+import { judges, sealed } from "../../shared/content/event";
 import { mentorsJudges, organizers, safeLinkedIn, type PersonCard } from "../../shared/content/people";
-import { goTo } from "../../shared/scroll";
 import { Arrow } from "./Chrome";
 import { Cipher, Redacted, SealStamp } from "./Sealed";
+import vvdxLogo from "../assets/partners/vvdx.jpg";
+import skillfulLogo from "../assets/partners/skillful.jpg";
+import osenLogo from "../assets/partners/osen-name.png";
+import craftoraLogo from "../assets/partners/craftora-white.png";
 
 const initials = (name: string) =>
   name
@@ -96,45 +100,146 @@ export function Judges() {
   );
 }
 
-/* 8 · Partners — their names go on the skyline; until the reveal, the billboards say so.
-   The call to sponsor leads straight into the Sponsor section below. */
+type PartnerCard = {
+  name: string;
+  nameLinks?: { label: string; href: string }[];
+  iconOnly?: boolean;
+  tier: string;
+  description: string;
+  links: { label: string; href: string; kind: "website" | "linkedin" | "x" | "instagram" }[];
+  variant: "dark" | "light";
+  logoFrame?: "default" | "light";
+  separator?: string;
+  logo: { src: string; alt: string; className?: string }[];
+};
+
+const PARTNER_CARDS: PartnerCard[] = [
+  {
+    name: "VVDx",
+    nameLinks: [{ label: "VVDx", href: "https://vvdx.in" }],
+    tier: "Sponsor",
+    description: "Event sponsor",
+    links: [{ label: "Visit website", href: "https://vvdx.in", kind: "website" }],
+    logo: [{ src: vvdxLogo, alt: "VVDx logo" }],
+    variant: "dark",
+  },
+  {
+    name: "Skillful × OSEN",
+    nameLinks: [
+      { label: "Skillful", href: "https://www.skillfulglobal.com/" },
+      { label: "OSEN", href: "https://osen.live" },
+    ],
+    tier: "Collaboration Partner",
+    description: "Official collaboration partner",
+    links: [
+      { label: "Skillful website", href: "https://www.skillfulglobal.com/", kind: "website" },
+      { label: "Skillful LinkedIn", href: "https://www.linkedin.com/company/skillfulforcorporate/", kind: "linkedin" },
+      { label: "OSEN website", href: "https://osen.live", kind: "website" },
+      { label: "OSEN LinkedIn", href: "https://www.linkedin.com/company/osenofficial", kind: "linkedin" },
+      { label: "OSEN X", href: "https://x.com/osenofficial", kind: "x" },
+      { label: "OSEN Instagram", href: "https://www.instagram.com/osenofficial/", kind: "instagram" },
+    ],
+    logoFrame: "light",
+    separator: "×",
+    iconOnly: true,
+    logo: [
+      { src: skillfulLogo, alt: "Skillful logo", className: "cy-partner-card__logo--skillful" },
+      { src: osenLogo, alt: "OSEN logo", className: "cy-partner-card__logo--osen" },
+    ],
+    variant: "dark",
+  },
+  {
+    name: "CRAFTORA",
+    nameLinks: [{ label: "CRAFTORA", href: "https://craftora.tech" }],
+    iconOnly: true,
+    tier: "Platform / Community Partner",
+    description: "Buildathon platform helping organizations run builder programs and turn ideas into products.",
+    links: [
+      { label: "CRAFTORA website", href: "https://craftora.tech", kind: "website" },
+      { label: "CRAFTORA LinkedIn", href: "https://www.linkedin.com/company/craftorahq/", kind: "linkedin" },
+      { label: "CRAFTORA X", href: "https://x.com/craftorahq", kind: "x" },
+    ],
+    logo: [{ src: craftoraLogo, alt: "CRAFTORA logo" }],
+    variant: "dark",
+  },
+];
+
+function PartnerIcon({ kind }: { kind: PartnerCard["links"][number]["kind"] }) {
+  if (kind === "linkedin") {
+    return (
+      <svg className="cy-partner-card__icon cy-partner-card__icon--linkedin" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 20.45h3.57V8.99H3.56v11.46Z" />
+      </svg>
+    );
+  }
+  if (kind === "x") {
+    return (
+      <svg className="cy-partner-card__icon cy-partner-card__icon--x" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
+      </svg>
+    );
+  }
+  if (kind === "instagram") {
+    return (
+      <svg className="cy-partner-card__icon cy-partner-card__icon--instagram" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+      </svg>
+    );
+  }
+  return <span className="cy-partner-card__icon" aria-hidden>↗</span>;
+}
+
+/* 8 · Sponsors & partners — confirmed entries shown as compact skyline cards. */
 export function Partners() {
-  const revealed = partners.length > 0;
   return (
     <section id="partners" className="cy-section cy-partners" data-dim="0" aria-labelledby="cy-partners-title">
       <div className="cy-wrap">
-        <div className="cy-panel cy-partners__panel" data-reveal="l">
+        <div className="cy-partners__head" data-reveal="l">
           <p className="cy-label cy-plate">Partners</p>
-          <h2 id="cy-partners-title" className="cy-h2" data-chars>
-            {revealed ? "On the skyline" : "Under wraps"}
-          </h2>
-          {revealed ? (
-            <dl className="cy-tiers">
-              {partners.map((t) => (
-                <div key={t.tier}>
-                  <dt className="cy-label">{t.tier}</dt>
-                  <dd>{t.names.join(" · ")}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <>
-              <p className="cy-lead cy-lead--sm">{sealed.partners.body}</p>
-              <Redacted widths={[78, 54, 66]} />
-              <SealStamp />
-              <a
-                className="cy-link cy-partners__cta"
-                href="#sponsor"
-                onClick={(e) => {
-                  e.preventDefault();
-                  goTo("sponsor");
-                }}
-              >
-                {sealed.partners.cta} <Arrow />
-              </a>
-            </>
-          )}
+          <h2 id="cy-partners-title" className="cy-h2" data-chars>Sponsors &amp; Partners</h2>
+          <p className="cy-lead cy-lead--sm">The builders behind Yugma, on the skyline.</p>
         </div>
+        <ul className="cy-partner-grid" aria-label="Yugma sponsors and partners">
+          {PARTNER_CARDS.map((partner) => (
+            <li key={partner.name} className={`cy-partner-card cy-partner-card--${partner.variant}`} data-reveal>
+              <div className="cy-partner-card__link">
+                <div className={`cy-partner-card__logo-frame cy-partner-card__logo-frame--${partner.logoFrame ?? "default"}`}>
+                  {partner.logo.map((logo, index) => (
+                    <Fragment key={logo.src}>
+                      {partner.separator && index > 0 && <span className="cy-partner-card__separator" aria-hidden>{partner.separator}</span>}
+                      <img className={`cy-partner-card__logo ${logo.className ?? ""}`} src={logo.src} alt={logo.alt} loading="lazy" />
+                    </Fragment>
+                  ))}
+                </div>
+                <p className="cy-label cy-partner-card__tier">{partner.tier}</p>
+                <h3 className="cy-partner-card__name">
+                  {partner.nameLinks?.length ? partner.nameLinks.map((nameLink, index) => (
+                    <Fragment key={nameLink.href}>
+                      {index > 0 && <span aria-hidden> × </span>}
+                      <a href={nameLink.href} target="_blank" rel="noopener noreferrer" aria-label={`${nameLink.label} website (opens in a new tab)`}>
+                        {nameLink.label}
+                      </a>
+                    </Fragment>
+                  )) : (
+                    <a href={partner.links[0].href} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} website (opens in a new tab)`}>
+                      {partner.name}
+                    </a>
+                  )}
+                </h3>
+                <p className="cy-partner-card__description">{partner.description}</p>
+                <div className="cy-partner-card__links">
+                  {partner.links.filter((link) => link.kind !== "website").map((link) => (
+                    <a key={link.href} className={`cy-partner-card__visit${partner.iconOnly ? " cy-partner-card__visit--icon-only" : ""}`} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} for ${partner.name} (opens in a new tab)`}>
+                      <PartnerIcon kind={link.kind} /> {!partner.iconOnly && <span>{link.label}</span>}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

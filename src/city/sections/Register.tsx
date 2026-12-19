@@ -1,264 +1,227 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { event } from "../../shared/content/event";
-import { ASK_TRACK, EXPERIENCE_OPTIONS, ROLE_OPTIONS, TEAM_OPTIONS, TRACK_OPTIONS, type RegistrationField } from "../../shared/registration/schema";
-import { useRegistration, type RegistrationController } from "../../shared/registration/useRegistration";
-import { registrationMode, TallyPanel, useRegistrationState } from "../../shared/registration/tally";
 import { gsap } from "../../shared/gsap";
 import { prefersReducedMotion } from "../../shared/hooks";
 import { world } from "../scene/world";
 import { Arrow } from "./Chrome";
+import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 
-const STEPS: { title: string; fields: RegistrationField[] }[] = [
-  { title: "You", fields: ["fullName", "email", "city", "role"] },
-  { title: "Your team", fields: [...(ASK_TRACK ? (["track"] as const) : []), "teamStatus", "teamName", "experience"] },
-  { title: "Confirm", fields: ["portfolio", "acceptCoc"] },
-];
+const WHATSAPP = "https://chat.whatsapp.com/GiAjNyNs6VWDyjLoujw4CK";
+const STEPS = ["Profile", "Contact", "Contribution"] as const;
+const FIELDS = ["Tech", "Management", "Arts & Humanities", "Media & Mass Communication", "Law", "Designing / Graphic", "Other"] as const;
+const TEAMS = ["Core Management Committee", "Student Volunteer Team", "Open to Both"] as const;
+const ROLES = ["Marketing and social media", "Tech Department", "College and community outreach", "Partnerships and sponsorships", "Event management and coordination", "Registration and participant management", "Creative and design", "Public relations and communication", "Operations and logistics", "Other"] as const;
 
-function Err({ reg, name }: { reg: RegistrationController; name: RegistrationField }) {
-  const m = reg.errors[name];
-  return m ? (
-    <p className="cy-field__err" id={`reg-${name}-error`}>
-      {m}
-    </p>
-  ) : null;
+type Values = {
+  fullName: string; age: string; city: string; college: string; field: string; course: string; year: string;
+  contact: string; whatsapp: string; email: string; linkedin: string; team: string; roles: string[]; available: string;
+};
+
+const EMPTY: Values = { fullName: "", age: "", city: "", college: "", field: "", course: "", year: "", contact: "", whatsapp: "", email: "", linkedin: "", team: "", roles: [], available: "" };
+
+function TextField({ label, name, value, onChange, ...rest }: { label: string; name: keyof Values; value: string; onChange: (name: keyof Values, value: string) => void } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "name" | "value">) {
+  return <div className="cy-field"><label className="cy-field__label" htmlFor={`organizer-${name}`}>{label}</label><input id={`organizer-${name}`} className="cy-input" value={value} onChange={(e) => onChange(name, e.target.value)} {...rest} /></div>;
 }
 
-function Choice({ reg, name, legend, options }: { reg: RegistrationController; name: RegistrationField; legend: string; options: readonly { value: string; label: string }[] }) {
-  return (
-    <fieldset className="cy-field cy-field--full" aria-describedby={reg.errors[name] ? `reg-${name}-error` : undefined}>
-      <legend className="cy-field__label">{legend}</legend>
-      <div className="cy-options">
-        {options.map((o) => (
-          <label key={o.value} className="cy-option">
-            <input type="radio" name={name} value={o.value} checked={reg.values[name] === o.value} onChange={() => reg.choose(name, o.value)} />
-            <span>{o.label}</span>
-          </label>
-        ))}
-      </div>
-      <Err reg={reg} name={name} />
-    </fieldset>
-  );
+function ChoiceGroup({ label, name, options, value, onChange, multiple = false }: { label: string; name: keyof Values; options: readonly string[]; value: string | string[]; onChange: (name: keyof Values, value: string | string[]) => void; multiple?: boolean }) {
+  return <fieldset className="cy-field cy-field--full"><legend className="cy-field__label">{label}</legend><div className="cy-options">{options.map((option) => {
+    const checked = multiple ? (value as string[]).includes(option) : value === option;
+    return <label className="cy-option" key={option}><input type={multiple ? "checkbox" : "radio"} name={String(name)} checked={checked} onChange={() => { if (!multiple) onChange(name, option); else { const next = checked ? (value as string[]).filter((item) => item !== option) : [...(value as string[]), option]; if (next.length <= 3) onChange(name, next); } }} /><span>{option}</span></label>;
+  })}</div></fieldset>;
 }
 
-function Text({ reg, name, label, ...rest }: { reg: RegistrationController; name: "fullName" | "email" | "city" | "teamName" | "portfolio"; label: React.ReactNode } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <div className="cy-field">
-      <label className="cy-field__label" htmlFor={`reg-${name}`}>
-        {label}
-      </label>
-      <input className="cy-input" {...rest} {...reg.field(name)} />
-      <Err reg={reg} name={name} />
-    </div>
-  );
-}
-
-
-export function Register() {
-  const reg = useRegistration();
+export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
+  const [values, setValues] = useState<Values>(() => ({ ...EMPTY, team: initialTeam }));
   const [step, setStep] = useState(0);
+  const [errors, setErrors] = useState<string[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const panel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-
-  const { submitted } = useRegistrationState();
-  // Registering lights up the whole city — a wave of light from the spire.
   useEffect(() => {
-    if (reg.status !== "success" && !submitted) return;
+    if (initialTeam) setValues((current) => ({ ...current, team: initialTeam }));
+  }, [initialTeam]);
+
+  useEffect(() => {
+    if (!submitted) return;
     panel.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (world.cascade >= 1) return;
-    gsap.to(world, { cascade: 1, duration: prefersReducedMotion() ? 0 : 4.2, ease: "power1.out" });
-  }, [reg.status, submitted]);
+    if (world.cascade < 1) gsap.to(world, { cascade: 1, duration: prefersReducedMotion() ? 0 : 4.2, ease: "power1.out" });
+  }, [submitted]);
 
-  useEffect(() => {
-    if (reg.status !== "error") return;
-    const bad = Object.keys(reg.errors)[0] as RegistrationField | undefined;
-    const at = bad ? STEPS.findIndex((s) => s.fields.includes(bad)) : -1;
-    if (at >= 0) setStep(at);
-  }, [reg.status, reg.errors]);
+  const update = (name: keyof Values, value: string | string[]) => {
+    setValues((current) => ({ ...current, [name]: value }));
+    setErrors((current) => current.filter((item) => item !== name));
+  };
 
-  const focusHeading = () => requestAnimationFrame(() => heading.current?.focus());
-  const next = () => {
-    const fields = STEPS[step].fields.filter((f) => f !== "teamName" || reg.values.teamStatus === "have-team");
-    if (reg.validateFields(fields)) {
-      setStep((s) => s + 1);
-      focusHeading();
+  const validate = () => {
+    const missing: string[] = [];
+    if (step === 0) ["fullName", "age", "city", "college", "field", "course", "year"].forEach((key) => { if (!values[key as keyof Values]) missing.push(key); });
+    if (step === 1) {
+      ["contact", "whatsapp", "email", "linkedin"].forEach((key) => { if (!values[key as keyof Values]) missing.push(key); });
+      if (values.email && !/^\S+@\S+\.\S+$/.test(values.email)) missing.push("email");
+      if (values.linkedin && !/^https?:\/\//i.test(values.linkedin)) missing.push("linkedin");
+    }
+    if (step === 2) { if (!values.team) missing.push("team"); if (!values.roles.length) missing.push("roles"); if (!values.available) missing.push("available"); }
+    setErrors(missing);
+    return missing.length === 0;
+  };
+
+  const next = async () => {
+    if (!validate()) return;
+    if (step < STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); }
+    else {
+      setSubmitError("");
+      try {
+        await submitToGoogleSheet("CommitteeVolunteer", values);
+        setSubmitted(true);
+      } catch (error) {
+        setSubmitError(error instanceof Error ? error.message : "Could not save your application.");
+      }
     }
   };
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (step < STEPS.length - 1) return next();
-    reg.handleSubmit();
-  };
-  const v = reg.values;
 
-  return (
-    <section id="register" className="cy-section cy-register" data-dim="0" aria-labelledby="cy-register-title">
-      <div className="cy-wrap cy-register__grid">
-        <div className="cy-register__intro">
-          <p className="cy-label cy-plate" data-reveal="l">
-            Registration closes {event.registrationDeadline}
-          </p>
-          <h2 id="cy-register-title" className="cy-register__title" data-chars>
-            Your turn.
-          </h2>
-          <p className="cy-lead" data-reveal="l">
-            {event.fee.label} entry is {event.fee.amount} {event.fee.per}. {event.eligibility} can take part, in teams of {event.team.min} to{" "}
-            {event.team.max}; solo builders are welcome.
-          </p>
-          <p className="cy-register__fine" data-reveal="l">
-            By registering, you agree to the <Link to="/guidelines">guidelines</Link> and <Link to="/code-of-conduct">code of conduct</Link>.
-          </p>
-        </div>
-        <div className="cy-panel cy-form-panel" ref={panel} data-reveal="r">
-          {registrationMode !== "built-in" ? (
-            <TallyPanel p="cy" buttonClass="cy-btn cy-btn--warm cy-btn--lg" linkClass="cy-link" doneTitle="The city is yours." />
-          ) : reg.status === "success" && reg.result ? (
-            <div className="cy-done" role="status" aria-live="polite">
-              <p className="cy-label cy-plate cy-plate--warm">Registered</p>
-              <h3 className="cy-done__title">The city is yours, {v.fullName.split(" ")[0]}.</h3>
-              <p className="cy-done__id">{reg.result.id}</p>
-              <dl className="cy-done__grid">
-                <div>
-                  <dt className="cy-label">Team</dt>
-                  <dd>{v.teamStatus === "have-team" && v.teamName ? v.teamName : TEAM_OPTIONS.find((t) => t.value === v.teamStatus)?.label}</dd>
-                </div>
-                <div>
-                  <dt className="cy-label">Where</dt>
-                  <dd>
-                    {event.location.format} · {event.location.city}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="cy-label">Dates</dt>
-                  <dd>{event.dateLabel}</dd>
-                </div>
-                <div>
-                  <dt className="cy-label">{event.fee.label} fee</dt>
-                  <dd>
-                    {event.fee.amount} {event.fee.per}
-                  </dd>
-                </div>
-              </dl>
-              <button
-                type="button"
-                className="cy-link"
-                onClick={() => {
-                  reg.reset();
-                  setStep(0);
-                }}
-              >
-                Register someone else
-              </button>
-            </div>
-          ) : (
-            <form className="cy-form" noValidate onSubmit={submit}>
-              <div className="cy-steps" aria-hidden>
-                {STEPS.map((s, i) => (
-                  <span key={s.title} className={i === step ? "is-current" : i < step ? "is-done" : undefined}>
-                    {String(i + 1).padStart(2, "0")} {s.title}
-                  </span>
-                ))}
-              </div>
-              <h3 className="cy-form__heading" tabIndex={-1} ref={heading}>
-                <span className="sr-only">
-                  Step {step + 1} of {STEPS.length}:{" "}
-                </span>
-                {STEPS[step].title}
-              </h3>
-              <div className="cy-form__grid" key={step}>
-                {step === 0 && (
-                  <>
-                    <Text reg={reg} name="fullName" label="Full name" autoComplete="name" placeholder="Ada Lovelace" />
-                    <Text reg={reg} name="email" label="Email" type="email" inputMode="email" autoComplete="email" placeholder="you@domain.com" />
-                    <Text reg={reg} name="city" label="City" autoComplete="address-level2" placeholder="Indore" />
-                    <Choice reg={reg} name="role" legend="Your role" options={ROLE_OPTIONS} />
-                  </>
-                )}
-                {step === 1 && (
-                  <>
-                    {ASK_TRACK && (
-                    <div className="cy-field cy-field--full">
-                      <label className="cy-field__label" htmlFor="reg-track">
-                        Track (district)
-                      </label>
-                      <select className="cy-input cy-select" {...reg.field("track")}>
-                        <option value="">Select a track</option>
-                        {TRACK_OPTIONS.map((t) => (
-                          <option key={t.value} value={t.value}>
-                            {t.label}
-                          </option>
-                        ))}
-                      </select>
-                      <Err reg={reg} name="track" />
-                    </div>
-                    )}
-                    <Choice reg={reg} name="teamStatus" legend="Team" options={TEAM_OPTIONS} />
-                    {v.teamStatus === "have-team" && <Text reg={reg} name="teamName" label="Team name" placeholder="Null Pointers" />}
-                    <Choice reg={reg} name="experience" legend="Hackathon experience" options={EXPERIENCE_OPTIONS} />
-                  </>
-                )}
-                {step === 2 && (
-                  <>
-                    <Text
-                      reg={reg}
-                      name="portfolio"
-                      label={
-                        <>
-                          GitHub or portfolio <span className="cy-dim">— optional</span>
-                        </>
-                      }
-                      inputMode="url"
-                      placeholder="github.com/you"
-                    />
-                    <div className="cy-field cy-field--full cy-checks">
-                      <label className="cy-check">
-                        <input {...reg.checkbox("acceptCoc")} />
-                        <span>
-                          I agree to the{" "}
-                          <a href="/code-of-conduct" target="_blank" rel="noopener">
-                            code of conduct
-                          </a>{" "}
-                          and{" "}
-                          <a href="/guidelines" target="_blank" rel="noopener">
-                            event guidelines
-                          </a>
-                          .
-                        </span>
-                      </label>
-                      <Err reg={reg} name="acceptCoc" />
-                    </div>
-                  </>
-                )}
-              </div>
-              {reg.serverError && (
-                <p className="cy-form__alert" role="alert">
-                  {reg.serverError}
-                </p>
-              )}
-              <div className="cy-form__nav">
-                {step > 0 ? (
-                  <button
-                    type="button"
-                    className="cy-link"
-                    onClick={() => {
-                      setStep((s) => s - 1);
-                      focusHeading();
-                    }}
-                  >
-                    ← Back
-                  </button>
-                ) : (
-                  <span />
-                )}
-                <button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={reg.status === "submitting"}>
-                  {step < STEPS.length - 1 ? "Continue" : reg.status === "submitting" ? "Registering…" : "Register"}
-                  <Arrow />
-                </button>
-              </div>
-            </form>
-          )}
-        </div>
+  const hasError = (name: string) => errors.includes(name);
+
+  return <section id="register" className="cy-section cy-register" data-dim="0" aria-labelledby="cy-register-title">
+    <div className="cy-wrap cy-register__grid">
+      <div className="cy-register__intro">
+        <p className="cy-label cy-plate" data-reveal="l">Start a conversation</p>
+        <h2 id="cy-register-title" className="cy-register__title" data-chars>Become a volunteer.</h2>
+        <p className="cy-lead" data-reveal="l">Join the Yugma Hackathon organizing team. Tell us what you bring, where you want to contribute, and how we can build an extraordinary hackathon together.</p>
+        <p className="cy-register__fine" data-reveal="l">Applications are reviewed by Team Yugma. By applying, you agree to the <Link to="/guidelines">guidelines</Link> and <Link to="/code-of-conduct">code of conduct</Link>.</p>
       </div>
-    </section>
-  );
+      <div className="cy-panel cy-form-panel" ref={panel} data-reveal="r">
+        {submitted ? <div className="cy-done" role="status" aria-live="polite">
+          <p className="cy-label cy-plate">Signal received</p>
+          <h3 className="cy-done__title">You’re on the line.</h3>
+          <p className="cy-tally__body">Thank you for expressing your interest in joining the Yugma Hackathon organizing team. Our team will review your response and connect with shortlisted students regarding the next steps.</p>
+          <p className="cy-tally__body">Join the WhatsApp community for updates: <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">Tap here to connect</a>.</p>
+          <button type="button" className="cy-btn cy-btn--warm cy-btn--lg" onClick={() => { setValues({ ...EMPTY, team: initialTeam }); setErrors([]); setStep(0); setSubmitted(false); }}>Apply again <Arrow /></button>
+        </div> : <form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
+          <div className="cy-steps" aria-label="Form progress">{STEPS.map((title, index) => <span key={title} className={index === step ? "is-current" : index < step ? "is-done" : undefined}>{String(index + 1).padStart(2, "0")} {title}</span>)}</div>
+          <h3 className="cy-form__heading" tabIndex={-1} ref={heading}>{STEPS[step]}</h3>
+          <div className="cy-form__grid" key={step}>
+            {step === 0 && <>
+              <TextField label="Full name *" name="fullName" value={values.fullName} onChange={update} placeholder="Ada Lovelace" aria-invalid={hasError("fullName")} />
+              <TextField label="Age *" name="age" value={values.age} onChange={update} type="number" min="13" max="99" placeholder="21" aria-invalid={hasError("age")} />
+              <TextField label="City *" name="city" value={values.city} onChange={update} placeholder="Indore" aria-invalid={hasError("city")} />
+              <TextField label="College / university name *" name="college" value={values.college} onChange={update} placeholder="Your college or university" aria-invalid={hasError("college")} />
+              <ChoiceGroup label="Field of study *" name="field" options={FIELDS} value={values.field} onChange={update} />
+              <TextField label="Course / degree *" name="course" value={values.course} onChange={update} placeholder="B.Tech, BBA..." aria-invalid={hasError("course")} />
+              <ChoiceGroup label="Year of study *" name="year" options={["1", "2", "3", "4"]} value={values.year} onChange={update} />
+            </>}
+            {step === 1 && <>
+              <TextField label="Contact number *" name="contact" value={values.contact} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("contact")} />
+              <TextField label="WhatsApp number *" name="whatsapp" value={values.whatsapp} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("whatsapp")} />
+              <TextField label="E-mail address *" name="email" value={values.email} onChange={update} type="email" placeholder="you@domain.com" aria-invalid={hasError("email")} />
+              <TextField label="LinkedIn profile URL *" name="linkedin" value={values.linkedin} onChange={update} type="url" placeholder="https://linkedin.com/in/you" aria-invalid={hasError("linkedin")} />
+            </>}
+            {step === 2 && <>
+              <ChoiceGroup label="Which team would you like to join? *" name="team" options={TEAMS} value={values.team} onChange={update} />
+              <ChoiceGroup label="Which department or role interests you the most? Pick any 3 *" name="roles" options={ROLES} value={values.roles} onChange={update} multiple />
+              <ChoiceGroup label="Can you actively contribute before the event? *" name="available" options={["Yes", "No"]} value={values.available} onChange={update} />
+            </>}
+          </div>
+          {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
+          {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
+          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg">{step < STEPS.length - 1 ? "Continue" : "Send application"}<Arrow /></button></div>
+        </form>}
+      </div>
+    </div>
+  </section>;
+}
+
+const PARTICIPANT_STEPS = ["Your build", "Your team", "Your plan", "Confirm"] as const;
+type TeamMember = { name: string; github: string; linkedin: string };
+type ParticipantValues = { fullName: string; role: string; teamStatus: string; teamName: string; phone: string; email: string; city: string; experience: string; heard: string; teamMembers: TeamMember[]; portfolio: string; linkedin: string; travel: string; idea: string; aid: string; terms: boolean };
+const EMPTY_PARTICIPANT: ParticipantValues = { fullName: "", role: "", teamStatus: "", teamName: "", phone: "", email: "", city: "", experience: "", heard: "", teamMembers: [], portfolio: "", linkedin: "", travel: "", idea: "", aid: "", terms: false };
+
+function ParticipantText({ label, name, value, onChange, ...rest }: { label: string; name: keyof ParticipantValues; value: string; onChange: (name: keyof ParticipantValues, value: string) => void } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "name" | "value">) {
+  return <div className="cy-field"><label className="cy-field__label" htmlFor={`participant-${name}`}>{label}</label><input id={`participant-${name}`} className="cy-input" value={value} onChange={(e) => onChange(name, e.target.value)} {...rest} /></div>;
+}
+
+function ParticipantChoice({ label, name, options, value, onChange }: { label: string; name: keyof ParticipantValues; options: readonly string[]; value: string; onChange: (name: keyof ParticipantValues, value: string) => void }) {
+  return <fieldset className="cy-field cy-field--full"><legend className="cy-field__label">{label}</legend><div className="cy-options">{options.map((option) => <label className="cy-option" key={option}><input type="radio" name={String(name)} checked={value === option} onChange={() => onChange(name, option)} /><span>{option}</span></label>)}</div></fieldset>;
+}
+
+function ParticipantForm() {
+  const [values, setValues] = useState<ParticipantValues>(EMPTY_PARTICIPANT);
+  const [step, setStep] = useState(0);
+  const [errors, setErrors] = useState<string[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const panel = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const update = (name: keyof ParticipantValues, value: string | boolean) => { setValues((current) => ({ ...current, [name]: value })); setErrors((current) => current.filter((item) => item !== name)); };
+  const setTeamStatus = (status: string) => { setValues((current) => ({ ...current, teamStatus: status, teamName: status === "I have a team" ? current.teamName : "", teamMembers: status === "I have a team" && current.teamMembers.length === 0 ? [{ name: "", github: "", linkedin: "" }] : status === "I have a team" ? current.teamMembers : [] })); setErrors((current) => current.filter((item) => item !== "teamStatus")); };
+  const updateMember = (index: number, key: keyof TeamMember, value: string) => setValues((current) => ({ ...current, teamMembers: current.teamMembers.map((member, memberIndex) => memberIndex === index ? { ...member, [key]: value } : member) }));
+  const addMember = () => setValues((current) => current.teamMembers.length < 4 ? { ...current, teamMembers: [...current.teamMembers, { name: "", github: "", linkedin: "" }] } : current);
+  const removeMember = (index: number) => setValues((current) => ({ ...current, teamMembers: current.teamMembers.filter((_, memberIndex) => memberIndex !== index) }));
+  const validate = () => {
+    const missing: string[] = [];
+    if (step === 0) ["fullName", "role", "phone", "email", "city", "experience", "heard"].forEach((key) => { if (!values[key as keyof ParticipantValues]) missing.push(key); });
+    if (step === 1) { if (!values.teamStatus) missing.push("teamStatus"); if (values.teamStatus === "I have a team" && !values.teamName.trim()) missing.push("teamName"); if (values.teamStatus === "I have a team" && !values.teamMembers.length) missing.push("teamMembers"); values.teamMembers.forEach((member, index) => { if (!member.name || !/^https?:\/\//i.test(member.github) || !/^https?:\/\//i.test(member.linkedin)) missing.push(`teamMember-${index}`); }); }
+    if (step === 2) { if (!values.travel) missing.push("travel"); if (values.email && !/^\S+@\S+\.\S+$/.test(values.email)) missing.push("email"); }
+    if (step === 3 && !values.terms) missing.push("terms");
+    setErrors(missing);
+    return missing.length === 0;
+  };
+  const next = async () => { if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); try { await submitToGoogleSheet("Participant", values); setSubmitted(true); panel.current?.scrollIntoView({ behavior: "smooth", block: "center" }); if (world.cascade < 1) gsap.to(world, { cascade: 1, duration: prefersReducedMotion() ? 0 : 4.2, ease: "power1.out" }); } catch (error) { setSubmitError(error instanceof Error ? error.message : "Could not save your registration."); } } };
+  const hasError = (name: string) => errors.includes(name);
+
+  return <section id="register" className="cy-section cy-register cy-participant" data-dim="0" aria-labelledby="cy-participant-title">
+    <div className="cy-wrap cy-register__grid">
+      <div className="cy-register__intro">
+        <p className="cy-label cy-plate" data-reveal="l">Start building / participant registration</p>
+        <h2 id="cy-participant-title" className="cy-register__title" data-chars>Your turn.</h2>
+        <p className="cy-lead" data-reveal="l">Every participant fills this form individually. Early bird entry is ₹119 per person. Bring a team, find one, or go solo.</p>
+        <p className="cy-register__fine" data-reveal="l">Need travel support? Visit the <Link to="/travel">travel page</Link>. Questions? Contact Team Yugma.</p>
+      </div>
+      <div className="cy-panel cy-form-panel" ref={panel} data-reveal="r">
+        {submitted ? <div className="cy-done" role="status" aria-live="polite">
+          <p className="cy-label cy-plate cy-plate--warm">Application received</p>
+          <h3 className="cy-done__title">The city is yours.</h3>
+          <p className="cy-tally__body">We received your participant registration. The team will review it and contact you with the next steps.</p>
+          <p className="cy-tally__body">For updates, join the <a href="https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c" target="_blank" rel="noopener noreferrer">WhatsApp group</a>.</p>
+          <button type="button" className="cy-btn cy-btn--warm cy-btn--lg" onClick={() => { setValues(EMPTY_PARTICIPANT); setErrors([]); setStep(0); setSubmitted(false); }}>Register another participant <Arrow /></button>
+        </div> : <form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
+          <div className="cy-steps" aria-label="Participant registration progress">{PARTICIPANT_STEPS.map((title, index) => <span key={title} className={index === step ? "is-current" : index < step ? "is-done" : undefined}>{String(index + 1).padStart(2, "0")} {title}</span>)}</div>
+          <h3 className="cy-form__heading" tabIndex={-1} ref={heading}>{PARTICIPANT_STEPS[step]}</h3>
+          <div className="cy-form__grid" key={step}>
+            {step === 0 && <>
+              <ParticipantText label="Full name *" name="fullName" value={values.fullName} onChange={update} placeholder="Ada Lovelace" aria-invalid={hasError("fullName")} />
+              <ParticipantChoice label="Primary role *" name="role" options={["Developer", "Designer", "Data / AI", "Product", "Student", "Other"]} value={values.role} onChange={update} />
+              <ParticipantText label="Phone number *" name="phone" value={values.phone} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("phone")} />
+              <ParticipantText label="Email address *" name="email" value={values.email} onChange={update} type="email" placeholder="you@domain.com" aria-invalid={hasError("email")} />
+              <ParticipantText label="City *" name="city" value={values.city} onChange={update} placeholder="Indore" aria-invalid={hasError("city")} />
+              <ParticipantChoice label="Hackathon experience *" name="experience" options={["First hackathon", "1–3 hackathons", "4 or more"]} value={values.experience} onChange={update} />
+              <ParticipantChoice label="How did you hear about us? *" name="heard" options={["Social Media", "University", "Friend / Referral", "Other"]} value={values.heard} onChange={update} />
+            </>}
+            {step === 1 && <>
+              <ParticipantChoice label="Team status *" name="teamStatus" options={["I have a team", "Find me a team", "Going solo"]} value={values.teamStatus} onChange={(_, value) => setTeamStatus(value)} />
+              {values.teamStatus === "I have a team" && <div className="cy-field cy-field--full"><ParticipantText label="Team name *" name="teamName" value={values.teamName} onChange={update} placeholder="Team name" /><p className="cy-field__label">Teammates — maximum 5 people total</p><p className="cy-field__hint">Add up to 4 teammates besides yourself. Every teammate needs GitHub and LinkedIn.</p>{values.teamMembers.map((member, index) => <div className="cy-team-member" key={index}><p className="cy-label">Member {index + 2}</p><input className="cy-input" value={member.name} onChange={(e) => updateMember(index, "name", e.target.value)} placeholder="Teammate name" /><input className="cy-input" value={member.github} onChange={(e) => updateMember(index, "github", e.target.value)} placeholder="GitHub URL" /><input className="cy-input" value={member.linkedin} onChange={(e) => updateMember(index, "linkedin", e.target.value)} placeholder="LinkedIn URL" /><button type="button" className="cy-link" onClick={() => removeMember(index)}>Remove teammate</button></div>)}{values.teamMembers.length < 4 && <button type="button" className="cy-link" onClick={addMember}>+ Add teammate</button>}</div>}
+            </>}
+            {step === 2 && <>
+              <ParticipantText label="GitHub or portfolio URL — optional" name="portfolio" value={values.portfolio} onChange={update} placeholder="github.com/you" />
+              <ParticipantText label="LinkedIn profile — optional" name="linkedin" value={values.linkedin} onChange={update} placeholder="linkedin.com/in/you" />
+              <ParticipantChoice label="Can you travel to Indore? *" name="travel" options={["I can travel to Indore", "I really need an online option"]} value={values.travel} onChange={update} />
+              <div className="cy-field cy-field--full"><label className="cy-field__label" htmlFor="participant-idea">Project idea — optional</label><textarea id="participant-idea" className="cy-input cy-textarea" value={values.idea} onChange={(e) => update("idea", e.target.value)} placeholder="What would you like to build?" /></div>
+              <ParticipantChoice label="Do you need financial aid? — optional" name="aid" options={["Yes", "No"]} value={values.aid} onChange={update} />
+            </>}
+            {step === 3 && <>
+              <div className="cy-field cy-field--full cy-payment-note"><p className="cy-field__label">Cashfree payment <span className="cy-dim">₹119 early bird entry</span></p><p className="cy-field__hint">Payment will be collected securely through Cashfree after the registration flow. No payment screenshot upload is required.</p></div>
+              <div className="cy-field cy-field--full cy-checks"><label className="cy-check"><input type="checkbox" checked={values.terms} onChange={(e) => update("terms", e.target.checked)} aria-invalid={hasError("terms")} /><span>I agree to the buildathon <Link to="/code-of-conduct">code of conduct</Link> and event guidelines.</span></label></div>
+            </>}
+          </div>
+          {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
+          {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
+          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg">{step < PARTICIPANT_STEPS.length - 1 ? "Continue" : "Submit registration"}<Arrow /></button></div>
+        </form>}
+      </div>
+    </div>
+  </section>;
+}
+
+export function Register() {
+  return <ParticipantForm />;
 }

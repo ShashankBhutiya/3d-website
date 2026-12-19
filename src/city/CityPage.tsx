@@ -27,7 +27,7 @@ import "./city.css";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap";
-const SECTIONS = ["top", "intro", "why", "tracks", "timeline", "rewards", "evaluation", "judges", "partners", "organizers", "sponsor", "join", "schedule", "faq", "register"];
+const SECTIONS = ["top", "intro", "why", "tracks", "timeline", "rewards", "evaluation", "judges", "partners", "organizers", "sponsor", "join", "schedule", "register", "faq"];
 
 export default function CityPage() {
   useFontStylesheet(FONTS);
@@ -97,8 +97,8 @@ export default function CityPage() {
         <Sponsor />
         <Crew />
         <Schedule />
-        <Faq />
         <Register />
+        <Faq />
       </main>
       <Footer />
     </div>
