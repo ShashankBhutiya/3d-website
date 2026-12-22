@@ -1,0 +1,113 @@
+const API_VERSION = process.env.CASHFREE_API_VERSION || "2025-01-01";
+const ORDER_AMOUNT = 119;
+
+function send(res, status, body) {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json");
+  res.setHeader("Cache-Control", "no-store");
+  res.end(JSON.stringify(body));
+}
+
+async function readJson(req) {
+  if (req.body !== undefined) return typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+  let raw = "";
+  for await (const chunk of req) raw += chunk;
+  return JSON.parse(raw || "{}");
+}
+
+function cashfreeConfig() {
+  const environment = (process.env.CASHFREE_ENVIRONMENT || "production").toLowerCase();
+  const clientId = process.env.CASHFREE_CLIENT_ID;
+  const clientSecret = process.env.CASHFREE_CLIENT_SECRET;
+  if (!clientId || !clientSecret) throw new Error("Cashfree credentials are not configured on the server.");
+  if (environment !== "production") throw new Error("This integration is configured for production Cashfree payments only.");
+  return {
+    baseUrl: "https://api.cashfree.com/pg",
+    environment: "production",
+    clientId,
+    clientSecret,
+  };
+}
+
+function headers(config) {
+  return {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+    "x-api-version": API_VERSION,
+    "x-client-id": config.clientId,
+    "x-client-secret": config.clientSecret,
+  };
+}
+
+function originFromRequest(req) {
+  const forwardedHost = req.headers?.["x-forwarded-host"] || req.headers?.host;
+  const forwardedProto = req.headers?.["x-forwarded-proto"] || "https";
+  return forwardedHost ? `${forwardedProto}://${forwardedHost}` : "http://localhost:5173";
+}
+
+function phoneNumber(value) {
+  const digits = String(value || "").replace(/\D/g, "");
+  return digits.length >= 10 ? digits.slice(-10) : digits;
+}
+
+async function createOrder(req, res) {
+  const body = await readJson(req);
+  const fullName = String(body.fullName || "").trim();
+  const email = String(body.email || "").trim();
+  const phone = phoneNumber(body.phone);
+  if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || phone.length !== 10) {
+    return send(res, 400, { message: "A valid name, email and 10-digit phone number are required." });
+  }
+
+  const config = cashfreeConfig();
+  const orderId = `yugma_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  const configuredReturnUrl = process.env.CASHFREE_RETURN_URL;
+  const returnUrl = configuredReturnUrl || `${originFromRequest(req)}/?cashfree_order_id={order_id}`;
+  const response = await fetch(`${config.baseUrl}/orders`, {
+    method: "POST",
+    headers: headers(config),
+    body: JSON.stringify({
+      order_id: orderId,
+      order_amount: ORDER_AMOUNT,
+      order_currency: "INR",
+      customer_details: {
+        customer_id: `yugma_${phone}_${Date.now()}`,
+        customer_name: fullName,
+        customer_email: email,
+        customer_phone: phone,
+      },
+      order_meta: { return_url: returnUrl },
+      order_note: "Yugma 1.0 participant registration",
+      order_tags: { checkout_context: "Yugma 1.0 early bird entry" },
+    }),
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.payment_session_id) {
+    console.error("[cashfree:create-order]", response.status, result);
+    return send(res, 502, { message: result.message || "Cashfree could not create the payment order." });
+  }
+  return send(res, 200, { orderId, paymentSessionId: result.payment_session_id, environment: config.environment, returnUrl });
+}
+
+async function getStatus(req, res) {
+  const url = new URL(req.url || "/", "http://localhost");
+  const orderId = url.searchParams.get("order_id");
+  if (!orderId || !/^yugma_[a-z0-9_]+$/i.test(orderId)) return send(res, 400, { message: "A valid order_id is required." });
+  const config = cashfreeConfig();
+  const response = await fetch(`${config.baseUrl}/orders/${encodeURIComponent(orderId)}`, { headers: headers(config) });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) return send(res, 502, { message: result.message || "Could not verify the Cashfree order." });
+  return send(res, 200, { orderId, orderStatus: result.order_status || "UNKNOWN" });
+}
+
+export default async function handler(req, res) {
+  try {
+    if (req.method === "POST") return await createOrder(req, res);
+    if (req.method === "GET") return await getStatus(req, res);
+    res.setHeader("Allow", "GET, POST");
+    return send(res, 405, { message: "Use GET to check an order or POST to create one." });
+  } catch (error) {
+    console.error("[cashfree]", error);
+    return send(res, 500, { message: error instanceof Error ? error.message : "Cashfree integration failed." });
+  }
+}

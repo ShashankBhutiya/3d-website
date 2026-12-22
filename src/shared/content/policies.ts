@@ -34,8 +34,8 @@ export const business = {
   address: "" as string,
   /** Support phone number with country code. */
   phone: "+91 70001 71007" as string,
-  /** The payment gateway, e.g. "Razorpay". Empty: the pages say "our payment partner". */
-  gateway: "" as string,
+  /** The payment gateway shown in the payment and service disclosures. */
+  gateway: "Cashfree" as string,
   /** Courts that handle disputes. Usually the city of the registered office. */
   jurisdiction: "Indore, Madhya Pradesh",
   /** How long an approved refund takes to reach the original payment method. */
@@ -101,6 +101,13 @@ export const terms: Policy = {
       title: "Fees and payment",
       paras: [
         `${event.fee.label} entry costs ${fee}. Prices are in Indian rupees (INR). Payments are processed securely by ${pay}, and your place is confirmed once your payment succeeds.`,
+      ],
+    },
+    {
+      id: "service",
+      title: "Product or service",
+      paras: [
+        `${event.name} participant registration is the service sold on this website. It provides one participant with entry to the ${event.durationHours}-hour, on-site hackathon in ${event.location.hub}, subject to selection and the participant guidelines. The early-bird price is ${fee} per person in INR.`,
       ],
     },
     {

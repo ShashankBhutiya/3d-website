@@ -5,6 +5,7 @@ import { prefersReducedMotion } from "../../shared/hooks";
 import { world } from "../scene/world";
 import { Arrow } from "./Chrome";
 import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
+import { createCashfreeOrder, getCashfreeOrderStatus, openCashfreeCheckout } from "../../shared/forms/cashfree";
 
 const WHATSAPP = "https://chat.whatsapp.com/GiAjNyNs6VWDyjLoujw4CK";
 const STEPS = ["Profile", "Contact", "Contribution"] as const;
@@ -150,8 +151,28 @@ function ParticipantForm() {
   const [errors, setErrors] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [paymentPending, setPaymentPending] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get("cashfree_order_id") || params.get("order_id");
+    if (!orderId) return;
+    const pendingRaw = sessionStorage.getItem("yugma_cashfree_pending");
+    if (!pendingRaw) return;
+    let pending: { orderId: string; values: ParticipantValues };
+    try { pending = JSON.parse(pendingRaw); } catch { sessionStorage.removeItem("yugma_cashfree_pending"); return; }
+    if (pending.orderId !== orderId) return;
+    setPaymentPending(true);
+    getCashfreeOrderStatus(orderId).then(async (status) => {
+      if (status.orderStatus !== "PAID") throw new Error("Payment was not completed. You can try again.");
+      await submitToGoogleSheet("Participant", pending.values);
+      sessionStorage.removeItem("yugma_cashfree_pending");
+      window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.hash}`);
+      setValues(pending.values);
+      setSubmitted(true);
+    }).catch((error) => setSubmitError(error instanceof Error ? error.message : "Could not verify your payment.")).finally(() => setPaymentPending(false));
+  }, []);
   const update = (name: keyof ParticipantValues, value: string | boolean) => { setValues((current) => ({ ...current, [name]: value })); setErrors((current) => current.filter((item) => item !== name)); };
   const setTeamStatus = (status: string) => { setValues((current) => ({ ...current, teamStatus: status, teamName: status === "I have a team" ? current.teamName : "", teamMembers: status === "I have a team" && current.teamMembers.length === 0 ? [{ name: "", github: "", linkedin: "" }] : status === "I have a team" ? current.teamMembers : [] })); setErrors((current) => current.filter((item) => item !== "teamStatus")); };
   const updateMember = (index: number, key: keyof TeamMember, value: string) => setValues((current) => ({ ...current, teamMembers: current.teamMembers.map((member, memberIndex) => memberIndex === index ? { ...member, [key]: value } : member) }));
@@ -166,7 +187,7 @@ function ParticipantForm() {
     setErrors(missing);
     return missing.length === 0;
   };
-  const next = async () => { if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); try { await submitToGoogleSheet("Participant", values); setSubmitted(true); panel.current?.scrollIntoView({ behavior: "smooth", block: "center" }); if (world.cascade < 1) gsap.to(world, { cascade: 1, duration: prefersReducedMotion() ? 0 : 4.2, ease: "power1.out" }); } catch (error) { setSubmitError(error instanceof Error ? error.message : "Could not save your registration."); } } };
+  const next = async () => { if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); try { const order = await createCashfreeOrder(values); sessionStorage.setItem("yugma_cashfree_pending", JSON.stringify({ orderId: order.orderId, values })); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { sessionStorage.removeItem("yugma_cashfree_pending"); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); } } };
   const hasError = (name: string) => errors.includes(name);
 
   return <section id="register" className="cy-section cy-register cy-participant" data-dim="0" aria-labelledby="cy-participant-title">
@@ -215,7 +236,7 @@ function ParticipantForm() {
           </div>
           {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
           {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
-          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg">{step < PARTICIPANT_STEPS.length - 1 ? "Continue" : "Submit registration"}<Arrow /></button></div>
+          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={paymentPending}>{paymentPending ? "Checking payment" : step < PARTICIPANT_STEPS.length - 1 ? "Continue" : "Pay ₹119 & submit"}<Arrow /></button></div>
         </form>}
       </div>
     </div>

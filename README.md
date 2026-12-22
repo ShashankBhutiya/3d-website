@@ -130,6 +130,29 @@ For production on a static host, wrap `handleRegistration()` in your
 platform's serverless function, or point the client elsewhere with
 `VITE_REGISTRATION_ENDPOINT=https://…`.
 
+### Cashfree participant payments
+
+Participant registration creates a Cashfree order on `/api/cashfree`, opens
+Cashfree Web Checkout, verifies the returned order status, and only then saves
+the participant in Google Sheets. Keep the Cashfree secret on the server; never
+use a `VITE_` prefix for it.
+
+Set these variables in Vercel Project Settings → Environment Variables:
+
+```text
+CASHFREE_CLIENT_ID=your-app-id
+CASHFREE_CLIENT_SECRET=your-secret-key
+CASHFREE_ENVIRONMENT=production
+CASHFREE_RETURN_URL=https://your-domain.example/?cashfree_order_id={order_id}
+```
+
+This integration is production-only. Use production Cashfree credentials and
+whitelist your public Cashfree domain before accepting payments.
+`CASHFREE_RETURN_URL` should be the exact public
+URL Cashfree is allowed to redirect to; the `{order_id}` placeholder is
+required. Redeploy after changing these variables because the server function
+reads them at runtime while the frontend build is deployed alongside it.
+
 ## Performance notes
 
 - Every route is its own lazy chunk; the 3D runtime (`vendor-3d`) is shared and

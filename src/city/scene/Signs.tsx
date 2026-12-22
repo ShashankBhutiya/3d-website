@@ -178,7 +178,7 @@ export function PrizeHologram({ mats }: { mats: Mats }) {
 }
 
 /** Until partners are announced, the skyline billboards say exactly that — and one is up for grabs (see the Sponsor section). */
-const TEASERS = ["UNDER WRAPS", "REVEALING SOON", "CLASSIFIED", "UNDER WRAPS", "STAY TUNED", "YOUR NAME HERE"];
+const TEASERS = ["UNDER WRAPS", "REVEALING SOON", "CLASSIFIED", "UNDER WRAPS", "STAY TUNED", "YUGMA 1.0"];
 
 export function PartnerSigns({ city, mats }: { city: CityLayout; mats: Mats }) {
   const names = partners.length
