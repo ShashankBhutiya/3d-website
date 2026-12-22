@@ -8,6 +8,45 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #3be8f7 #06071a;
+}
+
+html::-webkit-scrollbar {
+  width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #06071a;
+  border-left: 1px solid rgba(59, 232, 247, 0.12);
+}
+
+html::-webkit-scrollbar-thumb {
+  min-height: 72px;
+  border: 3px solid #06071a;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3be8f7 0%, #3d7bff 52%, #8f6bff 100%);
+  box-shadow: 0 0 12px rgba(59, 232, 247, 0.55);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #5cf2d6 0%, #3be8f7 48%, #ff7a3c 100%);
+}
+
+html::-webkit-scrollbar-corner {
+  background: #06071a;
+}
+
+@media (max-width: 720px) {
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 }
 
 body {

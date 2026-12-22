@@ -51,6 +51,25 @@ html.lenis body {
   overflow-x: clip;
 }
 
+.cy-menu {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cyan) var(--night);
+}
+
+.cy-menu::-webkit-scrollbar {
+  width: 10px;
+}
+
+.cy-menu::-webkit-scrollbar-track {
+  background: var(--night);
+}
+
+.cy-menu::-webkit-scrollbar-thumb {
+  border: 2px solid var(--night);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--cyan), var(--violet));
+}
+
 .cy ::selection {
   background: var(--warm);
   color: var(--warm-ink);
@@ -2466,13 +2485,25 @@ html.lenis body {
 /* ---------- Phones (art-directed: builder low, towers above) ------------------ */
 @media (max-width: 720px) {
   .cy {
+    --gx: clamp(16px, 5vw, 22px);
     font-size: 16px;
+  }
+  .cy-menu {
+    scrollbar-width: none;
+  }
+  .cy-menu::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
   .cy-nav {
     height: 64px;
   }
   .cy-menu {
     inset: 64px 0 0;
+  }
+  .cy-menu a {
+    font-size: clamp(24px, 8vw, 32px);
   }
   .cy-hero__count {
     top: 82px;
@@ -2549,6 +2580,26 @@ html.lenis body {
   .cy-form__grid,
   .cy-done__grid {
     grid-template-columns: 1fr;
+  }
+  .cy-registration-entry,
+  .cy-register__grid,
+  .cy-form-panel {
+    min-width: 0;
+  }
+  .cy-partner-card__logo-frame--light {
+    padding: 14px 8px;
+  }
+  .cy-partner-card__logo--skillful {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+  }
+  .cy-partner-card__logo--osen {
+    width: min(44vw, 175px);
+    height: 70px;
+  }
+  .cy-partner-card__separator {
+    font-size: 24px;
   }
   .cy-footer__grid {
     grid-template-columns: 1fr;
