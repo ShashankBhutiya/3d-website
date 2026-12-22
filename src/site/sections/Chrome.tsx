@@ -216,6 +216,7 @@ export function Footer() {
             </li>
           </ul>
         </div>
+        <p className="mx-footer__collab">In collaboration with <strong>Skillful × OSEN</strong></p>
       </div>
       <div className="mx-wrap mx-footer__base">
         <span>© {event.name}</span>

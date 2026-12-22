@@ -3,6 +3,8 @@ import { pad, useCountdown } from "../../shared/hooks";
 import { goTo } from "../../shared/scroll";
 import { startRegistration } from "../../shared/registration/tally";
 import { Arrow } from "./Chrome";
+import skillfulLogo from "../assets/partners/skillful.jpg";
+import osenLogo from "../assets/partners/osen-name.png";
 
 function Countdown() {
   const c = useCountdown(event.startISO);
@@ -55,6 +57,14 @@ export function Hero() {
       <h1 id="cy-title" className="sr-only">
         {event.name} — {event.kind} in {event.location.city}. {event.tagline}
       </h1>
+      <a className="cy-hero__partner" href="#partners" aria-label="Skillful × OSEN official collaboration partner">
+        <span className="cy-hero__partner-label">In collaboration with</span>
+        <span className="cy-hero__partner-brand">
+          <img src={skillfulLogo} alt="Skillful" />
+          <span aria-hidden>×</span>
+          <img src={osenLogo} alt="OSEN" />
+        </span>
+      </a>
       <Countdown />
       <div className="cy-hero__block">
         <p className="cy-label cy-hero__kicker" data-hero>

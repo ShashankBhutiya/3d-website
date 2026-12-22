@@ -177,6 +177,9 @@ export function Footer() {
               <span className="cy-label">Organised by</span>
               <strong>{event.organiser.legalName}</strong>
             </p>
+            <p className="cy-footer__collab">
+              In collaboration with <strong>Skillful × OSEN</strong>
+            </p>
             {/* Reopens the loader's ζ(½ + it) spiral, full-screen and endless. */}
             <button type="button" className="cy-footer__zeta" onClick={watchSpiral}>
               <span className="cy-footer__zeta-glyph" aria-hidden>

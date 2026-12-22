@@ -199,7 +199,7 @@ export function Partners() {
         <div className="cy-partners__head" data-reveal="l">
           <p className="cy-label cy-plate">Partners</p>
           <h2 id="cy-partners-title" className="cy-h2" data-chars>Sponsors &amp; Partners</h2>
-          <p className="cy-lead cy-lead--sm">The builders behind Yugma, on the skyline.</p>
+          <p className="cy-lead cy-lead--sm">In collaboration with Skillful × OSEN — the builders and partners behind Yugma, on the skyline.</p>
         </div>
         <ul className="cy-partner-grid" aria-label="Yugma sponsors and partners">
           {PARTNER_CARDS.map((partner) => (

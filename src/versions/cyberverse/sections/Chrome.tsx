@@ -182,6 +182,7 @@ export function CvFooter() {
       <div className="cv-container cv-footer__base">
         <span>© {event.name}</span>
         <span className="cv-mono">All times IST · UTC+5:30</span>
+        <span className="cv-footer__collab">In collaboration with <strong>Skillful × OSEN</strong></span>
       </div>
     </footer>
   );

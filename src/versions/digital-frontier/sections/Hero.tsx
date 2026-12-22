@@ -2,12 +2,14 @@ import { daysUntilStart, event } from "../../../shared/content/event";
 import { pad, useCountdown } from "../../../shared/hooks";
 import { scrollToId } from "../../../shared/components/utils";
 import { startRegistration } from "../../../shared/registration/tally";
+import { CollaborationBrand } from "../../../shared/components/CollaborationBrand";
 
 export function DfHero() {
   const c = useCountdown(event.startISO);
   return (
     <section id="top" className="df-hero" data-scrim="0" aria-labelledby="df-hero-title">
       <div className="df-container df-hero__inner">
+        <CollaborationBrand className="df-hero__collab" />
         <p className="df-hero__eyebrow" data-df-hero="fade">
           <span className="df-rule-mark" aria-hidden />
           {event.name} — {event.kind}

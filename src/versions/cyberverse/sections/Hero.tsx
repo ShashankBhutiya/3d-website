@@ -2,6 +2,7 @@ import { daysUntilStart, event } from "../../../shared/content/event";
 import { pad, useCountdown } from "../../../shared/hooks";
 import { scrollToId } from "../../../shared/components/utils";
 import { startRegistration } from "../../../shared/registration/tally";
+import { CollaborationBrand } from "../../../shared/components/CollaborationBrand";
 
 export function CvHero() {
   const c = useCountdown(event.startISO);
@@ -17,6 +18,7 @@ export function CvHero() {
   return (
     <section id="top" className="cv-hero" data-scrim="0.05" aria-labelledby="cv-hero-title">
       <div className="cv-container cv-hero__inner">
+        <CollaborationBrand className="cv-hero__collab" />
         <p className="cv-eyebrow cv-hero__eyebrow" data-hero="eyebrow">
           <span className="cv-pulse" aria-hidden />
           <span data-scramble-text>{`${event.name} · ${event.kind}`}</span>

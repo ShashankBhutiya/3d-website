@@ -5,6 +5,7 @@ import { goTo } from "../scroll";
 import { startRegistration } from "../../shared/registration/tally";
 import { world } from "../scene/world";
 import { Arrow } from "./Chrome";
+import { CollaborationBrand } from "../../shared/components/CollaborationBrand";
 
 /**
  * The title is split by the monolith: the scene publishes the monolith's
@@ -65,6 +66,7 @@ export function Hero() {
       <h1 id="mx-title" className="sr-only">
         {event.name} — {event.kind}. {event.tagline}
       </h1>
+      <CollaborationBrand className="mx-hero__collab" targetId="sponsors" />
 
       {/* Desktop/tablet: the name parted by the monolith. */}
       <p className="mx-hero__name" aria-hidden>

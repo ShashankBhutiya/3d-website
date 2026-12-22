@@ -159,6 +159,7 @@ export function DfFooter() {
         <div className="df-footer__base">
           <span>© {event.name}</span>
           <span>{event.dateLabel} · All times IST</span>
+          <span className="df-footer__collab">In collaboration with <strong>Skillful × OSEN</strong></span>
         </div>
       </div>
     </footer>

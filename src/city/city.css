@@ -433,6 +433,63 @@ html.lenis body {
   min-height: 620px;
 }
 
+.cy-hero__partner {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  transform: translateX(-50%);
+}
+
+.cy-hero__partner:hover,
+.cy-hero__partner:focus-visible {
+  color: var(--ink);
+}
+
+.cy-hero__partner-label {
+  color: var(--cyan);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cy-hero__partner-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--f-display);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.cy-hero__partner-brand img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+
+.cy-hero__partner-brand img:first-child {
+  border-radius: 11px;
+  mix-blend-mode: normal;
+}
+
+.cy-hero__partner-brand img:last-child {
+  width: 150px;
+  height: 52px;
+  object-fit: cover;
+}
+
 .cy-hero__count {
   position: absolute;
   top: 100px;
@@ -2393,6 +2450,20 @@ html.lenis body {
   color: var(--ink);
 }
 
+.cy-footer__collab {
+  margin: 14px 0 0;
+  color: var(--cyan);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cy-footer__collab strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
 /* Reopens the loader's ζ(½ + it) spiral (src/shared/loader). */
 .cy-footer__zeta {
   justify-self: start;
@@ -2542,6 +2613,23 @@ html.lenis body {
     left: var(--gx);
     right: auto;
     justify-items: start;
+  }
+  .cy-hero__partner {
+    top: 78px;
+    left: 50%;
+    gap: 9px;
+  }
+  .cy-hero__partner-label {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  .cy-hero__partner-brand img {
+    width: 42px;
+    height: 42px;
+  }
+  .cy-hero__partner-brand img:last-child {
+    width: 120px;
+    height: 44px;
   }
   .cy-hero__count strong {
     font-size: 18px;
