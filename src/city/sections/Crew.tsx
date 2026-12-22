@@ -60,7 +60,7 @@ export function Crew() {
         </div>
         <div className="cy-panel cy-sponsor__panel" data-reveal="r">
           {sent ? <div className="cy-done" role="status" aria-live="polite">
-            <p className="cy-label cy-plate">Application ready</p><h3 className="cy-done__title">Thanks, {v.fullName.trim().split(/\s+/)[0]}.</h3><p className="cy-sponsor__fine">Your application has been recorded for the {v.team} path. The team will review it and contact you with the next steps.</p><button type="button" className="cy-link" onClick={() => { setV(CREW_EMPTY); setErrors([]); setStep(0); setSent(false); }}>← Edit application</button>
+            <p className="cy-label cy-plate">Application ready</p><h3 className="cy-done__title">Thanks, {v.fullName.trim().split(/\s+/)[0]}.</h3><p className="cy-sponsor__fine">Your application has been recorded for the {v.team} path. The team will review it and contact you with the next steps.</p>
           </div> : <form className="cy-form" noValidate onSubmit={submit}>
             <p className="cy-label cy-sponsor__kicker">Start a conversation</p>
             <h3 className="cy-form__heading">Join the team</h3>

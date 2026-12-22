@@ -97,7 +97,6 @@ export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
           <h3 className="cy-done__title">You’re on the line.</h3>
           <p className="cy-tally__body">Thank you for expressing your interest in joining the Yugma Hackathon organizing team. Our team will review your response and connect with shortlisted students regarding the next steps.</p>
           <p className="cy-tally__body">Join the WhatsApp community for updates: <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">Tap here to connect</a>.</p>
-          <button type="button" className="cy-btn cy-btn--warm cy-btn--lg" onClick={() => { setValues({ ...EMPTY, team: initialTeam }); setErrors([]); setStep(0); setSubmitted(false); }}>Apply again <Arrow /></button>
         </div> : <form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
           <div className="cy-steps" aria-label="Form progress">{STEPS.map((title, index) => <span key={title} className={index === step ? "is-current" : index < step ? "is-done" : undefined}>{String(index + 1).padStart(2, "0")} {title}</span>)}</div>
           <h3 className="cy-form__heading" tabIndex={-1} ref={heading}>{STEPS[step]}</h3>
@@ -205,7 +204,6 @@ function ParticipantForm() {
           <h3 className="cy-done__title">The city is yours.</h3>
           <p className="cy-tally__body">We received your participant registration. The team will review it and contact you with the next steps.</p>
           <p className="cy-tally__body">For updates, join the <a href="https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c" target="_blank" rel="noopener noreferrer">WhatsApp group</a>.</p>
-          <button type="button" className="cy-btn cy-btn--warm cy-btn--lg" onClick={() => { setValues(EMPTY_PARTICIPANT); setErrors([]); setStep(0); setSubmitted(false); }}>Register another participant <Arrow /></button>
         </div> : <form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
           <div className="cy-steps" aria-label="Participant registration progress">{PARTICIPANT_STEPS.map((title, index) => <span key={title} className={index === step ? "is-current" : index < step ? "is-done" : undefined}>{String(index + 1).padStart(2, "0")} {title}</span>)}</div>
           <h3 className="cy-form__heading" tabIndex={-1} ref={heading}>{PARTICIPANT_STEPS[step]}</h3>

@@ -114,9 +114,6 @@ export function Sponsor() {
                 Thanks, {v.name.trim().split(/\s+/)[0]}.
               </h3>
               <p className="cy-sponsor__fine">Your enquiry has been saved. The Yugma team will contact you with the next steps.</p>
-              <button type="button" className="cy-link" onClick={() => setSent(false)}>
-                ← Edit enquiry
-              </button>
             </div>
           ) : (
             <form className="cy-form" noValidate onSubmit={submit} ref={form}>
