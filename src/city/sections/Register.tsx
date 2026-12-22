@@ -160,13 +160,14 @@ function ParticipantForm() {
     if (!orderId) return;
     const pendingRaw = sessionStorage.getItem("yugma_cashfree_pending");
     if (!pendingRaw) return;
-    let pending: { orderId: string; values: ParticipantValues };
+    let pending: { orderId: string; values: ParticipantValues; memberCount: number; totalAmount: number; pricePerMember: number };
     try { pending = JSON.parse(pendingRaw); } catch { sessionStorage.removeItem("yugma_cashfree_pending"); return; }
     if (pending.orderId !== orderId) return;
     setPaymentPending(true);
     getCashfreeOrderStatus(orderId).then(async (status) => {
       if (status.orderStatus !== "PAID") throw new Error("Payment was not completed. You can try again.");
-      await submitToGoogleSheet("Participant", pending.values);
+      if (status.orderCurrency !== "INR" || status.orderAmount !== pending.totalAmount) throw new Error("The paid amount could not be verified. Please contact Team Yugma.");
+      await submitToGoogleSheet("Participant", { ...pending.values, cashfreeOrderId: orderId, paymentStatus: "PAID", paymentAmount: pending.totalAmount, pricePerMember: pending.pricePerMember, paidMemberCount: pending.memberCount });
       sessionStorage.removeItem("yugma_cashfree_pending");
       window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.hash}`);
       setValues(pending.values);
@@ -187,7 +188,7 @@ function ParticipantForm() {
     setErrors(missing);
     return missing.length === 0;
   };
-  const next = async () => { if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); try { const order = await createCashfreeOrder(values); sessionStorage.setItem("yugma_cashfree_pending", JSON.stringify({ orderId: order.orderId, values })); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { sessionStorage.removeItem("yugma_cashfree_pending"); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); } } };
+  const next = async () => { if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); try { const order = await createCashfreeOrder(values); sessionStorage.setItem("yugma_cashfree_pending", JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember })); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { sessionStorage.removeItem("yugma_cashfree_pending"); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); } } };
   const hasError = (name: string) => errors.includes(name);
 
   return <section id="register" className="cy-section cy-register cy-participant" data-dim="0" aria-labelledby="cy-participant-title">
@@ -230,7 +231,15 @@ function ParticipantForm() {
               <ParticipantChoice label="Do you need financial aid? — optional" name="aid" options={["Yes", "No"]} value={values.aid} onChange={update} />
             </>}
             {step === 3 && <>
-              <div className="cy-field cy-field--full cy-payment-note"><p className="cy-field__label">Cashfree payment <span className="cy-dim">₹119 early bird entry</span></p><p className="cy-field__hint">Payment will be collected securely through Cashfree after the registration flow. No payment screenshot upload is required.</p></div>
+              <div className="cy-field cy-field--full cy-payment-summary">
+                <p className="cy-field__label">Payment summary</p>
+                <div className="cy-payment-summary__rows">
+                  <span>Registered members</span><strong>{values.teamStatus === "I have a team" ? values.teamMembers.length + 1 : 1}</strong>
+                  <span>Price per member</span><strong>₹119</strong>
+                  <span className="cy-payment-summary__total-label">Total payable</span><strong className="cy-payment-summary__total">₹{119 * (values.teamStatus === "I have a team" ? values.teamMembers.length + 1 : 1)}</strong>
+                </div>
+                <p className="cy-field__hint">One combined Cashfree payment is collected for the whole team. Every member is charged equally at ₹119 per person.</p>
+              </div>
               <div className="cy-field cy-field--full cy-checks"><label className="cy-check"><input type="checkbox" checked={values.terms} onChange={(e) => update("terms", e.target.checked)} aria-invalid={hasError("terms")} /><span>I agree to the buildathon <Link to="/code-of-conduct">code of conduct</Link> and event guidelines.</span></label></div>
             </>}
           </div>

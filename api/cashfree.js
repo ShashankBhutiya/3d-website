@@ -1,5 +1,5 @@
 const API_VERSION = process.env.CASHFREE_API_VERSION || "2025-01-01";
-const ORDER_AMOUNT = 119;
+const PRICE_PER_MEMBER = 119;
 
 function send(res, status, body) {
   res.statusCode = status;
@@ -55,9 +55,12 @@ async function createOrder(req, res) {
   const fullName = String(body.fullName || "").trim();
   const email = String(body.email || "").trim();
   const phone = phoneNumber(body.phone);
+  const teamMembers = Array.isArray(body.teamMembers) ? body.teamMembers : [];
+  const memberCount = body.teamStatus === "I have a team" ? 1 + teamMembers.length : 1;
   if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || phone.length !== 10) {
     return send(res, 400, { message: "A valid name, email and 10-digit phone number are required." });
   }
+  if (memberCount < 1 || memberCount > 5) return send(res, 400, { message: "A team must contain between 1 and 5 members." });
 
   const config = cashfreeConfig();
   const orderId = `yugma_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
@@ -68,7 +71,7 @@ async function createOrder(req, res) {
     headers: headers(config),
     body: JSON.stringify({
       order_id: orderId,
-      order_amount: ORDER_AMOUNT,
+      order_amount: PRICE_PER_MEMBER * memberCount,
       order_currency: "INR",
       customer_details: {
         customer_id: `yugma_${phone}_${Date.now()}`,
@@ -86,7 +89,7 @@ async function createOrder(req, res) {
     console.error("[cashfree:create-order]", response.status, result);
     return send(res, 502, { message: result.message || "Cashfree could not create the payment order." });
   }
-  return send(res, 200, { orderId, paymentSessionId: result.payment_session_id, environment: config.environment, returnUrl });
+  return send(res, 200, { orderId, paymentSessionId: result.payment_session_id, environment: config.environment, returnUrl, memberCount, totalAmount: PRICE_PER_MEMBER * memberCount, pricePerMember: PRICE_PER_MEMBER });
 }
 
 async function getStatus(req, res) {
@@ -97,7 +100,7 @@ async function getStatus(req, res) {
   const response = await fetch(`${config.baseUrl}/orders/${encodeURIComponent(orderId)}`, { headers: headers(config) });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) return send(res, 502, { message: result.message || "Could not verify the Cashfree order." });
-  return send(res, 200, { orderId, orderStatus: result.order_status || "UNKNOWN" });
+  return send(res, 200, { orderId, orderStatus: result.order_status || "UNKNOWN", orderAmount: Number(result.order_amount || 0), orderCurrency: result.order_currency || "INR" });
 }
 
 export default async function handler(req, res) {

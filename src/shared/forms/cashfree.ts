@@ -1,4 +1,4 @@
-type CashfreeOrder = { orderId: string; paymentSessionId: string; environment: "sandbox" | "production"; returnUrl: string };
+type CashfreeOrder = { orderId: string; paymentSessionId: string; environment: "sandbox" | "production"; returnUrl: string; memberCount: number; totalAmount: number; pricePerMember: number };
 
 type CashfreeWindow = Window & {
   Cashfree?: (options: { mode: "sandbox" | "production" }) => {
@@ -47,5 +47,5 @@ export async function getCashfreeOrderStatus(orderId: string) {
   const response = await fetch(`/api/cashfree?order_id=${encodeURIComponent(orderId)}`, { cache: "no-store" });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.message || "Could not verify payment status.");
-  return result as { orderId: string; orderStatus: string };
+  return result as { orderId: string; orderStatus: string; orderAmount: number; orderCurrency: string };
 }
