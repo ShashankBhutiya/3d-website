@@ -37,6 +37,7 @@ export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
   const [errors, setErrors] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -68,15 +69,18 @@ export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
   };
 
   const next = async () => {
+    if (isSubmitting) return;
     if (!validate()) return;
     if (step < STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); }
     else {
       setSubmitError("");
+      setIsSubmitting(true);
       try {
         await submitToGoogleSheet("CommitteeVolunteer", values);
         setSubmitted(true);
       } catch (error) {
         setSubmitError(error instanceof Error ? error.message : "Could not save your application.");
+        setIsSubmitting(false);
       }
     }
   };
@@ -124,7 +128,7 @@ export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
           </div>
           {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
           {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
-          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg">{step < STEPS.length - 1 ? "Continue" : "Send application"}<Arrow /></button></div>
+          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" disabled={isSubmitting} onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={isSubmitting}>{isSubmitting ? "Submitting…" : step < STEPS.length - 1 ? "Continue" : "Send application"}<Arrow /></button></div>
         </form>}
       </div>
     </div>
@@ -151,6 +155,7 @@ function ParticipantForm() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [paymentPending, setPaymentPending] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -187,7 +192,7 @@ function ParticipantForm() {
     setErrors(missing);
     return missing.length === 0;
   };
-  const next = async () => { if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); try { const order = await createCashfreeOrder(values); sessionStorage.setItem("yugma_cashfree_pending", JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember })); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { sessionStorage.removeItem("yugma_cashfree_pending"); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); } } };
+  const next = async () => { if (isSubmitting || !validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); setIsSubmitting(true); try { const order = await createCashfreeOrder(values); sessionStorage.setItem("yugma_cashfree_pending", JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember })); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { sessionStorage.removeItem("yugma_cashfree_pending"); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); setIsSubmitting(false); } } };
   const hasError = (name: string) => errors.includes(name);
 
   return <section id="register" className="cy-section cy-register cy-participant" data-dim="0" aria-labelledby="cy-participant-title">
@@ -243,7 +248,7 @@ function ParticipantForm() {
           </div>
           {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
           {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
-          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={paymentPending}>{paymentPending ? "Checking payment" : step < PARTICIPANT_STEPS.length - 1 ? "Continue" : "Pay ₹119 & submit"}<Arrow /></button></div>
+          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" disabled={isSubmitting || paymentPending} onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={isSubmitting || paymentPending}>{isSubmitting ? "Submitting…" : paymentPending ? "Checking payment" : step < PARTICIPANT_STEPS.length - 1 ? "Continue" : "Pay ₹119 & submit"}<Arrow /></button></div>
         </form>}
       </div>
     </div>

@@ -41,9 +41,10 @@ export function Crew() {
   const [errors, setErrors] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const setValue = (name: keyof CrewFormValues, value: string | string[]) => { setV((current) => ({ ...current, [name]: value })); setErrors((current) => current.filter((item) => item !== name)); };
   const validate = () => { const missing: string[] = []; if (step === 0) ["fullName", "age", "city", "college", "field", "course", "year"].forEach((key) => { if (!v[key as keyof CrewFormValues]) missing.push(key); }); if (step === 1) { ["contact", "whatsapp", "email", "linkedin"].forEach((key) => { if (!v[key as keyof CrewFormValues]) missing.push(key); }); if (v.email && !/^\S+@\S+\.\S+$/.test(v.email)) missing.push("email"); if (v.linkedin && !/^https?:\/\//i.test(v.linkedin)) missing.push("linkedin"); } if (step === 2) { if (!v.team) missing.push("team"); if (!v.roles.length) missing.push("roles"); if (!v.available) missing.push("available"); } setErrors(missing); return missing.length === 0; };
-  const submit = async (event: React.FormEvent) => { event.preventDefault(); if (!validate()) return; if (step < CREW_STEPS.length - 1) setStep((current) => current + 1); else { setSubmitError(""); try { await submitToGoogleSheet("CommitteeVolunteer", v); setSent(true); } catch (error) { setSubmitError(error instanceof Error ? error.message : "Could not save your application."); } } };
+  const submit = async (event: React.FormEvent) => { event.preventDefault(); if (isSubmitting || !validate()) return; if (step < CREW_STEPS.length - 1) setStep((current) => current + 1); else { setSubmitError(""); setIsSubmitting(true); try { await submitToGoogleSheet("CommitteeVolunteer", v); setSent(true); } catch (error) { setSubmitError(error instanceof Error ? error.message : "Could not save your application."); setIsSubmitting(false); } } };
   const openParticipantRegistration = () => { window.dispatchEvent(new CustomEvent("yugma:registration-mode", { detail: { mode: "participant" } })); requestAnimationFrame(() => document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" })); };
   return (
     <section id="join" className="cy-section cy-crew" data-dim="0.6" aria-labelledby="cy-crew-title">
@@ -72,7 +73,7 @@ export function Crew() {
             </div>
             {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
             {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
-            <div className="cy-sponsor__submit"><div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--cool cy-btn--lg">{step < CREW_STEPS.length - 1 ? "Continue" : "Send application"} <Arrow /></button></div><p className="cy-sponsor__fine">Selected applicants will be contacted by Team Yugma.</p></div>
+            <div className="cy-sponsor__submit"><div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" disabled={isSubmitting} onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--cool cy-btn--lg" disabled={isSubmitting}>{isSubmitting ? "Submitting…" : step < CREW_STEPS.length - 1 ? "Continue" : "Send application"} <Arrow /></button></div><p className="cy-sponsor__fine">Selected applicants will be contacted by Team Yugma.</p></div>
           </form>}
         </div>
       </div>

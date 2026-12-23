@@ -27,6 +27,7 @@ export function Sponsor() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [sent, setSent] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const doneTitle = useRef<HTMLHeadingElement>(null);
 
@@ -38,6 +39,7 @@ export function Sponsor() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const found = validate(v);
     setErrors(found);
     const first = (Object.keys(found) as Field[])[0];
@@ -46,12 +48,14 @@ export function Sponsor() {
       return;
     }
     setSubmitError("");
+    setIsSubmitting(true);
     try {
       await submitToGoogleSheet("Sponsor", { ...v, ways: CHOICES.filter((c) => v.ways.includes(c.id)).map((c) => c.title) });
       setSent(true);
       requestAnimationFrame(() => doneTitle.current?.focus());
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "Could not save your enquiry.");
+      setIsSubmitting(false);
     }
   };
 
@@ -151,8 +155,8 @@ export function Sponsor() {
                 </div>
               </div>
               <div className="cy-sponsor__submit">
-                <button type="submit" className="cy-btn cy-btn--cool cy-btn--lg">
-                  Send enquiry <Arrow />
+                <button type="submit" className="cy-btn cy-btn--cool cy-btn--lg" disabled={isSubmitting}>
+                  {isSubmitting ? "Submitting…" : "Send enquiry"} <Arrow />
                 </button>
                 <p className="cy-sponsor__fine">{sponsorship.note}</p>
                 {submitError && <p className="cy-field__err" role="alert">{submitError}</p>}
