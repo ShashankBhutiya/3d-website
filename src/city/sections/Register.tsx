@@ -38,6 +38,7 @@ export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sameWhatsapp, setSameWhatsapp] = useState(true);
   const panel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -51,7 +52,7 @@ export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
   }, [submitted]);
 
   const update = (name: keyof Values, value: string | string[]) => {
-    setValues((current) => ({ ...current, [name]: value }));
+    setValues((current) => ({ ...current, [name]: value, ...(name === "contact" && sameWhatsapp ? { whatsapp: String(value) } : {}) }));
     setErrors((current) => current.filter((item) => item !== name));
   };
 
@@ -116,7 +117,8 @@ export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
             </>}
             {step === 1 && <>
               <TextField label="Contact number *" name="contact" value={values.contact} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("contact")} />
-              <TextField label="WhatsApp number *" name="whatsapp" value={values.whatsapp} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("whatsapp")} />
+              <label className="cy-check cy-field--full"><input type="checkbox" checked={sameWhatsapp} onChange={(e) => { setSameWhatsapp(e.target.checked); if (e.target.checked) update("whatsapp", values.contact); }} /><span>WhatsApp number is the same as contact number</span></label>
+              <TextField label="WhatsApp number *" name="whatsapp" value={values.whatsapp} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("whatsapp")} disabled={sameWhatsapp} />
               <TextField label="E-mail address *" name="email" value={values.email} onChange={update} type="email" placeholder="you@domain.com" aria-invalid={hasError("email")} />
               <TextField label="LinkedIn profile URL *" name="linkedin" value={values.linkedin} onChange={update} type="url" placeholder="https://linkedin.com/in/you" aria-invalid={hasError("linkedin")} />
             </>}
@@ -137,8 +139,8 @@ export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
 
 const PARTICIPANT_STEPS = ["Your build", "Your team", "Your plan", "Confirm"] as const;
 type TeamMember = { name: string; github: string; linkedin: string };
-type ParticipantValues = { fullName: string; role: string; teamStatus: string; teamName: string; phone: string; email: string; city: string; experience: string; heard: string; teamMembers: TeamMember[]; portfolio: string; linkedin: string; travel: string; idea: string; aid: string; terms: boolean };
-const EMPTY_PARTICIPANT: ParticipantValues = { fullName: "", role: "", teamStatus: "", teamName: "", phone: "", email: "", city: "", experience: "", heard: "", teamMembers: [], portfolio: "", linkedin: "", travel: "", idea: "", aid: "", terms: false };
+type ParticipantValues = { fullName: string; role: string; teamStatus: string; teamName: string; phone: string; whatsapp: string; email: string; city: string; experience: string; heard: string; teamMembers: TeamMember[]; portfolio: string; linkedin: string; travel: string; idea: string; aid: string; terms: boolean };
+const EMPTY_PARTICIPANT: ParticipantValues = { fullName: "", role: "", teamStatus: "", teamName: "", phone: "", whatsapp: "", email: "", city: "", experience: "", heard: "", teamMembers: [], portfolio: "", linkedin: "", travel: "", idea: "", aid: "", terms: false };
 
 function ParticipantText({ label, name, value, onChange, ...rest }: { label: string; name: keyof ParticipantValues; value: string; onChange: (name: keyof ParticipantValues, value: string) => void } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "name" | "value">) {
   return <div className="cy-field"><label className="cy-field__label" htmlFor={`participant-${name}`}>{label}</label><input id={`participant-${name}`} className="cy-input" value={value} onChange={(e) => onChange(name, e.target.value)} {...rest} /></div>;
@@ -156,6 +158,7 @@ function ParticipantForm() {
   const [submitError, setSubmitError] = useState("");
   const [paymentPending, setPaymentPending] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sameWhatsapp, setSameWhatsapp] = useState(true);
   const panel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -178,14 +181,14 @@ function ParticipantForm() {
       setSubmitted(true);
     }).catch((error) => setSubmitError(error instanceof Error ? error.message : "Could not verify your payment.")).finally(() => setPaymentPending(false));
   }, []);
-  const update = (name: keyof ParticipantValues, value: string | boolean) => { setValues((current) => ({ ...current, [name]: value })); setErrors((current) => current.filter((item) => item !== name)); };
+  const update = (name: keyof ParticipantValues, value: string | boolean) => { setValues((current) => { const next = { ...current, [name]: value } as ParticipantValues; if (name === "phone" && sameWhatsapp) next.whatsapp = String(value); return next; }); setErrors((current) => current.filter((item) => item !== name)); };
   const setTeamStatus = (status: string) => { setValues((current) => ({ ...current, teamStatus: status, teamName: status === "I have a team" ? current.teamName : "", teamMembers: status === "I have a team" && current.teamMembers.length === 0 ? [{ name: "", github: "", linkedin: "" }] : status === "I have a team" ? current.teamMembers : [] })); setErrors((current) => current.filter((item) => item !== "teamStatus")); };
   const updateMember = (index: number, key: keyof TeamMember, value: string) => setValues((current) => ({ ...current, teamMembers: current.teamMembers.map((member, memberIndex) => memberIndex === index ? { ...member, [key]: value } : member) }));
   const addMember = () => setValues((current) => current.teamMembers.length < 4 ? { ...current, teamMembers: [...current.teamMembers, { name: "", github: "", linkedin: "" }] } : current);
   const removeMember = (index: number) => setValues((current) => ({ ...current, teamMembers: current.teamMembers.filter((_, memberIndex) => memberIndex !== index) }));
   const validate = () => {
     const missing: string[] = [];
-    if (step === 0) ["fullName", "role", "phone", "email", "city", "experience", "heard"].forEach((key) => { if (!values[key as keyof ParticipantValues]) missing.push(key); });
+    if (step === 0) ["fullName", "role", "phone", "whatsapp", "email", "city", "experience", "heard"].forEach((key) => { if (!values[key as keyof ParticipantValues]) missing.push(key); });
     if (step === 1) { if (!values.teamStatus) missing.push("teamStatus"); if (values.teamStatus === "I have a team" && !values.teamName.trim()) missing.push("teamName"); if (values.teamStatus === "I have a team" && !values.teamMembers.length) missing.push("teamMembers"); values.teamMembers.forEach((member, index) => { if (!member.name || !/^https?:\/\//i.test(member.github) || !/^https?:\/\//i.test(member.linkedin)) missing.push(`teamMember-${index}`); }); }
     if (step === 2) { if (!values.travel) missing.push("travel"); if (values.email && !/^\S+@\S+\.\S+$/.test(values.email)) missing.push("email"); }
     if (step === 3 && !values.terms) missing.push("terms");
@@ -217,6 +220,8 @@ function ParticipantForm() {
               <ParticipantText label="Full name *" name="fullName" value={values.fullName} onChange={update} placeholder="Ada Lovelace" aria-invalid={hasError("fullName")} />
               <ParticipantChoice label="Primary role *" name="role" options={["Developer", "Designer", "Data / AI", "Product", "Student", "Other"]} value={values.role} onChange={update} />
               <ParticipantText label="Phone number *" name="phone" value={values.phone} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("phone")} />
+              <label className="cy-check cy-field--full"><input type="checkbox" checked={sameWhatsapp} onChange={(e) => { setSameWhatsapp(e.target.checked); if (e.target.checked) update("whatsapp", values.phone); }} /><span>WhatsApp number is the same as contact number</span></label>
+              <ParticipantText label="WhatsApp number *" name="whatsapp" value={values.whatsapp} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("whatsapp")} disabled={sameWhatsapp} />
               <ParticipantText label="Email address *" name="email" value={values.email} onChange={update} type="email" placeholder="you@domain.com" aria-invalid={hasError("email")} />
               <ParticipantText label="City *" name="city" value={values.city} onChange={update} placeholder="Indore" aria-invalid={hasError("city")} />
               <ParticipantChoice label="Hackathon experience *" name="experience" options={["First hackathon", "1–3 hackathons", "4 or more"]} value={values.experience} onChange={update} />
