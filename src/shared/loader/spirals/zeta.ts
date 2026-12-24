@@ -1,18 +1,12 @@
-import { advanceT, CurveSampler, PaceClock } from "../zeta/zeta";
-import { framingBounds, grow, pointBox, type Box } from "./framing";
+import { advanceT, CurveSampler, PaceClock } from "../../zeta/zeta";
+import { framingBounds, grow, pointBox, type Box } from "../framing";
+import { CYAN, FLARE_S, glow, NIGHT, WARM, type Ctx2D, type LoaderSpiral, type SpiralEvent, type SpiralOptions } from "./canvas";
 
 /**
  * Draws ζ(½ + it) as it is traced: cyan loops on night, a bright head, and the warm origin
  * that every loop passes through at a zero. Thread-agnostic: the same class runs inside the
  * loader's worker (OffscreenCanvas) or, as a fallback, on the main thread.
  */
-
-export type Ctx2D = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
-export type SpiralEvent = { type: "zero"; n: number; t: number };
-
-const NIGHT = "#06071a";
-const CYAN = "59, 232, 247";
-const WARM = "255, 122, 60";
 
 /** World box the first stretch of the curve (t ≤ 60) lives in: Re −1.5…3.7, Im −2.3…2.2. */
 const BASE = { x0: -1.7, x1: 3.9, y0: -2.5, y1: 2.5 };
@@ -23,7 +17,6 @@ const AGE_TAU = 8; // s: older loops dim towards AGE_FLOOR, never vanish
 const AGE_FLOOR = 0.4;
 const FRAME_TAU = 1.5; // s: how quickly the view eases out when the curve grows
 const PULSE_S = 0.6;
-const FLARE_S = 0.5;
 // Endless viewing: keep the most recent loops, fade older ones out, and drop drawn samples.
 // The normal 4–5 s loader passes ~12 zeros, so it never reaches these.
 const KEEP_LOOPS = 48;
@@ -32,7 +25,7 @@ const COMPACT_AT = 8192;
 
 type Chunk = { path: Path2D; born: number; tEnd: number; box: Box; retireAt: number };
 
-export class SpiralRenderer {
+export class ZetaSpiral implements LoaderSpiral {
   static readonly REDUCED_T = 50;
 
   private readonly ctx: Ctx2D;
@@ -54,13 +47,14 @@ export class SpiralRenderer {
   private pulseAt = -Infinity;
   private flareAt = Infinity;
 
-  constructor(ctx: Ctx2D, opts: { reduced: boolean; onEvent: (e: SpiralEvent) => void }) {
+  constructor(ctx: Ctx2D, opts: SpiralOptions) {
     this.ctx = ctx;
     this.reduced = opts.reduced;
     this.onEvent = opts.onEvent;
     this.openBox = pointBox(this.sampler.data[1], this.sampler.data[2]);
     if (this.reduced) {
-      this.sampler.advanceTo(SpiralRenderer.REDUCED_T);
+      this.sampler.advanceTo(ZetaSpiral.REDUCED_T);
+      this.onEvent({ type: "readout", text: `${this.sampler.zeros.length} zeros · t ≤ ${ZetaSpiral.REDUCED_T}` });
       this.ingest();
     }
   }
@@ -83,7 +77,7 @@ export class SpiralRenderer {
     // paused instead of computing minutes of curve in one frame.
     this.sampler.advanceTo(advanceT(0, this.clock.tick(elapsedSec)), (n, t) => {
       this.pulseAt = this.elapsed;
-      this.onEvent({ type: "zero", n, t });
+      this.onEvent({ type: "readout", text: `zero ${n} · t = ${t.toFixed(4)}` });
     });
     this.ingest();
     this.retire();
@@ -244,13 +238,4 @@ export class SpiralRenderer {
     ctx.arc(ox, oy, 4 * dpr * Math.sqrt(r), 0, Math.PI * 2);
     ctx.fill();
   }
-}
-
-function glow(ctx: Ctx2D, x: number, y: number, radius: number, rgb: string, alpha: number) {
-  const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  g.addColorStop(0, `rgba(${rgb}, ${alpha})`);
-  g.addColorStop(0.35, `rgba(${rgb}, ${alpha * 0.35})`);
-  g.addColorStop(1, `rgba(${rgb}, 0)`);
-  ctx.fillStyle = g;
-  ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
 }

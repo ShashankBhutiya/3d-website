@@ -4,11 +4,12 @@
  * don't run JavaScript (most AI crawlers), robots.txt, sitemap.xml and llms.txt.
  * Used only by server/seoPlugin.ts at build time; never shipped to the browser.
  */
-import { event, faqs, sealed, sponsorship, travel } from "./event";
+import { event, faqs, rounds, sealed, sponsorship, travel } from "./event";
 import { REASONS, milestones, sponsorPitch } from "./derived";
 import { conduct, guidelines, rulesUpdated } from "./rules";
 import { business, contactDetails, linkParts, phoneHref, policies, policiesUpdated, type Policy } from "./policies";
-import { guidelinesPage, joinPage, site, SITE_URL, travelPage } from "./site";
+import { criteriaPage, guidelinesPage, joinPage, site, SITE_URL, sponsorPage, travelPage } from "./site";
+import { evaluation } from "./evaluation";
 import type { CrewPath } from "./crew";
 import { crew } from "./crew";
 
@@ -29,7 +30,7 @@ const ID = {
 };
 
 /** Markdown twins of the indexable pages, emitted next to llms.txt. */
-export const MD = { home: "/index.md", join: "/join.md", travel: "/travel.md", guidelines: "/guidelines.md" } as const;
+export const MD = { home: "/index.md", join: "/join.md", travel: "/travel.md", guidelines: "/guidelines.md", criteria: "/criteria.md", sponsor: "/sponsor.md" } as const;
 
 /** Facts that are deliberately unannounced, listed so answer engines don't fill the gaps. */
 const unannounced = [
@@ -268,6 +269,33 @@ function joinJsonLd() {
   ]);
 }
 
+type SimplePage = { path: string; title: string; description: string; updated: { iso: string; label: string } };
+function simpleJsonLd(p: SimplePage, crumb: string) {
+  const url = abs(p.path);
+  return ldScript([
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: p.title,
+      description: p.description,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": ID.website },
+      about: { "@id": ID.event },
+      dateModified: p.updated.iso,
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: event.name, item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: crumb, item: url },
+      ],
+    },
+  ]);
+}
+
 function policyJsonLd(p: Policy) {
   const url = abs(p.path);
   return ldScript([
@@ -382,6 +410,11 @@ export const joinHead = () =>
     ld: joinJsonLd(),
   });
 
+const simpleHead = (p: SimplePage, md: string, crumb: string) =>
+  headFor({ path: p.path, title: p.title, description: p.description, socialTitle: p.title, socialDescription: p.description, md, ld: simpleJsonLd(p, crumb) });
+export const criteriaHead = () => simpleHead(criteriaPage, MD.criteria, "Selection & winning criteria");
+export const sponsorHead = () => simpleHead(sponsorPage, MD.sponsor, "Sponsor");
+
 export const policyHead = (p: Policy) =>
   headFor({
     path: p.path,
@@ -402,7 +435,9 @@ const richHtml = (text: string) =>
 const policyLinksHtml = () =>
   [
     `<a href="${guidelinesPage.path}">Guidelines</a>`,
+    `<a href="${criteriaPage.path}">Selection &amp; winning criteria</a>`,
     `<a href="${travelPage.path}">Travel together</a>`,
+    `<a href="${sponsorPage.path}">Sponsor</a>`,
     `<a href="${joinPage.path}">Volunteer or join the core team</a>`,
     ...policies.map((p) => `<a href="${p.path}">${esc(p.title)}</a>`),
   ].join(" · ");
@@ -423,7 +458,7 @@ export function prerenderHtml(buildDate: Date) {
     ["Who can join", esc(event.eligibility)],
     ["Team size", esc(`${event.team.min} to ${event.team.max} members`)],
     ["Entry fee", esc(`${event.fee.label}: ${event.fee.amount} ${event.fee.per}`)],
-    ["Prize pool", esc(`${event.prizePoolLong} (${event.prizeNote.toLowerCase()})`)],
+    [esc(event.prizeLabel), esc(`${event.prizePoolLong} (${event.prizeNote.toLowerCase()})`)],
     [
       "Registration",
       `Open now, closes <time datetime="${dateOnly(event.registrationDeadlineISO)}">${esc(event.registrationDeadline)}</time>`,
@@ -472,18 +507,14 @@ export function prerenderHtml(buildDate: Date) {
               ${sealedItems.map((s) => `<h3>${esc(s.title)}</h3><p>${esc(s.body)}</p>`).join("\n              ")}
             </section>
 
-            <section id="sponsor">
-              <h2>${esc(`Sponsor ${event.name}`)}</h2>
-              <p>${esc(`${sponsorPitch} ${sponsorship.note}`)}</p>
-              <ul>${sponsorship.ways.map((w) => `<li><strong>${esc(w.title)}:</strong> ${esc(w.body)}</li>`).join("")}</ul>
-              <p>To sponsor, write to <a href="mailto:${esc(event.contactEmail)}?subject=${encodeURIComponent(`Sponsoring ${event.name}`)}">${esc(event.contactEmail)}</a>.</p>
-            </section>
-
-            <section id="join">
-              <h2>${esc(`${crew.kicker}: volunteer or join the core team`)}</h2>
-              <p>${esc(crew.lead)}</p>
-              ${crew.paths.map((p) => `<h3>${esc(`${p.name}: ${p.reward.toLowerCase()}`)}</h3><p>${esc(p.summary)}</p><ul>${p.commitment.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`).join("\n              ")}
-              <p>${esc(crew.rule)} <a href="${joinPage.path}">Teams, timeline, FAQ and how to apply</a>.</p>
+            <section id="more">
+              <h2>More about ${esc(event.name)}</h2>
+              <ul>
+                <li><a href="${criteriaPage.path}">Selection &amp; winning criteria</a>: ${esc(criteriaPage.description)}</li>
+                <li><a href="${sponsorPage.path}">Sponsor ${esc(event.name)}</a>: ${esc(sponsorPage.description)}</li>
+                <li><a href="${joinPage.path}">Volunteer or join the core team</a>: ${esc(crew.lead)}</li>
+                <li><a href="${travelPage.path}">Travel together</a>: ${esc(travelPage.description)}</li>
+              </ul>
             </section>
 
             <section id="faq">
@@ -623,6 +654,55 @@ export function joinPrerenderHtml() {
     `;
 }
 
+/** Static twin of /criteria, read from evaluation.ts and event.ts. */
+export function criteriaPrerenderHtml() {
+  return `
+      <div id="prerender">
+        <header><a href="/">${esc(event.name)}</a> · <a href="/#register">Register</a></header>
+        <main>
+          <article>
+            <h1>${esc(`${event.name}: selection and winning criteria`)}</h1>
+            <p>${esc(evaluation.lead)}</p>
+            <section id="road">
+              <h2>How selection works</h2>
+              <ol>${rounds.map((r) => `<li><strong>${esc(r.when)}:</strong> ${esc(r.title)}. ${esc(r.detail)}</li>`).join("")}</ol>
+            </section>
+            ${evaluation.rounds
+              .map(
+                (r) => `<section id="${r.id}">
+              <h2>${esc(r.title)}</h2>
+              <p>${esc(r.note)}</p>
+              <table><thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">What it means</th></tr></thead><tbody>${r.criteria.map((c) => `<tr><th scope="row">${esc(c.name)}</th><td>${c.weight}%</td><td>${esc(c.description)}</td></tr>`).join("")}</tbody></table>
+            </section>`,
+              )
+              .join("\n            ")}
+            <p>${esc(`${event.prizeLabel}: ${event.prizePoolLong} (${event.prizeNote.toLowerCase()}).`)}</p>
+            <section id="schedule"><h2>${esc(sealed.schedule.title)}</h2><p>${esc(sealed.schedule.body)}</p></section>
+          </article>
+        </main>
+        <footer><p><a href="/">${esc(event.name)}</a> · ${esc(event.dateLabel)} · ${esc(event.location.hub)}</p><p>${policyLinksHtml()}</p></footer>
+      </div>
+    `;
+}
+
+/** Static twin of /sponsor, read from event.ts. */
+export function sponsorPrerenderHtml() {
+  return `
+      <div id="prerender">
+        <header><a href="/">${esc(event.name)}</a> · <a href="/#register">Register</a></header>
+        <main>
+          <article>
+            <h1>${esc(`Sponsor ${event.name}`)}</h1>
+            <p>${esc(`${sponsorPitch} ${sponsorship.note}`)}</p>
+            <ul>${sponsorship.ways.map((w) => `<li><strong>${esc(w.title)}:</strong> ${esc(w.body)}</li>`).join("")}</ul>
+            <p>To sponsor, write to <a href="mailto:${esc(event.contactEmail)}?subject=${encodeURIComponent(`Sponsoring ${event.name}`)}">${esc(event.contactEmail)}</a>.</p>
+          </article>
+        </main>
+        <footer><p><a href="/">${esc(event.name)}</a> · ${esc(event.dateLabel)} · ${esc(event.location.hub)}</p><p>${policyLinksHtml()}</p></footer>
+      </div>
+    `;
+}
+
 /** Static twin of a policy page, read from policies.ts. */
 export function policyPrerenderHtml(p: Policy) {
   const contact =
@@ -686,6 +766,14 @@ export function sitemapXml(buildDate: Date) {
     <loc>${abs(joinPage.path)}</loc>
     <lastmod>${crew.updated.iso}</lastmod>
   </url>
+  <url>
+    <loc>${abs(criteriaPage.path)}</loc>
+    <lastmod>${criteriaPage.updated.iso}</lastmod>
+  </url>
+  <url>
+    <loc>${abs(sponsorPage.path)}</loc>
+    <lastmod>${sponsorPage.updated.iso}</lastmod>
+  </url>
 ${policies
   .map(
     (p) => `  <url>
@@ -718,7 +806,7 @@ export function llmsTxt(buildDate: Date) {
     `- Who can join: ${event.eligibility}; no prior hackathon experience needed`,
     `- Team size: ${event.team.min} to ${event.team.max} members; solo builders welcome`,
     `- Entry fee: ${event.fee.label} ${event.fee.amount} ${event.fee.per}`,
-    `- Prize pool: ${event.prizePoolLong} (${event.prizeNote.toLowerCase()})`,
+    `- ${event.prizeLabel}: ${event.prizePoolLong} (${event.prizeNote.toLowerCase()})`,
     `- Registration: open now, closes ${event.registrationDeadline}`,
     `- Organised by: ${event.organiser.legalName}`,
     `- Contact: ${event.contactEmail}${business.phone ? `, ${business.phone}` : ""}`,
@@ -756,9 +844,10 @@ export function llmsTxt(buildDate: Date) {
     `- [${event.name} official site](${SITE_URL}/): event details, FAQ and registration`,
     `- [Register](${SITE_URL}/#register): registration closes ${event.registrationDeadline}`,
     `- [Guidelines & Code of Conduct](${abs(guidelinesPage.path)}): eligibility, teams, submissions, judging, conduct and how to report a concern (last updated ${rulesUpdated.label})`,
+    `- [Selection & winning criteria](${abs(criteriaPage.path)}): the two judging rounds and the weight of each criterion`,
     `- [Travel together](${abs(travelPage.path)}): get connected with other participants travelling from your city, to plan the trip as a group (Yugma doesn't book or pay for travel)`,
     `- [Volunteer or join the core team](${abs(joinPage.path)}): selected core committee roles get a performance-based stipend (not guaranteed for every member); volunteers help at the event and get a certificate`,
-    `- [Sponsor ${event.name}](${SITE_URL}/#sponsor): back the prizes, set a challenge, send mentors, give tools and credits, or fuel the 36 hours`,
+    `- [Sponsor ${event.name}](${abs(sponsorPage.path)}): back the prizes, set a challenge, send mentors, give tools and credits, or fuel the 36 hours`,
     `- [Contact the organisers](mailto:${event.contactEmail})`,
     ...policies.map((p) => `- [${p.title}](${abs(p.path)})`),
     "",
@@ -769,6 +858,8 @@ export function llmsTxt(buildDate: Date) {
     `- [Join the team as Markdown](${abs(MD.join)})`,
     `- [Travel together as Markdown](${abs(MD.travel)})`,
     `- [Guidelines & Code of Conduct as Markdown](${abs(MD.guidelines)})`,
+    `- [Selection & winning criteria as Markdown](${abs(MD.criteria)})`,
+    `- [Sponsor as Markdown](${abs(MD.sponsor)})`,
     "",
   ];
   return lines.join("\n");
@@ -802,7 +893,7 @@ export function homeMd(buildDate: Date) {
     `- Who can join: ${event.eligibility}; no prior hackathon experience needed`,
     `- Team size: ${event.team.min} to ${event.team.max} members; solo builders welcome`,
     `- Entry fee: ${event.fee.label} ${event.fee.amount} ${event.fee.per}`,
-    `- Prize pool: ${event.prizePoolLong} (${event.prizeNote.toLowerCase()})`,
+    `- ${event.prizeLabel}: ${event.prizePoolLong} (${event.prizeNote.toLowerCase()})`,
     `- Registration: open now, closes ${event.registrationDeadline}`,
     `- Organised by: ${event.organiser.legalName}`,
     `- Contact: ${event.contactEmail}${business.phone ? `, ${business.phone}` : ""}`,
@@ -820,21 +911,12 @@ export function homeMd(buildDate: Date) {
     `${sealed.why} These aren't announced yet, so please don't guess them: ${unannounced.join(", ").toLowerCase()}.`,
     "",
     ...sealedItems.flatMap((x) => [`### ${x.title}`, "", x.body, ""]),
-    `## Sponsor ${event.name}`,
+    `## More about ${event.name}`,
     "",
-    `${sponsorPitch} ${sponsorship.note}`,
-    "",
-    ...bullets(sponsorship.ways.map((w) => `${w.title}: ${w.body}`)),
-    "",
-    `To sponsor, write to ${event.contactEmail}.`,
-    "",
-    "## Volunteer or join the core team",
-    "",
-    crew.lead,
-    "",
-    ...crewTableMd(),
-    "",
-    `${crew.rule} Details and how to apply: ${abs(joinPage.path)}`,
+    `- Selection and winning criteria: ${abs(criteriaPage.path)}`,
+    `- Sponsor ${event.name}: ${abs(sponsorPage.path)}`,
+    `- Volunteer or join the core team: ${abs(joinPage.path)}`,
+    `- Travel together: ${abs(travelPage.path)}`,
     "",
     "## FAQ",
     "",
@@ -964,6 +1046,48 @@ export function guidelinesMd() {
   ].join("\n");
 }
 
+export function criteriaMd() {
+  return [
+    `# ${event.name}: selection and winning criteria`,
+    "",
+    evaluation.lead,
+    "",
+    updatedLine(criteriaPage.path, criteriaPage.updated.label),
+    "",
+    "## How selection works",
+    "",
+    ...rounds.map((r) => `- ${r.when}: ${r.title}. ${r.detail}`),
+    "",
+    ...evaluation.rounds.flatMap((r) => [
+      `## ${r.title}`,
+      "",
+      r.note,
+      "",
+      "| Criterion | Weight | What it means |",
+      "| --- | --- | --- |",
+      ...r.criteria.map((c) => `| ${c.name} | ${c.weight}% | ${c.description} |`),
+      "",
+    ]),
+    `${event.prizeLabel}: ${event.prizePoolLong} (${event.prizeNote.toLowerCase()}).`,
+    "",
+  ].join("\n");
+}
+
+export function sponsorMd() {
+  return [
+    `# Sponsor ${event.name}`,
+    "",
+    `${sponsorPitch} ${sponsorship.note}`,
+    "",
+    updatedLine(sponsorPage.path, sponsorPage.updated.label),
+    "",
+    ...bullets(sponsorship.ways.map((w) => `${w.title}: ${w.body}`)),
+    "",
+    `To sponsor, write to ${event.contactEmail}.`,
+    "",
+  ].join("\n");
+}
+
 function policyMd(p: Policy) {
   return [
     `# ${p.title} · ${event.name}`,
@@ -979,7 +1103,7 @@ function policyMd(p: Policy) {
 
 /** llms-full.txt: every indexable page in one Markdown file, for assistants that read one URL. */
 export function llmsFullTxt(buildDate: Date) {
-  const pages = [homeMd(buildDate), joinMd(), travelMd(), guidelinesMd(), ...policies.map(policyMd)];
+  const pages = [homeMd(buildDate), joinMd(), travelMd(), guidelinesMd(), criteriaMd(), sponsorMd(), ...policies.map(policyMd)];
   return [
     `# ${event.name}: full site content`,
     "",

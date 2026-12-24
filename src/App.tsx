@@ -1,9 +1,11 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
-import { Link, Route, Routes, useLocation } from "react-router";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { beginLoader, endLoader } from "./shared/loader/gate";
 import { useLoaderPhase, useLoaderRun } from "./shared/loader/useLoader";
-import { ZetaLoader } from "./shared/loader/ZetaLoader";
+import { spiralFor } from "./shared/loader/shuffle";
+import { SpiralLoader } from "./shared/loader/SpiralLoader";
+import { MOVED_SECTIONS } from "./shared/content/site";
 
 // Each design version is its own chunk: visiting one never downloads the other's code or CSS.
 const CyberversePage = lazy(() => import("./versions/cyberverse/CyberversePage"));
@@ -15,6 +17,8 @@ const RulesPage = lazy(() => import("./rules/RulesPage"));
 const PolicyPage = lazy(() => import("./policies/PolicyPage"));
 const TravelPage = lazy(() => import("./travel/TravelPage"));
 const JoinPage = lazy(() => import("./join/JoinPage"));
+const CriteriaPage = lazy(() => import("./criteria/CriteriaPage"));
+const SponsorPage = lazy(() => import("./sponsor/SponsorPage"));
 
 function ScrollReset() {
   const { pathname, hash } = useLocation();
@@ -49,7 +53,7 @@ function RouteFallback() {
 }
 
 /**
- * The home page's ζ(½ + it) loader. It sits above the Suspense boundary so it is on screen
+ * The home page's loader, a different spiral each time. It sits above the Suspense boundary so it is on screen
  * from the first frame, before the city's code has arrived; CityPage reveals through it.
  */
 function HomeLoader() {
@@ -63,7 +67,13 @@ function HomeLoader() {
     return () => endLoader();
   }, [home]);
   const run = useLoaderRun();
-  return home && phase !== "done" ? <ZetaLoader key={run} phase={phase} onFaded={endLoader} /> : null;
+  return home && phase !== "done" ? <SpiralLoader key={run} spiral={spiralFor(run)} phase={phase} onFaded={endLoader} /> : null;
+}
+
+/** The city, unless an old link points at a section that now has its own page. */
+function Home() {
+  const moved = MOVED_SECTIONS[useLocation().hash];
+  return moved ? <Navigate to={moved} replace /> : <CityPage />;
 }
 
 function NotFound() {
@@ -90,7 +100,7 @@ export default function App() {
       <HomeLoader />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
-          <Route path="/" element={<CityPage />} />
+          <Route path="/" element={<Home />} />
           <Route path="/meridian" element={<SitePage />} />
           <Route path="/design-preview" element={<DesignPreviewPage />} />
           <Route path="/cyberverse" element={<CyberversePage />} />
@@ -99,6 +109,8 @@ export default function App() {
           <Route path="/code-of-conduct" element={<RulesPage />} />
           <Route path="/travel" element={<TravelPage />} />
           <Route path="/join" element={<JoinPage />} />
+          <Route path="/criteria" element={<CriteriaPage />} />
+          <Route path="/sponsor" element={<SponsorPage />} />
           {/* Policy pages payment gateways check: one page, five documents (src/shared/content/policies.ts). */}
           {["/terms", "/privacy", "/refunds", "/shipping", "/contact"].map((path) => (
             <Route key={path} path={path} element={<PolicyPage />} />

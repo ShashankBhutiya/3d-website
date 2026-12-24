@@ -1,10 +1,11 @@
+import type { MouseEvent } from "react";
 import { daysUntilStart, event } from "../../shared/content/event";
 import { pad, useCountdown } from "../../shared/hooks";
 import { goTo } from "../../shared/scroll";
 import { startRegistration } from "../../shared/registration/tally";
 import { Arrow } from "./Chrome";
-import skillfulLogo from "../assets/partners/skillful.jpg";
-import osenLogo from "../assets/partners/osen-name.png";
+import skillfulLogo from "../assets/partners/skillful-night.webp";
+import osenLogo from "../assets/partners/osen-night.webp";
 
 function Countdown() {
   const c = useCountdown(event.startISO);
@@ -50,6 +51,11 @@ function RegCountdown() {
   );
 }
 
+const toPartners = (e: MouseEvent) => {
+  e.preventDefault();
+  goTo("partners");
+};
+
 export function Hero() {
   return (
     <section id="top" className="cy-hero" aria-labelledby="cy-title">
@@ -57,12 +63,14 @@ export function Hero() {
       <h1 id="cy-title" className="sr-only">
         {event.name} — {event.kind} in {event.location.city}. {event.tagline}
       </h1>
-      <a className="cy-hero__partner" href="#partners" aria-label="Skillful × OSEN official collaboration partner">
+      {/* On wide screens both logos stand on roofs beside the name (scene/PartnerRoofs.tsx) and the copy below names
+          them. Where the city can't show them, this does; city.css picks one of the two. */}
+      <a className="cy-hero__partner" href="#partners" aria-label="Skillful × OSEN official collaboration partner" onClick={toPartners}>
         <span className="cy-hero__partner-label">In collaboration with</span>
         <span className="cy-hero__partner-brand">
-          <img src={skillfulLogo} alt="Skillful" />
+          <img src={skillfulLogo} alt="Skillful" width={760} height={230} />
           <span aria-hidden>×</span>
-          <img src={osenLogo} alt="OSEN" />
+          <img src={osenLogo} alt="OSEN" width={760} height={252} />
         </span>
       </a>
       <Countdown />
@@ -75,6 +83,12 @@ export function Hero() {
         </p>
         <p className="cy-hero__venue" data-hero>
           {event.location.hub} <span className="cy-dim">· {event.location.format} · {event.location.venue}</span>
+        </p>
+        <p className="cy-hero__with" data-hero>
+          <span className="cy-dim">In collaboration with</span>{" "}
+          <a href="#partners" onClick={toPartners}>
+            Skillful × OSEN
+          </a>
         </p>
         <RegCountdown />
         <div className="cy-hero__actions" data-hero>

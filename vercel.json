@@ -14,6 +14,8 @@
     { "source": "/contact", "destination": "/contact.html" },
     { "source": "/travel", "destination": "/travel.html" },
     { "source": "/join", "destination": "/join.html" },
+    { "source": "/criteria", "destination": "/criteria.html" },
+    { "source": "/sponsor", "destination": "/sponsor.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
@@ -46,7 +48,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {
-      "source": "/(index|join|travel|guidelines)\\.md",
+      "source": "/(index|join|travel|guidelines|criteria|sponsor)\\.md",
       "headers": [
         { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" },

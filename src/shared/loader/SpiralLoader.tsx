@@ -1,18 +1,46 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cityShown, leaveSpiral, watchSpiral, type LoaderPhase } from "./gate";
-import { SpiralRenderer, type SpiralEvent } from "./spiral";
+import type { SpiralId } from "./shuffle";
+import type { SpiralEvent } from "./spirals/canvas";
+import { createSpiral } from "./spirals/create";
 import { useSpiralWatching } from "./useLoader";
 import type { SpiralSize, SpiralWorkerIn } from "./spiral.worker";
-import "./zeta-loader.css";
+import "./spiral-loader.css";
 
 type Driver = { resize: (s: SpiralSize) => void; finish: () => void; stop: () => void };
-type Zero = { n: number; t: number };
+
+/** The words around each spiral: its name (for screen readers), its formula, and the readout until the first one arrives. */
+const ABOUT: Record<SpiralId, { name: string; formula: ReactNode; waiting: string }> = {
+  zeta: { name: "The Riemann zeta spiral", formula: "ζ(½ + it)", waiting: "finding zeros" },
+  primes: { name: "The prime number spiral", formula: "r = p, θ = p", waiting: "finding primes" },
+  sunflower: { name: "The sunflower spiral", formula: "360°(1 − 1/φ)", waiting: "planting seeds" },
+  pi: {
+    name: "Is π really 22/7?",
+    formula: (
+      <>
+        e<sup>iθ</sup> + e<sup>iπθ</sup>
+      </>
+    ),
+    waiting: "first turn",
+  },
+  venus: { name: "The Venus rose", formula: "Venus 13 : 8 Earth", waiting: "year 0.0" },
+  times: { name: "The times tables circle", formula: "n → kn mod 200", waiting: "k = 2" },
+  circles: {
+    name: "Circles drawing a Y",
+    formula: (
+      <>
+        Σ c<sub>k</sub> e<sup>ikt</sup>
+      </>
+    ),
+    waiting: "60 circles",
+  },
+};
 
 const FADE_FALLBACK_MS = 1600;
 const epochNow = () => performance.timeOrigin + performance.now();
 
 /** Off the main thread when the browser can hand a canvas to a worker; null otherwise. */
-function driveInWorker(canvas: HTMLCanvasElement, size: SpiralSize, startEpoch: number, reduced: boolean, onEvent: (e: SpiralEvent) => void, onFail: () => void): Driver | null {
+function driveInWorker(spiral: SpiralId, canvas: HTMLCanvasElement, size: SpiralSize, startEpoch: number, reduced: boolean, onEvent: (e: SpiralEvent) => void, onFail: () => void): Driver | null {
   if (!("transferControlToOffscreen" in HTMLCanvasElement.prototype)) return null;
   let worker: Worker;
   try {
@@ -22,7 +50,7 @@ function driveInWorker(canvas: HTMLCanvasElement, size: SpiralSize, startEpoch: 
   }
   const send = (msg: SpiralWorkerIn, transfer: Transferable[] = []) => worker.postMessage(msg, transfer);
   const offscreen = canvas.transferControlToOffscreen();
-  send({ type: "init", canvas: offscreen, startEpoch, reduced, ...size }, [offscreen]);
+  send({ type: "init", spiral, canvas: offscreen, startEpoch, reduced, ...size }, [offscreen]);
   worker.onmessage = (e: MessageEvent<SpiralEvent>) => onEvent(e.data);
   worker.onerror = () => {
     worker.terminate();
@@ -31,10 +59,10 @@ function driveInWorker(canvas: HTMLCanvasElement, size: SpiralSize, startEpoch: 
   return { resize: (s) => send({ type: "resize", ...s }), finish: () => send({ type: "finish" }), stop: () => worker.terminate() };
 }
 
-function driveOnMain(canvas: HTMLCanvasElement, size: SpiralSize, startEpoch: number, reduced: boolean, onEvent: (e: SpiralEvent) => void): Driver {
+function driveOnMain(spiral: SpiralId, canvas: HTMLCanvasElement, size: SpiralSize, startEpoch: number, reduced: boolean, onEvent: (e: SpiralEvent) => void): Driver {
   const ctx = canvas.getContext("2d");
   if (!ctx) return { resize() {}, finish() {}, stop() {} };
-  const r = new SpiralRenderer(ctx, { reduced, onEvent });
+  const r = createSpiral(spiral, ctx, { reduced, onEvent });
   r.resize(size.w, size.h, size.dpr);
   let id = 0;
   const loop = () => {
@@ -46,14 +74,15 @@ function driveOnMain(canvas: HTMLCanvasElement, size: SpiralSize, startEpoch: nu
 }
 
 /**
- * The home page's loader: ζ(½ + it) traced live, every loop passing through the warm origin
- * at a zero of the zeta function, with a counter of the zeros passed.
+ * The home page's loader: one of the mathematical spirals (shuffle.ts picks which), drawn live
+ * with a readout of what it has found so far and the formula behind it.
  */
-export function ZetaLoader({ phase, onFaded }: { phase: LoaderPhase; onFaded: () => void }) {
+export function SpiralLoader({ spiral, phase, onFaded }: { spiral: SpiralId; phase: LoaderPhase; onFaded: () => void }) {
+  const about = ABOUT[spiral];
   const host = useRef<HTMLDivElement>(null);
   const driver = useRef<Driver | null>(null);
   const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [zero, setZero] = useState<Zero | null>(null);
+  const [readout, setReadout] = useState(about.waiting);
   const watching = useSpiralWatching();
   const action = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -86,7 +115,7 @@ export function ZetaLoader({ phase, onFaded }: { phase: LoaderPhase; onFaded: ()
       const r = el.getBoundingClientRect();
       return { w: r.width, h: r.height, dpr: Math.min(window.devicePixelRatio || 1, 2) };
     };
-    const onEvent = (e: SpiralEvent) => setZero({ n: e.n, t: e.t });
+    const onEvent = (e: SpiralEvent) => setReadout(e.text);
     // The canvas is created here, not in JSX: a canvas can be handed to a worker only once,
     // and StrictMode runs this effect twice.
     let canvas = document.createElement("canvas");
@@ -99,9 +128,9 @@ export function ZetaLoader({ phase, onFaded }: { phase: LoaderPhase; onFaded: ()
       canvas.remove();
       canvas = document.createElement("canvas");
       mount();
-      driver.current = driveOnMain(canvas, measure(), startEpoch, reduced, onEvent);
+      driver.current = driveOnMain(spiral, canvas, measure(), startEpoch, reduced, onEvent);
     };
-    driver.current = driveInWorker(canvas, measure(), startEpoch, reduced, onEvent, fallBack) ?? driveOnMain(canvas, measure(), startEpoch, reduced, onEvent);
+    driver.current = driveInWorker(spiral, canvas, measure(), startEpoch, reduced, onEvent, fallBack) ?? driveOnMain(spiral, canvas, measure(), startEpoch, reduced, onEvent);
     const ro = new ResizeObserver(() => driver.current?.resize(measure()));
     ro.observe(el);
     return () => {
@@ -110,7 +139,7 @@ export function ZetaLoader({ phase, onFaded }: { phase: LoaderPhase; onFaded: ()
       driver.current = null;
       canvas.remove();
     };
-  }, [reduced]);
+  }, [spiral, reduced]);
 
   useEffect(() => {
     if (!leaving) return;
@@ -119,7 +148,6 @@ export function ZetaLoader({ phase, onFaded }: { phase: LoaderPhase; onFaded: ()
     return () => window.clearTimeout(t);
   }, [leaving, onFaded]);
 
-  const readout = reduced ? "10 zeros · t ≤ 50" : zero ? `zero ${zero.n} · t = ${zero.t.toFixed(4)}` : "finding zeros";
   // A still image has nothing to keep watching, so the loader offers it only with motion.
   const showAction = !leaving && (watching || !reduced);
 
@@ -129,7 +157,7 @@ export function ZetaLoader({ phase, onFaded }: { phase: LoaderPhase; onFaded: ()
       className={`zl ${leaving ? "is-ready" : ""} ${watching ? "is-watching" : ""}`}
       role={watching ? "dialog" : undefined}
       aria-modal={watching || undefined}
-      aria-label={watching ? "The Riemann zeta spiral" : undefined}
+      aria-label={watching ? about.name : undefined}
       onTransitionEnd={(e) => {
         if (leaving && e.target === e.currentTarget && e.propertyName === "opacity") onFaded();
       }}
@@ -141,7 +169,7 @@ export function ZetaLoader({ phase, onFaded }: { phase: LoaderPhase; onFaded: ()
         <div className="zl__curve" ref={host} />
         <p className="zl__meta">
           <span className="zl__readout">{readout}</span>
-          <span className="zl__caption">ζ(½ + it)</span>
+          <span className="zl__caption">{about.formula}</span>
         </p>
       </div>
       <button

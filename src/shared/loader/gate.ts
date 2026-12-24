@@ -16,7 +16,7 @@ let revealedOnce = false;
 let shown = false;
 /** The visitor chose to keep watching the spiral (endless viewing). */
 let watching = false;
-/** Bumped when the spiral is reopened over a fading/finished loader; the loader is keyed by it. */
+/** Bumped whenever the loader starts again after the city was shown: a new loader, with the next spiral. */
 let run = 0;
 const listeners = new Set<() => void>();
 
@@ -40,6 +40,7 @@ export function subscribeLoader(fn: () => void): () => void {
 /** The home page is (re)entered: show the loader. The hold is timed from the very first show. */
 export function beginLoader(now: number = performance.now()): void {
   if (firstShownAt === null) firstShownAt = now;
+  if (shown) run++; // a return visit: the next spiral (not a remount before anything was revealed)
   shown = false;
   watching = false; // e.g. the visitor left with the endless view open: come back to a normal loader
   setPhase("loading");

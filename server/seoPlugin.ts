@@ -2,6 +2,9 @@ import type { Plugin, ResolvedConfig } from "vite";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  criteriaHead,
+  criteriaMd,
+  criteriaPrerenderHtml,
   guidelinesHead,
   guidelinesMd,
   guidelinesPrerenderHtml,
@@ -18,12 +21,15 @@ import {
   prerenderHtml,
   robotsTxt,
   sitemapXml,
+  sponsorHead,
+  sponsorMd,
+  sponsorPrerenderHtml,
   travelHead,
   travelMd,
   travelPrerenderHtml,
 } from "../src/shared/content/seo";
 import { policies } from "../src/shared/content/policies";
-import { guidelinesPage, joinPage, travelPage } from "../src/shared/content/site";
+import { criteriaPage, guidelinesPage, joinPage, sponsorPage, travelPage } from "../src/shared/content/site";
 
 const HEAD = ["<!--seo:head-->", "<!--/seo:head-->"] as const;
 const BODY = ["<!--seo:prerender-->", "<!--/seo:prerender-->"] as const;
@@ -49,6 +55,8 @@ export function seo(): Plugin {
     [MD.join.slice(1)]: { type: "text/markdown; charset=utf-8", body: joinMd },
     [MD.travel.slice(1)]: { type: "text/markdown; charset=utf-8", body: travelMd },
     [MD.guidelines.slice(1)]: { type: "text/markdown; charset=utf-8", body: guidelinesMd },
+    [MD.criteria.slice(1)]: { type: "text/markdown; charset=utf-8", body: criteriaMd },
+    [MD.sponsor.slice(1)]: { type: "text/markdown; charset=utf-8", body: sponsorMd },
   };
 
   return {
@@ -79,6 +87,8 @@ export function seo(): Plugin {
       writeFileSync(resolve(outDir, guidelinesPage.file), page);
       writeFileSync(resolve(outDir, travelPage.file), between(BODY, between(HEAD, shell, `\n    ${travelHead()}\n    `), travelPrerenderHtml()));
       writeFileSync(resolve(outDir, joinPage.file), between(BODY, between(HEAD, shell, `\n    ${joinHead()}\n    `), joinPrerenderHtml()));
+      writeFileSync(resolve(outDir, criteriaPage.file), between(BODY, between(HEAD, shell, `\n    ${criteriaHead()}\n    `), criteriaPrerenderHtml()));
+      writeFileSync(resolve(outDir, sponsorPage.file), between(BODY, between(HEAD, shell, `\n    ${sponsorHead()}\n    `), sponsorPrerenderHtml()));
       // Policy pages (terms.html, privacy.html, …), each served at its clean URL by vercel.json.
       for (const p of policies) {
         const html = between(BODY, between(HEAD, shell, `\n    ${policyHead(p)}\n    `), policyPrerenderHtml(p));

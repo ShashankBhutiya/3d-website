@@ -44,7 +44,7 @@ export function CvHero() {
             <dd>{event.location.hub}</dd>
           </div>
           <div>
-            <dt>Prize pool</dt>
+            <dt>{event.prizeLabel}</dt>
             <dd>{event.prizePool}</dd>
           </div>
         </dl>

@@ -170,7 +170,7 @@ export function Rewards() {
         </p>
         <h2 id="mx-rewards-title" className="mx-pool">
           <Odometer value={event.prizePool} />
-          <span className="mx-pool__caption mx-label">Prize pool</span>
+          <span className="mx-pool__caption mx-label">{event.prizeLabel}</span>
         </h2>
         <div className="mx-hemi mx-rewards__body">
           <div className="mx-hemi__l">

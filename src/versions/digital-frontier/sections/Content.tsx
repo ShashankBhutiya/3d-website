@@ -170,7 +170,7 @@ export function DfPrizes() {
       <div className="df-container">
         <Head id="df-prizes-title" label="Prize pool" title="The rewards" align="center" />
         <div className="df-grand" data-df-reveal>
-          <p className="df-micro">Prize pool</p>
+          <p className="df-micro">{event.prizeLabel}</p>
           <p className="df-grand__amount">{event.prizePool}</p>
           <p className="df-grand__note">
             {event.prizePoolLong}. {event.prizeNote}.

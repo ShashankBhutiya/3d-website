@@ -1,0 +1,44 @@
+/* Selection & winning criteria: layout only; type, panels and bars come from city.css and rules.css. */
+.cy-criteria__round {
+  padding-top: clamp(72px, 12vh, 140px);
+}
+
+.cy-criteria__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 110px);
+}
+
+.cy-travel-steps p.cy-criteria__when {
+  color: var(--cyan);
+}
+
+.cy-criteria__prize-label {
+  margin-top: 40px;
+}
+
+.cy-criteria__fine {
+  margin-top: 18px;
+  max-width: 48ch;
+  color: var(--ink-2);
+}
+
+.cy-criteria__fine a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.cy-criteria .cy-schedule {
+  padding: clamp(72px, 12vh, 140px) 0 0;
+}
+
+.cy-criteria__end {
+  margin-top: clamp(56px, 9vh, 100px);
+}
+
+@media (max-width: 920px) {
+  .cy-criteria__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

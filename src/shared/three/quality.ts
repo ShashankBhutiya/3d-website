@@ -54,27 +54,31 @@ export function downgrade(q: Quality): Quality {
   return { ...q, dpr: [0.75, 1] };
 }
 
+/** One throwaway context answers every question about the graphics card (creating one can take a second on a busy laptop). */
+let probed: { webgl: boolean; renderer: string } | null = null;
+function probe() {
+  if (probed) return probed;
+  try {
+    const c = document.createElement("canvas");
+    const gl = (c.getContext("webgl2") ?? c.getContext("webgl")) as WebGLRenderingContext | null;
+    const ext = gl?.getExtension("WEBGL_debug_renderer_info");
+    probed = { webgl: !!gl, renderer: ext && gl ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "" };
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  } catch {
+    probed = { webgl: false, renderer: "" };
+  }
+  return probed;
+}
+
 /**
  * Best-effort integrated-GPU detection (Intel iGPUs, AMD APUs, low-end mobile).
  * Used by heavier scenes to start one rung lower instead of waiting for frame drops.
  */
 export function isIntegratedGPU(): boolean {
-  try {
-    const gl = document.createElement("canvas").getContext("webgl");
-    const ext = gl?.getExtension("WEBGL_debug_renderer_info");
-    const name = ext && gl ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";
-    // Note "AMD Radeon (TM) Graphics" (with a space) is how Windows/ANGLE reports Ryzen APUs.
-    return /Intel|Radeon ?\(TM\) Graphics|Radeon Graphics|Radeon Vega|Vega \d+ Graphics|Mali|Adreno|PowerVR|Apple GPU|SwiftShader/i.test(name);
-  } catch {
-    return false;
-  }
+  // Note "AMD Radeon (TM) Graphics" (with a space) is how Windows/ANGLE reports Ryzen APUs.
+  return /Intel|Radeon ?\(TM\) Graphics|Radeon Graphics|Radeon Vega|Vega \d+ Graphics|Mali|Adreno|PowerVR|Apple GPU|SwiftShader/i.test(probe().renderer);
 }
 
 export function hasWebGL(): boolean {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
+  return probe().webgl;
 }

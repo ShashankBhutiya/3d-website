@@ -13,7 +13,7 @@ const event = {
 	coordinates: "22.72° N · 75.86° E",
 	description: "Yugma brings students and working professionals together in Indore for one 36-hour, on-site build sprint. Form a team of up to five, build something real, and demo it before the clock runs out.",
 	/** Date only: the start time is still to be announced. */
-	startISO: "2027-02-10T00:00:00+05:30",
+	startISO: "2027-02-12T00:00:00+05:30",
 	/** False while the date is being re-set: hides the countdown and the exact start date from the page and search data. */
 	dateAnnounced: false,
 	timeAnnounced: false,
@@ -26,8 +26,10 @@ const event = {
 		venue: "Venue to be announced",
 		format: "On-site"
 	},
-	prizePool: "₹50K – ₹1L",
-	prizePoolLong: "₹50,000 – ₹1,00,000",
+	/** The pool is AI credits, not cash (from the organisers, 23 Dec 2026). */
+	prizeLabel: "AI credits prize pool",
+	prizePool: "₹10–15L",
+	prizePoolLong: "₹10–15 lakh in AI credits",
 	prizeNote: "Final amount to be announced",
 	fee: {
 		label: "Early bird",
@@ -82,22 +84,28 @@ const tracks = [];
 */
 const rounds = [
 	{
-		when: "16 – 22 January 2027",
-		title: "Round 1 submissions",
-		detail: "Teams submit their Round 1 entries."
+		when: "1 – 24 January 2027",
+		title: "Round 1: online PPT screening",
+		detail: "Registered teams submit a PPT online. Submissions run alongside registration, which closes 15 January."
 	},
 	{
-		when: "24 January 2027",
+		when: "25 January 2027",
 		title: "Shortlist announced",
 		detail: "We announce the teams going through to the finale."
 	},
 	{
-		when: "27 January 2027",
+		when: "By 27 January 2027",
 		title: "Shortlisted teams confirm",
-		detail: "Shortlisted teams confirm their place in the finale."
+		detail: "Shortlisted teams confirm their place, then book their travel to Indore."
 	}
 ];
-`${event.registrationDeadline}`, `${event.registrationDeadline}${rounds[0].when}${rounds[1].when}${rounds[2].when}${event.dateLabel}`;
+`${event.registrationDeadline}`, `${event.registrationDeadline}${rounds[0].when}${rounds[1].when}${rounds[2].when.replace(/^By /, "by ")}${{
+	startLabel: "12 February 2027",
+	startNote: "Evening, tentative",
+	/** TODO(organisers): reporting time is still to be announced. */
+	reporting: "Reporting time TBA",
+	endNote: "Results, prize distribution and closing ceremony follow the 36 hours"
+}.startLabel}`;
 // src/shared/registration/schema.ts
 /**
 * Registration contract shared by the browser (every design) and the

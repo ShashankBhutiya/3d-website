@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { pointer } from "../../shared/hooks";
-import { AVENUE, cameraFov, HERO_EYE, HOME, SPIRE, TITLE, titleBaseY, titleScale, world } from "./world";
+import { BOULEVARD, cameraFov, HERO_EYE, HOME, PALACE, PARTNER_VIEW, SPIRE, TITLE, titleBaseY, titleScale, world } from "./world";
 
 type V3 = [number, number, number];
 
@@ -14,6 +14,8 @@ export const live = {
   figureVisible: true,
   podPos: new THREE.Vector3().copy(HOME.podAt),
   podVisible: true,
+  /** Which way the pod must face (NaN: wherever it is going). */
+  podYaw: NaN,
   districtTarget: -1,
   districtAmt: 0,
   floorsLitY: -1,
@@ -38,36 +40,39 @@ const P = HOME.podAt;
 const PARK: V3 = [P.x, P.y, P.z];
 const S = HOME.standAt;
 const plazaX = SPIRE.center.x + SPIRE.radius + (SPIRE.bridgeTo.x - SPIRE.center.x - SPIRE.radius - 25) / 2;
-export const PLAZA = new THREE.Vector3(plazaX, SPIRE.bridgeY + 2, SPIRE.center.z + 4);
-const CROWN_STAND = new THREE.Vector3(2, SPIRE.height + 4, SPIRE.center.z + 31.6); // right at the crown's lit edge
-const DOCK: V3 = [plazaX, SPIRE.bridgeY + 6, SPIRE.center.z - 26];
-const A = AVENUE;
+/** Middle of the square on the sky-bridge, on its paving. */
+export const PLAZA = new THREE.Vector3(plazaX, SPIRE.bridgeY + 2.08, SPIRE.center.z);
+/** Watching the prize screen. */
+const PLAZA_STAND = new THREE.Vector3(plazaX + 5.4, PLAZA.y, PLAZA.z + 18.4);
+/** The platform on top of the spire. */
+export const CROWN = { middle: new THREE.Vector3(SPIRE.center.x, SPIRE.height + 4, SPIRE.center.z), radius: SPIRE.radius * 0.95 };
+const CROWN_STAND = new THREE.Vector3(2, CROWN.middle.y, SPIRE.center.z + 31.2); // right at the rail
+/** Where the auto waits on the square. */
+const DOCK: V3 = [plazaX - 5.6, PLAZA.y + 0.02, PLAZA.z - 5.2];
+const B = BOULEVARD;
 
 /**
  * The film, keyed to sections. One continuous flight:
- * over the shoulder → scale reveal → swoop to the pod → chase down the billboard
- * avenue → bird's-eye over the districts → climb the spire → the sky-bridge plaza →
- * (editorial pages) → partner skyline (and the sponsor pitch) → toward the spire (join the team) → the crown → pull back to the whole city.
+ * over the shoulder → scale reveal → swoop to the pod → past Rajwada → down the boulevard behind the
+ * pod, between the big screens → straight up over the districts → climb the spire → the sky-bridge plaza →
+ * (editorial pages) → the partners' roofs → toward the spire (more) → the crown → pull back to the whole city.
+ * The keys must follow the order of the sections on the page (SECTIONS in CityPage.tsx).
  */
 const KEYS: Key[] = [
   { anchor: "top", pos: HERO_EYE.toArray(), target: [-124, 84, -560], pod: PARK, par: 0.1, portrait: { pos: [S.x + 1.6, S.y + 1.7, S.z + 9], target: [-206, -33, -640] } },
   { anchor: "intro", pos: [70, 150, 200], target: [-60, 60, -640], pod: PARK, par: 3, portrait: { pos: [40, 150, 250], target: [-150, 90, -640] } },
   { anchor: "intro", frac: 0.5, pos: [24, 72, 34], target: [8, 65, 6], pod: PARK, par: 0.8, portrait: { pos: [20, 74, 44] } },
-  { anchor: "intro", frac: 0.9, pos: [44, 98, 14], target: [40, 100, -120], pod: [30, 92, -20], par: 1 },
-  { anchor: "why", pos: [A.x + 6, A.y + 8, A.z0 + 34], target: [A.x, A.y + 2, A.z0 - 140], pod: [A.x, A.y, A.z0 - 20], par: 1.2, portrait: { pos: [A.x + 4, A.y + 10, A.z0 + 52] } },
-  { anchor: "why", frac: 0.9, pos: [A.x + 6, A.y + 16, A.z1 + 34], target: [A.x, A.y + 10, A.z1 - 140], pod: [A.x, A.y + 8, A.z1], par: 1.2, portrait: { pos: [A.x + 4, A.y + 18, A.z1 + 52] } },
-  { anchor: "tracks", pos: [287, 1292, -61], target: [-295, 60, -991], pod: [220, 520, -760], par: 8, portrait: { pos: [260, 1500, -180], target: [0, 60, -1150] } },
+  { anchor: "intro", frac: 0.9, pos: PALACE.flyBy.toArray(), target: [34, 16, -428], pod: [64.5, 23.5, -331], par: 0.8 },
+  { anchor: "why", pos: [B.x + 2, B.y, B.from], target: [B.x, B.y - 7, B.from - 180], pod: [B.x + 6, B.y - 3, B.from - 12], par: 0.8 },
+  { anchor: "why", frac: 0.9, pos: [B.x + 2, B.y + 5, B.to], target: [B.x, B.y, B.to - 180], pod: [B.x + 6, B.y + 2, B.to - 12], par: 0.8 },
+  { anchor: "tracks", pos: [330, 760, -330], target: [-120, 120, -1150], pod: [220, 520, -760], par: 8, portrait: { pos: [260, 1500, -180], target: [0, 60, -1150] } },
   { anchor: "timeline", pos: [130, 150, -990], target: [50, 196, -1110], pod: [0, 160, -1102], par: 2, portrait: { pos: [60, 140, -930], target: [4, 210, -1110] } },
   { anchor: "timeline", frac: 0.88, pos: [130, 540, -990], target: [50, 586, -1110], pod: [0, 560, -1114], par: 2, portrait: { pos: [60, 530, -930], target: [4, 600, -1110] } },
-  { anchor: "rewards", pos: [plazaX - 40, SPIRE.bridgeY + 34, SPIRE.center.z + 150], target: [plazaX + 46, SPIRE.bridgeY + 22, SPIRE.center.z], pod: DOCK, par: 1.5, portrait: { pos: [plazaX, SPIRE.bridgeY + 20, SPIRE.center.z + 120], target: [plazaX, SPIRE.bridgeY + 20, SPIRE.center.z] } },
+  { anchor: "rewards", pos: [plazaX + 8, PLAZA.y + 2.5, PLAZA.z + 28.4], target: [plazaX + 11.2, PLAZA.y + 3.4, PLAZA.z - 11.6], pod: DOCK, par: 0.35, portrait: { pos: [plazaX + 2, PLAZA.y + 3, PLAZA.z + 33], target: [plazaX + 1, PLAZA.y - 1.5, PLAZA.z - 14] } },
   { anchor: "judges", pos: [260, 640, -820], target: [0, 520, -1150], pod: DOCK, par: 4 },
-  { anchor: "partners", pos: [-575, 380, -328], target: [-235, 300, -1238], pod: DOCK, par: 6, portrait: { pos: [-300, 420, -120] } },
-  // Sponsor: a slow push toward the same billboards, so the empty skyline stays in shot behind the pitch.
-  { anchor: "sponsor", pos: [-540, 372, -420], target: [-225, 300, -1238], pod: DOCK, par: 5, portrait: { pos: [-290, 410, -190] } },
-  // Join: drift off the billboards toward the spire, the tower the crew keeps lit.
-  { anchor: "join", pos: [-140, 330, -330], target: [-40, 380, -1170], pod: DOCK, par: 4, portrait: { pos: [-60, 380, -160] } },
-  { anchor: "schedule", pos: [420, 460, -520], target: [0, 380, -1150], pod: DOCK, par: 5 },
-  { anchor: "faq", pos: [300, 820, -760], target: [0, 660, -1150], pod: DOCK, par: 4 },
+  { anchor: "partners", pos: PARTNER_VIEW.eye.toArray(), target: PARTNER_VIEW.target.toArray(), pod: DOCK, par: 5 },
+  // More: swing to the far side of the spire. The sideways offset matters: flying at the crown head-on whips the camera past its own target.
+  { anchor: "more", pos: [420, 460, -520], target: [0, 380, -1150], pod: DOCK, par: 5 },
   {
     anchor: "register",
     pos: [CROWN_STAND.x - 0.6, CROWN_STAND.y + 5.5, CROWN_STAND.z - 6.5],
@@ -76,18 +81,24 @@ const KEYS: Key[] = [
     par: 0.12,
     portrait: { pos: [CROWN_STAND.x - 0.5, CROWN_STAND.y + 4.6, CROWN_STAND.z - 10], target: [10, 560, -560] },
   },
-  { anchor: "footer", pos: [1050, 470, 560], target: [0, 360, -1150], pod: DOCK, par: 10, portrait: { pos: [700, 560, 900] } },
+  { anchor: "faq", pos: [300, 820, -760], target: [0, 660, -1150], pod: DOCK, par: 4 },
+  // The whole city in the upper half; the links stand below it
+  { anchor: "footer", pos: [1240, 518, 740], target: [0, 128, -1150], pod: DOCK, par: 10, portrait: { pos: [700, 560, 900] } },
 ];
 
+/** Points along the flight, for whatever only needs detail near it. */
+export const FLIGHT = new THREE.CatmullRomCurve3(KEYS.map((k) => new THREE.Vector3(...k.pos)), false, "centripetal").getPoints(150);
+
 export const DIRECTOR_ANCHORS = KEYS.map((k) => ({ id: k.anchor, frac: k.frac ?? 0 }));
-/** The crown close-up: from here on the near plane drops to centimetres. */
-const REGISTER_KEY = KEYS.findIndex((k) => k.anchor === "register");
+/** The crown close-up: around here the near plane drops to centimetres. */
+export const REGISTER_KEY = KEYS.findIndex((k) => k.anchor === "register");
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const damp = (a: number, b: number, l: number, dt: number) => THREE.MathUtils.lerp(a, b, 1 - Math.exp(-l * dt));
 const yawToward = (from: THREE.Vector3, to: THREE.Vector3) => Math.atan2(-(to.x - from.x), -(to.z - from.z));
 
-const BOARD = new THREE.Vector3(HOME.podAt.x - 1.7, HOME.roofY, HOME.podAt.z - 0.2);
+/** On the step beyond the open gate, beside the waiting ride. */
+const BOARD = new THREE.Vector3(HOME.podAt.x + 0.12, HOME.roofY, HOME.podAt.z + 0.95);
 const IGNITION_FROM: V3 = [S.x - 0.8, S.y + 1.7, S.z + 1.6];
 
 export function useDirector({ reduced }: { reduced: boolean }) {
@@ -127,7 +138,8 @@ export function useDirector({ reduced }: { reduced: boolean }) {
   const tmp = useMemo(() => ({ p: new THREE.Vector3(), t: new THREE.Vector3(), from: new THREE.Vector3(...IGNITION_FROM), dir: new THREE.Vector3(), right: new THREE.Vector3(), up: new THREE.Vector3(), a: new THREE.Vector3() }), []);
 
   useFrame((_, rawDt) => {
-    const dt = Math.min(rawDt, 0.05);
+    // Long enough that the camera also arrives on time when only a few pictures a second are drawn
+    const dt = Math.min(rawDt, 0.2);
     const n = KEYS.length;
     const st = world.stops.length === n ? world.stops : KEYS.map((_, i) => i / (n - 1));
     const p = THREE.MathUtils.clamp(world.progress, 0, 1);
@@ -159,7 +171,7 @@ export function useDirector({ reduced }: { reduced: boolean }) {
     const roll = THREE.MathUtils.lerp(KEYS[k].roll ?? 0, KEYS[k + 1].roll ?? 0, kt);
     if (roll) camera.rotateZ(roll);
     // Close shots need a near plane in centimetres; wide shots need depth precision far away.
-    const near = f < 2.4 || f > REGISTER_KEY - 0.4 ? 0.06 : 0.6;
+    const near = f < 2.4 || Math.abs(f - REGISTER_KEY) < 0.45 ? 0.2 : 0.8;
     if (camera.near !== near) {
       camera.near = near;
       camera.updateProjectionMatrix();
@@ -167,6 +179,13 @@ export function useDirector({ reduced }: { reduced: boolean }) {
 
     /* Pod ---------------------------------------------------------------- */
     curves.pod.getPoint(S0.u, live.podPos);
+    // On the boulevard it stays just ahead of the camera, low on the right (in the middle on narrow screens).
+    const chase = THREE.MathUtils.smoothstep(f, 3.45, 3.95) * (1 - THREE.MathUtils.smoothstep(f, 5.0, 5.3));
+    if (chase > 0) {
+      tmp.a.copy(tmp.p).addScaledVector(tmp.dir, portrait ? 15 : 11.5).addScaledVector(tmp.right, portrait ? 0.6 : 2.7).addScaledVector(tmp.up, portrait ? 1.4 : -2.6);
+      live.podPos.lerp(tmp.a, chase);
+    }
+    live.podYaw = chase > 0.6 ? Math.atan2(tmp.dir.x, tmp.dir.z) : NaN;
     live.podVisible = f < 9.7;
 
     /* Builder ------------------------------------------------------------ */
@@ -181,11 +200,11 @@ export function useDirector({ reduced }: { reduced: boolean }) {
       live.figureYaw = damp(live.figureYaw, yawToward(HOME.standAt, BOARD), 6, dt);
       live.figureWalk = damp(live.figureWalk, t > 0.02 && t < 0.98 ? 1 : 0, 6, dt);
       live.figureVisible = t < 0.985;
-    } else if (f < 8.95) {
+    } else if (f < 8.3) {
       live.figureVisible = false;
-    } else if (f < 9.7) {
-      live.figurePos.copy(PLAZA);
-      live.figureYaw = Math.PI;
+    } else if (f < 9.75) {
+      live.figurePos.copy(PLAZA_STAND);
+      live.figureYaw = 0.16;
       live.figureWalk = 0;
       live.figureVisible = true;
     } else {

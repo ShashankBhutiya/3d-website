@@ -20,7 +20,7 @@ export function useCityMotion(
         const caps = q(".cy-why__cap");
         const ticks = q(".cy-why__ticks li");
         if (caps.length) {
-          const tl = gsap.timeline({ scrollTrigger: { trigger: "#why", start: "top top", end: `+=${caps.length * 90}%`, pin: true, scrub: 0.5, anticipatePin: 1 } });
+          const tl = gsap.timeline({ scrollTrigger: { trigger: "#why", start: "top top", end: `+=${caps.length * 60}%`, pin: true, scrub: 0.5, anticipatePin: 1 } });
           caps.forEach((c, i) => {
             if (i > 0) tl.fromTo(c, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power3.out" }, i);
             if (ticks[i]) tl.fromTo(ticks[i], { "--k": 0 }, { "--k": 1, duration: 0.9, ease: "none" }, i);
@@ -34,7 +34,7 @@ export function useCityMotion(
           ScrollTrigger.create({
             trigger: "#timeline",
             start: "top top",
-            end: `+=${levels.length * 45}%`,
+            end: `+=${levels.length * 28}%`,
             pin: true,
             anticipatePin: 1,
             onUpdate: (s) => {

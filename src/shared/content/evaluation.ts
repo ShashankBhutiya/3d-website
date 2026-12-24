@@ -1,5 +1,5 @@
 /**
- * Evaluation criteria. EDIT THIS FILE ONLY: the home "How we judge" section renders it.
+ * Evaluation criteria. EDIT THIS FILE ONLY: the /criteria page (and its crawler twins) render it.
  *
  * Every name, description and weight is PLACEHOLDER until the organisers and judges finalise the
  * rubric. Weights in each round should add up to 100 (the page shows a warning in development if not).

@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef } from "react";
+import { Link } from "react-router";
 import { event, sealed, tracks } from "../../shared/content/event";
 import { milestones } from "../../shared/content/derived";
+import { criteriaPage } from "../../shared/content/site";
 import { prefersReducedMotion } from "../../shared/hooks";
 import { world } from "../scene/world";
+import { Arrow } from "./Chrome";
 import { Cipher, Redacted, SealStamp } from "./Sealed";
 
 const DISTRICT_NAMES = ["Helix", "Turbine Crown", "Ledger Needle", "Pulse Ring", "Floating Stack", "Antenna Crown"];
@@ -136,9 +139,9 @@ export function Rewards() {
     <section id="rewards" className="cy-section cy-rewards" data-dim="0" aria-labelledby="cy-rewards-title">
       <div className="cy-wrap cy-rewards__grid">
         <div className="cy-panel cy-rewards__panel" data-reveal="r">
-          <p className="cy-label cy-plate">Prize pool</p>
+          <p className="cy-label cy-plate">{event.prizeLabel}</p>
           <h2 id="cy-rewards-title" className="cy-rewards__pool">
-            <span className="sr-only">Prize pool: </span>
+            <span className="sr-only">{event.prizeLabel}: </span>
             {event.prizePool}
           </h2>
           <p className="cy-rewards__grand">
@@ -151,6 +154,9 @@ export function Rewards() {
             <Redacted widths={[92, 70, 80, 58]} />
             <SealStamp />
           </div>
+          <Link to={criteriaPage.path} className="cy-link cy-rewards__how">
+            How winners are picked <Arrow />
+          </Link>
         </div>
       </div>
     </section>

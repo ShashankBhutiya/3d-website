@@ -1,25 +1,8 @@
 import { useState } from "react";
-import { crew, type CrewPath } from "../../shared/content/crew";
 import { Arrow } from "./Chrome";
 import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 
-/* 8c · Join the team: two prominent cards, right after Sponsor. Core Managing Committee (violet) and
-   Student Volunteers (cyan). Both apply through one Google Form (crew.applyUrl). All copy lives in
-   shared/content/crew.ts. The stipend is performance-based and only for selected core roles. */
-
-export const crewPath = (id: CrewPath["id"]) => crew.paths.find((p) => p.id === id)!;
-
-function ApplyLink({ path, className = "" }: { path: CrewPath; className?: string }) {
-  const openApplication = () => {
-    window.dispatchEvent(new CustomEvent("yugma:registration-mode", { detail: { mode: "organizer", team: path.id === "core" ? "Core Management Committee" : "Student Volunteer Team" } }));
-    requestAnimationFrame(() => document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" }));
-  };
-  return (
-    <button type="button" className={`cy-btn cy-btn--lg ${path.id === "core" ? "cy-btn--cool" : "cy-btn--warm"} ${className}`} onClick={openApplication}>
-      {path.id === "core" ? "Apply to the committee" : "Apply as a volunteer"} <Arrow />
-    </button>
-  );
-}
+/* The team application, on /join. Saves to the CommitteeVolunteer sheet. Page copy: shared/content/crew.ts. */
 
 type CrewFormValues = { fullName: string; age: string; city: string; college: string; field: string; course: string; year: string; contact: string; whatsapp: string; email: string; linkedin: string; team: string; roles: string[]; available: string };
 const CREW_EMPTY: CrewFormValues = { fullName: "", age: "", city: "", college: "", field: "", course: "", year: "", contact: "", whatsapp: "", email: "", linkedin: "", team: "", roles: [], available: "" };
@@ -35,7 +18,7 @@ function CrewChoices({ label, name, options, value, setValue, multiple = false }
   return <fieldset className="cy-field cy-field--full"><legend className="cy-field__label">{label}</legend><div className="cy-options">{options.map((option) => { const checked = multiple ? (value as string[]).includes(option) : value === option; return <label className="cy-option" key={option}><input type={multiple ? "checkbox" : "radio"} name={String(name)} checked={checked} onChange={() => { if (!multiple) setValue(name, option); else { const next = checked ? (value as string[]).filter((item) => item !== option) : [...(value as string[]), option]; if (next.length <= 3) setValue(name, next); } }} /><span>{option}</span></label>; })}</div></fieldset>;
 }
 
-export function Crew() {
+export function CrewForm() {
   const [v, setV] = useState<CrewFormValues>(CREW_EMPTY);
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<string[]>([]);
@@ -46,21 +29,8 @@ export function Crew() {
   const setValue = (name: keyof CrewFormValues, value: string | string[]) => { setV((current) => ({ ...current, [name]: value, ...(name === "contact" && sameWhatsapp ? { whatsapp: String(value) } : {}) })); setErrors((current) => current.filter((item) => item !== name)); };
   const validate = () => { const missing: string[] = []; if (step === 0) ["fullName", "age", "city", "college", "field", "course", "year"].forEach((key) => { if (!v[key as keyof CrewFormValues]) missing.push(key); }); if (step === 1) { ["contact", "whatsapp", "email", "linkedin"].forEach((key) => { if (!v[key as keyof CrewFormValues]) missing.push(key); }); if (v.email && !/^\S+@\S+\.\S+$/.test(v.email)) missing.push("email"); if (v.linkedin && !/^https?:\/\//i.test(v.linkedin)) missing.push("linkedin"); } if (step === 2) { if (!v.team) missing.push("team"); if (!v.roles.length) missing.push("roles"); if (!v.available) missing.push("available"); } setErrors(missing); return missing.length === 0; };
   const submit = async (event: React.FormEvent) => { event.preventDefault(); if (isSubmitting || !validate()) return; if (step < CREW_STEPS.length - 1) setStep((current) => current + 1); else { setSubmitError(""); setIsSubmitting(true); try { await submitToGoogleSheet("CommitteeVolunteer", v); setSent(true); } catch (error) { setSubmitError(error instanceof Error ? error.message : "Could not save your application."); setIsSubmitting(false); } } };
-  const openParticipantRegistration = () => { window.dispatchEvent(new CustomEvent("yugma:registration-mode", { detail: { mode: "participant" } })); requestAnimationFrame(() => document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" })); };
   return (
-    <section id="join" className="cy-section cy-crew" data-dim="0.6" aria-labelledby="cy-crew-title">
-      <div className="cy-wrap cy-sponsor__grid cy-crew__form-grid">
-        <div className="cy-sponsor__intro">
-          <p className="cy-label cy-plate" data-reveal="l">Build Yugma with us</p>
-          <h2 id="cy-crew-title" className="cy-h2" data-chars>Join the Team</h2>
-          <p className="cy-lead" data-reveal="l">Yugma is made by people as much as by code. Join the Core Managing Committee that runs it, or volunteer at the event.</p>
-          <div className="cy-crew__perks" data-reveal="l">
-            <div><p className="cy-label">Core Managing Committee</p><p>Leadership experience, direct work with the organisers, professional networking, ownership of real event operations, and a performance-based stipend for selected roles.</p></div>
-            <div><p className="cy-label">Student Volunteers</p><p>A certificate of volunteering, event experience, networking with builders and mentors, and hands-on work during the event and its run-up.</p></div>
-          </div>
-          <button type="button" className="cy-link cy-crew__participant-link" onClick={openParticipantRegistration}>Participant registration <Arrow /></button>
-        </div>
-        <div className="cy-panel cy-sponsor__panel" data-reveal="r">
+    <>
           {sent ? <div className="cy-done" role="status" aria-live="polite">
             <p className="cy-label cy-plate">Application ready</p><h3 className="cy-done__title">Thanks, {v.fullName.trim().split(/\s+/)[0]}.</h3><p className="cy-sponsor__fine">Your application has been recorded for the {v.team} path. The team will review it and contact you with the next steps.</p>
           </div> : <form className="cy-form" noValidate onSubmit={submit}>
@@ -76,24 +46,6 @@ export function Crew() {
             {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
             <div className="cy-sponsor__submit"><div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" disabled={isSubmitting} onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--cool cy-btn--lg" disabled={isSubmitting}>{isSubmitting ? "Submitting…" : step < CREW_STEPS.length - 1 ? "Continue" : "Send application"} <Arrow /></button></div><p className="cy-sponsor__fine">Selected applicants will be contacted by Team Yugma.</p></div>
           </form>}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** The /join page's apply panel: the same Google Form, one button per path. */
-export function CrewApply() {
-  return (
-    <div className="cy-crew-apply">
-      <p className="cy-label cy-sponsor__kicker">Apply</p>
-      <h3 className="cy-form__heading">Pick your path</h3>
-      <p className="cy-sponsor__fine">Both applications use one short Google Form. It opens in a new tab. {crew.rule}</p>
-      <div className="cy-crew-apply__btns">
-        {crew.paths.map((p) => (
-          <ApplyLink key={p.id} path={p} />
-        ))}
-      </div>
-    </div>
+    </>
   );
 }

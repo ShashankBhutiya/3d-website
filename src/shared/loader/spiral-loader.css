@@ -1,4 +1,4 @@
-/* Home-page loader: ζ(½ + it). Lives outside .cy, so colours are literals (the city's night,
+/* Home-page loader: the shuffled spirals. Lives outside .cy, so colours are literals (the city's night,
    cyan and builder-warm). No text-transform anywhere: uppercase would turn ζ into Ζ and t into T. */
 .zl {
   position: fixed;
@@ -29,7 +29,7 @@
   white-space: nowrap;
 }
 
-/* The base frame of the curve is 5.6 × 5 world units, hence the 1.12 ratio. The height term leaves
+/* The zeta curve's base frame is 5.6 × 5 world units, hence the 1.12 ratio; the others are round. The height term leaves
    room for the readout and the button on short (landscape phone) screens. */
 .zl__stage {
   width: min(100vw - 32px, 66svh * 1.12, (100svh - 150px) * 1.12, 760px);
@@ -83,6 +83,20 @@
   margin-left: auto;
   letter-spacing: 0.08em;
   color: #b9c2ec;
+}
+
+.zl__caption sup,
+.zl__caption sub {
+  font-size: 0.8em;
+  line-height: 0;
+}
+
+/* Too narrow for both: always stacked, so the picture never jumps when the readout grows. */
+@container (max-width: 300px) {
+  .zl__caption {
+    flex-basis: 100%;
+    text-align: right;
+  }
 }
 
 /* "keep watching ∞" / "enter the city →": quiet until hovered; the loader stays the spiral's. */

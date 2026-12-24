@@ -4,8 +4,8 @@ import { mentorsJudges, organizers, safeLinkedIn, type PersonCard } from "../../
 import { Arrow } from "./Chrome";
 import { Cipher, Redacted, SealStamp } from "./Sealed";
 import vvdxLogo from "../assets/partners/vvdx.jpg";
-import skillfulLogo from "../assets/partners/skillful.jpg";
-import osenLogo from "../assets/partners/osen-name.png";
+import skillfulLogo from "../assets/partners/skillful-night.webp";
+import osenLogo from "../assets/partners/osen-night.webp";
 import craftoraLogo from "../assets/partners/craftora-white.png";
 
 const initials = (name: string) =>
@@ -143,8 +143,8 @@ const PARTNER_CARDS: PartnerCard[] = [
     separator: "×",
     iconOnly: true,
     logo: [
-      { src: skillfulLogo, alt: "Skillful logo", className: "cy-partner-card__logo--skillful" },
-      { src: osenLogo, alt: "OSEN logo", className: "cy-partner-card__logo--osen" },
+      { src: skillfulLogo, alt: "Skillful logo", className: "cy-partner-card__logo--pair" },
+      { src: osenLogo, alt: "OSEN logo", className: "cy-partner-card__logo--pair" },
     ],
     variant: "dark",
   },

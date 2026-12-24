@@ -345,7 +345,7 @@ export const contact: Policy = {
       items: [
         "Registration and payments: include your name and, if you've paid, the transaction reference.",
         "Refunds: see the [Cancellation & Refund Policy](/refunds) first.",
-        "Sponsoring the event: see [Sponsor Yugma](/#sponsor).",
+        "Sponsoring the event: see [Sponsor Yugma](/sponsor).",
         "Reporting a code of conduct concern: see [how to report](/code-of-conduct#report).",
       ],
     },

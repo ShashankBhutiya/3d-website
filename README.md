@@ -95,7 +95,7 @@ src/shared/three/                  ← renderer shell, adaptive quality, WebGL f
 src/shared/scroll.ts               ← Lenis + ScrollTrigger bridge, measured camera stops
 src/city/                          ← One person, one city (main site)
   scene/                           ←   procedural city, landmarks, builder, signs, camera director
-  sections/                        ←   the 12 sections
+  sections/                        ←   home sections, plus the ones /criteria, /sponsor and /join reuse
   motion.ts, city.css              ←   GSAP choreography, the "cy-" design system
 src/site/                          ← The Meridian (/meridian)
 src/versions/, src/preview/        ← earlier explorations and the comparison page
@@ -109,7 +109,7 @@ add a `.glb` to `public/models/`, wire it in `src/city/scene/Figure.tsx`.
 on-site in Indore, February 2027, 36 hours; registration open until
 15 January 2027, then Round 1 submissions 16 – 22 January, shortlist announced
 24 January and shortlisted teams confirm on 27 January; students and working professionals; teams of 1–5; early bird
-₹119 per person; prize pool ₹50,000 – ₹1,00,000 (final amount TBA).
+₹119 per person; AI credits prize pool worth ₹10–15 lakh (final amount TBA).
 Still to come: venue, start time, contact email (currently a placeholder),
 social links and a payment link. Problem statements, judges, partners, the
 detailed schedule and the prize split are deliberately **sealed**: every design
