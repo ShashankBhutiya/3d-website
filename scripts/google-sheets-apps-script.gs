@@ -6,16 +6,6 @@
  */
 const SHEET_NAMES = ["Sponsor", "CommitteeVolunteer", "Participant"];
 
-/**
- * The home page lights one window per registration. It only ever learns this number: no names, no rows.
- * After pasting a new version of this script: Deploy > Manage deployments > Edit > New version.
- */
-function doGet(e) {
-  if (!e || !e.parameter || e.parameter.count !== "lights") return json({ ok: false, message: "Nothing here." }, 404);
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Participant");
-  return json({ ok: true, lights: sheet ? Math.max(0, sheet.getLastRow() - 1) : 0 });
-}
-
 function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents || "{}");
@@ -92,4 +82,17 @@ function flatten(value) {
 
 function json(payload, status) {
   return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * The home page lights one window per registration. It only ever learns how many have paid: no names, no rows.
+ * After pasting a new version of this script: Deploy > Manage deployments > Edit > New version.
+ */
+function doGet(e) {
+  if (!e || !e.parameter || e.parameter.count !== "lights") return json({ ok: false, message: "Nothing here." }, 404);
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Participant");
+  if (!sheet || sheet.getLastRow() < 2) return json({ ok: true, lights: 0 });
+  const rows = sheet.getDataRange().getValues();
+  const status = rows[0].indexOf("paymentStatus");
+  return json({ ok: true, lights: rows.slice(1).filter(function(row) { return status >= 0 && row[status] === "PAID"; }).length });
 }
