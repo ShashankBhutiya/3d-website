@@ -3552,9 +3552,18 @@ html.lenis body {
   }
   .cy-sky__chip {
     min-height: 34px;
+    max-width: 100%;
+    padding: 0 8px;
+    gap: 8px;
     border-color: transparent;
     background: none;
-    font-size: 11.5px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .cy-sky__chip > span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
   .cy-sky.is-open .cy-sky__chip {
     background: rgba(7, 9, 30, 0.94);
