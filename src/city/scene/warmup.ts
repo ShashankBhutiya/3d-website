@@ -38,9 +38,11 @@ export function warmUp(gl: THREE.WebGLRenderer) {
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
   const tone = gl.toneMapping;
   gl.toneMapping = THREE.NoToneMapping;
-  build(gl, scene, new THREE.PerspectiveCamera(), target);
+  let gone = false;
+  build(gl, scene, new THREE.PerspectiveCamera(), target, () => gone);
   gl.toneMapping = tone;
   return () => {
+    gone = true;
     target.dispose();
     speck.dispose();
     bare.dispose();

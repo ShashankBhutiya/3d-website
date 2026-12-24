@@ -4,7 +4,7 @@ import * as THREE from "three";
 import type { Quality } from "../../../shared/three/quality";
 import { air } from "../air";
 import { city } from "../light";
-import { allBuilt, build, opening } from "../opening";
+import { allBuilt, build, handedOver, opening } from "../opening";
 import { DOWN_FRAG, FULL_VERT, HAZE_FRAG, LENS_FRAG, LENS_VERT, METER_FRAG, MIX_FRAG, RESOLVE_FRAG, UP_FRAG } from "./shaders";
 
 /** Objects that should appear in the wet rooftop's mirror image are also on this layer. */
@@ -258,15 +258,15 @@ class FilmPipeline {
   }
 
   /** Hands every program to the driver: the scene's, and this pipeline's own passes. */
-  build(scene: THREE.Scene, camera: THREE.Camera) {
+  build(scene: THREE.Scene, camera: THREE.Camera, cancelled?: () => boolean) {
     const { gl } = this;
     const tone = gl.toneMapping;
     gl.toneMapping = THREE.NoToneMapping;
     const any = halfTarget(1, 1);
-    build(gl, scene, camera, any);
+    build(gl, scene, camera, any, cancelled);
     for (const [k, m] of Object.entries(this.m)) {
       this.quad.material = m;
-      build(gl, this.quadScene, this.quadCam, k === "lens" ? null : any);
+      build(gl, this.quadScene, this.quadCam, k === "lens" ? null : any, cancelled);
     }
     any.dispose();
     gl.toneMapping = tone;
@@ -490,9 +490,10 @@ export function Film({ quality, reduced, onReady }: { quality: Quality; reduced:
   const small = useRef(false);
   useEffect(() => {
     let gone = false;
-    film.build(scene, camera);
+    film.build(scene, camera, () => gone);
     performance.mark("city: programs sent");
     void (async () => {
+      await handedOver();
       await opening.everything(12000);
       performance.mark("city: models in");
       await allBuilt(gl);
