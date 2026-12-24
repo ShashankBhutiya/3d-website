@@ -284,8 +284,8 @@ function ParticipantForm() {
         {submitted ? <div className="cy-done" role="status" aria-live="polite">
           <p className="cy-label cy-plate cy-plate--warm">Application received</p>
           <h3 className="cy-done__title">The city is yours.</h3>
-          <p className="cy-tally__body">One more orange window is lit in the skyline: yours. <PostcardButton registered className="cy-link">Get your postcard</PostcardButton></p>
           <p className="cy-tally__body">We received your participant registration. The team will review it and contact you with the next steps.</p>
+          <p className="cy-tally__body">One more orange window is lit in the skyline: yours. <PostcardButton registered className="cy-link">Get your postcard</PostcardButton></p>
           <p className="cy-tally__body">For updates, join the <a href="https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c" target="_blank" rel="noopener noreferrer">WhatsApp group</a>.</p>
         </div> : <form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
           <div className="cy-steps" aria-label="Participant registration progress">{PARTICIPANT_STEPS.map((title, index) => <span key={title} className={index === step ? "is-current" : index < step ? "is-done" : undefined}>{String(index + 1).padStart(2, "0")} {title}</span>)}</div>

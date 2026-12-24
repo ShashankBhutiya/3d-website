@@ -191,9 +191,9 @@ export function SunShadow({ quality }: { quality: Quality }) {
       made.nearAt = "";
       return;
     }
-    // Somebody is always moving: at a walk every frame, otherwise often enough
+    // Every second picture at a walk; otherwise only bunting and leaves move, and now and then will do
     const walking = (live.f > 1.2 && live.f < 2.1) || (live.f > 3.6 && live.f < 5.5);
-    if (name === made.nearAt && made.nearFrom.distanceTo(key) < 0.002 && !walking && made.tick % 6) return;
+    if (name === made.nearAt && made.nearFrom.distanceTo(key) < 0.002 && made.tick % (walking ? 2 : 20)) return;
     const [x, y, z, r] = spot;
     at.set(x, y, z);
     cam.position.copy(at).addScaledVector(key, 1500);

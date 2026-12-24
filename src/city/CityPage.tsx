@@ -10,6 +10,7 @@ import { DIRECTOR_ANCHORS } from "./scene/director";
 import { resetWorld, world } from "./scene/world";
 import { smooth } from "./live/astro";
 import { heavens, onSky } from "./live/heavens";
+import { canPhotograph } from "./live/shot";
 import { useCityMotion } from "./motion";
 import { StandIn } from "./StandIn";
 import { Curtain, Footer, Nav } from "./sections/Chrome";
@@ -121,7 +122,7 @@ export default function CityPage() {
       <Curtain />
       <Nav active={active} />
       <main>
-        <Hero live={drawn} />
+        <Hero live={drawn && canPhotograph()} />
         <Intro />
         <Why />
         <Tracks />
