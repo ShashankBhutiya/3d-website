@@ -2213,6 +2213,8 @@ html.lenis body {
 }
 
 .cy-form-panel {
+  /* People back from paying are scrolled here: keep it clear of the fixed header. */
+  scroll-margin-top: clamp(80px, 12vh, 120px);
   width: 100%;
 }
 
