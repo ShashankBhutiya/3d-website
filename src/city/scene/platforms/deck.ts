@@ -93,7 +93,7 @@ export const deckMaterial = (round: boolean, middle: THREE.Vector3) =>
           }
           refl *= 0.25;
         } else refl = envAt(vec3(R.x, abs(R.y), R.z), rough);
-        col += refl * fr * mix(mix(0.34, 0.8, wet), 1.15, pool) * (1.0 - 0.6 * joint) + bs * sh * uGlow;
+        col += refl * fr * mix(mix(0.34, 0.8, wet), 1.15, pool) * mix(0.3, 1.0, max(uWet, pool)) * (1.0 - 0.6 * joint) + bs * sh * uGlow;
         gl_FragColor = vec4(airInline(col, vWP, cameraPosition), 1.0);
       }`,
   });

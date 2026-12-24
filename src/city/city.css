@@ -3576,3 +3576,21 @@ html.lenis body {
     display: none;
   }
 }
+
+.cy-plate:not(.cy-plate--warm) {
+  background: linear-gradient(rgba(59, 232, 247, 0.07), rgba(59, 232, 247, 0.07)), rgba(6, 7, 26, calc(0.78 * var(--day, 0)));
+}
+.cy-plate--warm {
+  background: linear-gradient(rgba(255, 122, 60, 0.1), rgba(255, 122, 60, 0.1)), rgba(6, 7, 26, calc(0.78 * var(--day, 0)));
+}
+@media (min-width: 721px) {
+  .cy-register__intro::before,
+  .cy-partners__head::before {
+    inset: -110px -110px -110px calc(-1 * var(--gx));
+    background:
+      linear-gradient(90deg, rgba(6, 7, 26, calc(0.8 * var(--day, 0))), rgba(6, 7, 26, calc(0.66 * var(--day, 0))) 62%, rgba(6, 7, 26, 0)),
+      radial-gradient(closest-side, rgba(6, 7, 26, calc(0.8 * (1 - var(--day, 0)))), rgba(6, 7, 26, calc(0.62 * (1 - var(--day, 0)))) 55%, rgba(6, 7, 26, 0));
+    -webkit-mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent);
+    mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent);
+  }
+}

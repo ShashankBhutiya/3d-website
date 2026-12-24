@@ -27,3 +27,5 @@ export function under({ ms, sun, moon, weather: w, reported }: Sky): string {
 }
 /** "26°C, clear night"; empty when the weather is only a guess. */
 export const weatherLine = (s: Sky) => (s.reported ? `${Math.round(s.weather.temp)}°C, ${inWords(s.weather, s.sun.alt > -4)}` : "");
+/** Which photograph of the city fits (StandIn.tsx). */
+export const partOfDay = (sunAlt: number, ms: number) => (sunAlt < -6 ? "night" : sunAlt > 9 ? "day" : inIndore(ms).getUTCHours() < 12 ? "dawn" : "dusk");
