@@ -128,7 +128,7 @@ export function SunShadow({ quality }: { quality: Quality }) {
   useFrame(({ camera }) => {
     if (!opening.ready) return;
     const c = air.uKeyCol.value;
-    if (c.r + c.g < 2e-4) return;
+    if (c.r + c.g < 4e-3) return;
     const key = air.uKeyAt.value;
     const { cam, rt, v, at } = made;
     made.tick++;

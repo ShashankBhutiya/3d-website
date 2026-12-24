@@ -21,6 +21,10 @@ import { Streets } from "./Streets";
 import { Screens } from "./Screens";
 import { CityLight } from "./CityLight";
 import { Heavens } from "./Heavens";
+import { Flyers } from "./Flyers";
+import { Signpost } from "./Signpost";
+import { SkyNames } from "./SkyNames";
+import { TeamWindows } from "./TeamWindows";
 import { SunShadow } from "./SunShadow";
 import { Film } from "./fx/Film";
 import { Sky } from "./Sky";
@@ -56,6 +60,10 @@ export function CityScene({ quality, reduced, onReady }: { quality: Quality; red
       {!OFF.has("palace") && <Palace />}
       {!OFF.has("rooftop") && <Roof />}
       {!OFF.has("platforms") && <Platforms />}
+      {!OFF.has("signpost") && <Signpost />}
+      {!OFF.has("flyers") && <Flyers city={city} />}
+      {!OFF.has("windows") && <TeamWindows city={city} />}
+      <SkyNames />
       {!OFF.has("figure") && <Person />}
       {!OFF.has("figure") && <Ride />}
       {!OFF.has("traffic") && <Traffic density={quality.density} fogDensity={fog} />}

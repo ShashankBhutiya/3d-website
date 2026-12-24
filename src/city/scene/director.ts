@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { pointer } from "../../shared/hooks";
+import { aim } from "../live/astro";
+import { gaze } from "../live/gaze";
 import { BOULEVARD, cameraFov, HERO_EYE, HOME, PALACE, PARTNER_VIEW, SPIRE, TITLE, titleBaseY, titleScale, world } from "./world";
 
 type V3 = [number, number, number];
@@ -137,7 +139,7 @@ export function useDirector({ reduced }: { reduced: boolean }) {
     camera.updateProjectionMatrix();
   }, [aspect, camera]);
 
-  const s = useRef({ u: -1, px: 0, py: 0 });
+  const s = useRef({ u: -1, px: 0, py: 0, wide: false });
   const tmp = useMemo(() => ({ p: new THREE.Vector3(), t: new THREE.Vector3(), from: new THREE.Vector3(...IGNITION_FROM), dir: new THREE.Vector3(), right: new THREE.Vector3(), up: new THREE.Vector3(), a: new THREE.Vector3() }), []);
 
   useFrame((_, rawDt) => {
@@ -169,8 +171,28 @@ export function useDirector({ reduced }: { reduced: boolean }) {
     tmp.dir.subVectors(tmp.t, tmp.p).normalize();
     tmp.right.crossVectors(tmp.dir, THREE.Object3D.DEFAULT_UP).normalize();
     tmp.up.crossVectors(tmp.right, tmp.dir).normalize();
-    tmp.p.addScaledVector(tmp.right, S0.px * par).addScaledVector(tmp.up, S0.py * par * 0.5);
+    tmp.p.addScaledVector(tmp.right, S0.px * par * (1 - gaze.k)).addScaledVector(tmp.up, S0.py * par * 0.5 * (1 - gaze.k));
     camera.position.copy(tmp.p);
+    // Somebody is looking up: turn from the film's view to the sky they point at, with a wider lens
+    gaze.k = damp(gaze.k, gaze.on ? 1 : 0, reduced ? 20 : 2.6, dt);
+    if (gaze.k > 0.002) {
+      const g = smooth(gaze.k);
+      tmp.a.set(...aim(gaze.az, gaze.alt));
+      // The short way round, by angles, so the horizon never tips
+      const [y0, p0] = [Math.atan2(tmp.dir.z, tmp.dir.x), Math.asin(tmp.dir.y)];
+      let dy = Math.atan2(tmp.a.z, tmp.a.x) - y0;
+      dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      const [y, q] = [y0 + dy * g, p0 + (Math.asin(tmp.a.y) - p0) * g];
+      tmp.t.set(Math.cos(y) * Math.cos(q), Math.sin(q), Math.sin(y) * Math.cos(q)).multiplyScalar(100).add(tmp.p);
+      s.current.wide = true;
+      camera.fov = THREE.MathUtils.lerp(cameraFov(aspect), aspect < 1 ? 78 : 64, g);
+      camera.updateProjectionMatrix();
+    } else if (s.current.wide) {
+      s.current.wide = false;
+      gaze.k = 0;
+      camera.fov = cameraFov(aspect);
+      camera.updateProjectionMatrix();
+    }
     camera.lookAt(tmp.t);
     const roll = THREE.MathUtils.lerp(KEYS[k].roll ?? 0, KEYS[k + 1].roll ?? 0, kt);
     if (roll) camera.rotateZ(roll);

@@ -167,12 +167,14 @@ vec3 streetTint(vec2 xz) {
 float sunSoft(vec3 p, vec3 n) {
   float a = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))) + fract(uTime * 7.13));
   vec2 r = vec2(cos(a), sin(a)) * 1.35;
+  // One look is enough far away and by moonlight
+  if (uNight > 0.98 || gl_FragCoord.w < 0.0016) return sunReaches(p, n, r * 0.7);
   return (sunReaches(p, n, r) + sunReaches(p, n, vec2(-r.y, r.x)) + sunReaches(p, n, -r * 0.55) + sunReaches(p, n, vec2(r.y, -r.x) * 0.55)) * 0.25;
 }
 // The sun (or the moon) falling straight on a surface.
 vec3 keyLight(vec3 p, vec3 n) {
   float c = dot(n, uKeyAt);
-  if (c <= 0.0 || uKeyCol.g + uKeyCol.r < 1e-4) return vec3(0.0);
+  if (c <= 0.0 || uKeyCol.g + uKeyCol.r < 4e-3) return vec3(0.0);
   float shade = uCloudShade.x > 0.01 ? 1.0 - uCloudShade.x * smoothstep(0.42, 0.62, vnoise(p.xz * 0.0031 + uCloudShade.yz)) : 1.0;
   return uKeyCol * (c * shade * sunSoft(p, n));
 }

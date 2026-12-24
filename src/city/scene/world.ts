@@ -13,6 +13,8 @@ export const world = {
   ignition: 0,
   /** Registration success: the city lights up in a wave, 0 → 1. */
   cascade: 0,
+  /** Goes up by one for a few seconds of fireworks (Flyers.tsx). */
+  cheer: 0,
   /** Current timeline milestone lit on the spire (floors), 0..n. */
   milestone: 0,
 };

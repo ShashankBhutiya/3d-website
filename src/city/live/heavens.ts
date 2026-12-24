@@ -30,6 +30,8 @@ export const heavens = {
   haze: 2,
 };
 
+/** While developing: ?lights=80 pretends there are that many registrations. */
+const tried = import.meta.env?.DEV ? Number(new URLSearchParams(location.search).get("lights")) || null : null;
 let hours: number[][] = [];
 let fresh = true;
 let looked = 0;
@@ -77,17 +79,21 @@ let asking: Promise<void> | null = null;
 /** Asks the site for the weather and the station's orbit. Never fails: without an answer the sky is a usual one for the month. */
 export function readSky(): Promise<void> {
   return (asking ??= (async () => {
+    let wait = 120000; // until it may be asked again
     try {
       const r = await fetch("/api/sky", { signal: AbortSignal.timeout(8000) });
       const body: unknown = r.ok ? await r.json() : null;
       if (!isReport(body)) return;
+      wait = 3 * 3600000;
       hours = body.hours;
       heavens.station = body.station ? readOrbit(...body.station) : null;
-      heavens.lights = body.lights;
+      heavens.lights = tried ?? body.lights;
       if (performance.now() < 6000) fresh = true;
       tell();
     } catch {
-      asking = null;
+      // offline, or no such service here
+    } finally {
+      setTimeout(() => (asking = null), wait);
     }
   })());
 }
