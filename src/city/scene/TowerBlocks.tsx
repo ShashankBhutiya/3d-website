@@ -4,6 +4,7 @@ import { MIRROR_LAYER, mirror } from "./fx/Film";
 import type { CityLayout } from "./layout";
 import { city } from "./light";
 import { FACADE_GLSL } from "./facade";
+import { castSun } from "./SunShadow";
 
 /**
  * Every ordinary building in the city: one instanced box each, with all of the architecture
@@ -96,7 +97,7 @@ void main() {
   float sheen = 0.0, d1, d2;
   if (roof) {
     vec4 cc = textureGrad(uConcrete, hit.xz / 5.2 + seed * 5.0, dx / 5.2, dy / 5.2);
-    float lie = gr.a + (cc.r - 0.5) * 0.10;
+    float lie = gr.a + (cc.r - 0.5) * 0.10 - (1.0 - uWet) * 0.30;
     float wet = deck ? smoothstep(0.36, 0.60, lie) : 0.0, pool = deck ? smoothstep(0.585, 0.63, lie) : 0.0;
     w.albedo = mix(vec3(0.30, 0.29, 0.30), vec3(0.36, 0.27, 0.23), step(0.72, fract(seed * 9.7))) * (0.55 + 0.6 * cc.g) * (0.7 + 0.6 * gr.g) * (1.0 - 0.42 * wet);
     w.rough = mix(0.62, 0.03, pool);
@@ -106,14 +107,14 @@ void main() {
     vec2 bulb = stairLamp(size, seed);
     vec3 bl = vec3(bulb.x, vP.y + 1.2, bulb.y) - hit;
     float bd = dot(bl, bl);
-    w.emit = w.albedo * (br > 0.6 ? vec3(1.0, 0.62, 0.30) : vec3(0.70, 0.88, 1.0)) * step(0.42, br) * uIgnite * max(dot(n, bl / sqrt(bd)), 0.0) * 11.0 / (1.2 + bd);
+    w.emit = w.albedo * (br > 0.6 ? vec3(1.0, 0.62, 0.30) : vec3(0.70, 0.88, 1.0)) * step(0.42, br) * uGlow * max(dot(n, bl / sqrt(bd)), 0.0) * 11.0 / (1.2 + bd);
     d1 = min(e.x, e.y) + 0.35; d2 = 99.0;
   } else {
     wallAt(w, normalize(cross(vec3(0.0, 1.0, 0.0), N)), uv, size, rd, fw, gr, face, style, accent, boost, wave.x);
     sheen = 0.02 * (1.0 - w.rough);
     d1 = size.y - uv.y; d2 = min(uv.x, size.x - uv.x);
   }
-  vec3 col = lightIt(w, wn, vec3(vWP.x, hit.y, vWP.z), ao, ray, sheen);
+  vec3 col = lightIt(w, wn, vWP, ao, ray, sheen);
   col += strips(d1, d2, led, px, accent, w.albedo, (3.6 + boost * 12.0 + wave.x * 4.0) * uIgnite);
   col += uCyan * wave.y * 1.4;
   col = airInline(col, vWP, cameraPosition);
@@ -170,7 +171,9 @@ export function Towers({ city: layout }: { city: CityLayout }) {
   useEffect(() => {
     const plain = towerMaterial(true);
     mirror.plain.set(mesh, plain);
+    const away = castSun(mesh);
     return () => {
+      away();
       mirror.plain.delete(mesh);
       plain.dispose();
     };

@@ -39,6 +39,6 @@ vec3 screensIn(vec3 p, vec3 R, float rough, float j) {
       sum += textureLod(uSheet, uPic[i].xy + clamp(q, vec2(0.5), uFace[i].yw - 0.5) * uPic[i].zw, log2(max(soft * 20.0, 1.0))).rgb * (e.x * e.y);
     }
   }
-  return sum * (3.4 / 3.0) * uIgnite;
+  return sum * (3.4 / 3.0) * mains();
 }
 `;

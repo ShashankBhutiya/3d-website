@@ -32,7 +32,7 @@ export const pace = { auto: true, scale: 1, /** reflections and mist at reduced 
 const SCALE_FINE = 0.85;
 
 /** Light meter limits: how far the exposure may open up or stop down. */
-export const meter = { min: 0.55, max: 2.6, reset: true };
+export const meter = { min: 0.55, max: 2.6, reset: true, /** 1: film for daylight (Heavens.tsx) */ day: 0 };
 
 export interface FilmOptions {
   taa: boolean;
@@ -162,10 +162,10 @@ class FilmPipeline {
       ),
       down: raw(DOWN_FRAG, { tSrc: { value: null }, uPx: { value: new THREE.Vector2() }, uFirst: { value: 0 } }),
       up: raw(UP_FRAG, { tSrc: { value: null }, uPx: { value: new THREE.Vector2() }, uSpread: { value: 0.62 } }, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation }),
-      meter: raw(METER_FRAG, { tSrc: { value: null }, tPrev: { value: null }, uRate: { value: 1 }, uRange: { value: new THREE.Vector2(0.5, 2.5) } }),
+      meter: raw(METER_FRAG, { tSrc: { value: null }, tPrev: { value: null }, uRate: { value: 1 }, uDay: { value: 0 }, uRange: { value: new THREE.Vector2(0.5, 2.5) } }),
       lens: raw(
         LENS_FRAG,
-        { tSrc: { value: null }, tBloom: { value: null }, tWide: { value: null }, tMeter: { value: null }, uPx: { value: new THREE.Vector2() }, uAspect: { value: 1 }, uSeed: { value: 0 }, uGrain: { value: o.grain }, uSharp: { value: o.sharpen }, uFade: { value: 1 } },
+        { tSrc: { value: null }, tBloom: { value: null }, tWide: { value: null }, tMeter: { value: null }, uPx: { value: new THREE.Vector2() }, uAspect: { value: 1 }, uSeed: { value: 0 }, uGrain: { value: o.grain }, uSharp: { value: o.sharpen }, uFade: { value: 1 }, uDay: { value: 0 } },
         { vertexShader: LENS_VERT },
       ),
     };
@@ -416,6 +416,7 @@ class FilmPipeline {
     mu.tPrev.value = this.meters[(this.frame + 1) % 2].texture;
     mu.uRate.value = cut ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * 1.7);
     (mu.uRange.value as THREE.Vector2).set(meter.min, meter.max);
+    mu.uDay.value = m.lens.uniforms.uDay.value = meter.day;
     this.pass(m.meter, this.meters[this.frame % 2]);
     meter.reset = false;
     for (let i = this.levels.length - 1; i > 0; i--) {

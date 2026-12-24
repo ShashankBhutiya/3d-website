@@ -23,6 +23,9 @@ export const live = {
   f: 0,
 };
 
+/** While developing, ?f=3 holds the flight at key 3. */
+const HELD = import.meta.env.DEV ? Number(new URLSearchParams(location.search).get("f") ?? NaN) : NaN;
+
 interface Key {
   anchor: string;
   frac?: number;
@@ -150,6 +153,7 @@ export function useDirector({ reduced }: { reduced: boolean }) {
     const goal = (i + eased) / (n - 1);
     const S0 = s.current;
     S0.u = S0.u < 0 ? goal : damp(S0.u, goal, reduced ? 9 : 2.3, dt);
+    if (HELD >= 0) S0.u = HELD / (n - 1);
     const f = S0.u * (n - 1);
     live.f = f;
     const k = Math.min(n - 2, Math.floor(f));

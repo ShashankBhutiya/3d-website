@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { seeded } from "../../shared/three/random";
 import { live } from "./director";
 import { MIRROR_LAYER } from "./fx/Film";
+import { castAll } from "./SunShadow";
 import { Build, glowMaterial, ngon, rect, structureMaterial, type P2, type Skin } from "./structures";
 import { DISTRICT_COLORS, DISTRICTS, SPIRE, TITLE } from "./world";
 
@@ -309,6 +310,7 @@ export function Skyline() {
     return { root, mat, pulse, halo, rotor, ring, beat, blocks, tips, top, needle };
   }, []);
 
+  useEffect(() => castAll(made.root), [made]);
   useEffect(
     () => () => {
       made.root.traverse((o) => {

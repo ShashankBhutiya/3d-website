@@ -6,6 +6,7 @@ import { FLIGHT } from "./director";
 import type { CityLayout, Tower } from "./layout";
 import { city, CITY_GLSL } from "./light";
 import { chunks, Parts, type Skin, type V3 } from "./parts";
+import { castAll } from "./SunShadow";
 import { STAIR_GLSL } from "./TowerBlocks";
 
 /**
@@ -258,7 +259,7 @@ void main() {
   vec2 q = vec2(vWP.x + vWP.z, vWP.y);
   vec4 gr = texture(uGrime, q / vec2(9.0, 7.0));
   vec3 lampTint = vBulb.w > 0.75 ? vec3(1.0, 0.62, 0.30) : vec3(0.70, 0.88, 1.0);
-  float lit = step(0.25, vBulb.w) * uIgnite;
+  float lit = step(0.25, vBulb.w) * uGlow;
   vec3 col;
   if (look > 3.5 && look < 5.5) col = look < 4.5 ? lampTint * 15.0 * lit : vSkin.rgb * 16.0 * step(-0.2, sin(uTime * 2.2 + vBulb.x)) * uGlow;
   else {
@@ -336,6 +337,7 @@ export function RoofClutter({ city: layout, quality }: { city: CityLayout; quali
     },
     [made],
   );
+  useEffect(() => castAll(made.root), [made]);
   useFrame(({ camera }) => {
     for (const c of made.all) c.look(camera.position, made.near + 60, made.light ? -1 : 130);
   });

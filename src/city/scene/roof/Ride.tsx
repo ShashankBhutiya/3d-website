@@ -6,6 +6,7 @@ import { MIRROR_LAYER, mirror } from "../fx/Film";
 import { city, CITY_GLSL } from "../light";
 import { dress, model } from "../models";
 import { opening, stub } from "../opening";
+import { castSun } from "../SunShadow";
 import { geometryOf } from "./kit";
 import { roofMaterial } from "./material";
 import { HEADLIGHT, LETTERING, METER, PLATE, RINGS } from "./rickshaw";
@@ -163,7 +164,9 @@ export function Ride() {
       }),
     );
     mirror.plain.set(made.body, plain);
+    const away = castSun(made.body, { where: "near" });
     return () => {
+      away();
       gone = true;
       mirror.plain.delete(made.body);
       plain.dispose();

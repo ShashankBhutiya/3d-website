@@ -61,6 +61,8 @@ void main() {
   float wsum = 1e-5;
   float t0 = 0.0;
   float T = 1.0;
+  // Shafts of light between the towers: each step asks whether the sun gets there
+  bool dayish = uDayNear[1].g > 0.02 && uSunAt.y > -0.02;
   for (int i = 0; i < STEPS; i++) {
     float a = (float(i) + 1.0) / float(STEPS);
     float t1 = dist * a * a;
@@ -73,7 +75,7 @@ void main() {
     dens += uAir.z;
     float od = dens * (t1 - t0);
     float seg = 1.0 - exp(-od);
-    sum += airSource(p, rd) * seg * T;
+    sum += (airSource(p, rd) + airSunny(rd, dayish ? sunReaches(p, vec3(0.0), vec2(0.0)) : 0.0)) * seg * T;
     wsum += seg * T;
     T *= exp(-od);
     t0 = t1;
@@ -244,6 +246,7 @@ ${HEAD}
 uniform sampler2D tSrc;
 uniform sampler2D tPrev;
 uniform float uRate;
+uniform float uDay;
 uniform vec2 uRange;
 void main() {
   float s = 0.0, w = 0.0;
@@ -254,7 +257,7 @@ void main() {
     s += log(luma(texture(tSrc, uv).rgb) + 0.004) * k; w += k;
   }
   float avg = exp(s / w);
-  float want = clamp(0.30 / pow(avg, 0.62), uRange.x, uRange.y);
+  float want = clamp(mix(0.30, 0.54, uDay) / pow(avg, 0.62), uRange.x, uRange.y);
   float prev = texelFetch(tPrev, ivec2(0), 0).r;
   float e = prev <= 0.0 || uRate >= 1.0 ? want : prev + (want - prev) * uRate;
   outColor = vec4(e, avg, want, 1.0);
@@ -286,6 +289,7 @@ uniform float uSeed;
 uniform float uGrain;
 uniform float uSharp;
 uniform float uFade;
+uniform float uDay; // 0 the night's film, 1 a softer one for daylight
 flat in float vExposure;
 vec3 agxFit(vec3 x) {
   vec3 x2 = x * x, x4 = x2 * x2;
@@ -301,8 +305,8 @@ vec3 agx(vec3 v) {
   v = agxFit(v);
   // Look: a little more contrast and colour than the neutral curve.
   float l = luma(v);
-  v = pow(max(v, vec3(0.0)), vec3(1.42));
-  v = mix(vec3(luma(v)), v, 1.36);
+  v = pow(max(v, vec3(0.0)), vec3(mix(1.42, 1.34, uDay)));
+  v = mix(vec3(luma(v)), v, mix(1.36, 1.34, uDay));
   v = outM * v;
   return pow(max(v, vec3(0.0)), vec3(2.2));
 }
@@ -327,11 +331,11 @@ void main() {
   col += wide * vec3(0.055, 0.022, 0.030);
   col *= vExposure;
   // Light falls off towards the corners.
-  col *= mix(1.0, pow(1.0 / (1.0 + r2 * 0.62), 2.0), 0.85);
+  col *= mix(1.0, pow(1.0 / (1.0 + r2 * 0.62), 2.0), mix(0.85, 0.4, uDay));
   col = agx(col);
   // Print: shadows lean violet, highlights stay clean.
   float l = luma(col);
-  col += vec3(0.0035, 0.0016, 0.0095) * (1.0 - smoothstep(0.0, 0.22, l));
+  col += vec3(0.0035, 0.0016, 0.0095) * (1.0 - smoothstep(0.0, 0.22, l)) * (1.0 - uDay);
   vec3 s = toSRGB(clamp(col, 0.0, 1.0));
   vec2 gp = gl_FragCoord.xy + vec2(uSeed * 61.7, uSeed * 37.3);
   float g = (hash(gp) + hash(gp + 17.31) + hash(gp + 41.7)) / 3.0 - 0.5;

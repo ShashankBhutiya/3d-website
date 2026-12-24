@@ -10,6 +10,8 @@ import { screenTone } from "./screens/art";
 import { city } from "./light";
 import { opening } from "./opening";
 import { seeded } from "../../shared/three/random";
+import { heavens } from "../live/heavens";
+import { changes } from "./Heavens";
 import { C, DISTRICT_COLORS, DISTRICTS, GRID, SPIRE, TITLE, world } from "./world";
 
 const glow = (x: number, y: number, z: number, c: THREE.Color, power: number, reach: number, soft?: number): GlowSource => ({ x, y, z, r: c.r * power, g: c.g * power, b: c.b * power, reach, soft });
@@ -65,37 +67,78 @@ export function CityLight({ layout, quality }: { layout: CityLayout; quality: Qu
   }, [volume]);
 
   const cube = useMemo(() => {
-    const rt = new THREE.WebGLCubeRenderTarget(small ? 128 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+    // One to look at while the next is being taken
+    const [rt, next] = [0, 1].map(() => new THREE.WebGLCubeRenderTarget(small ? 128 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }));
     const cam = new THREE.CubeCamera(2, 5200, rt);
     cam.position.set(30, 118, -250);
-    return { rt, cam };
+    return { rt, next, cam, of: 0, side: -1, wait: 0 };
   }, [small]);
-  useEffect(() => () => cube.rt.dispose(), [cube]);
+  useEffect(
+    () => () => {
+      cube.rt.dispose();
+      cube.next.dispose();
+    },
+    [cube],
+  );
   const frame = useRef(0);
   useEffect(() => {
     frame.current = 0;
+    cube.side = -1;
     city.uEnvOn.value = 0;
   }, [cube, layout]);
+
+  const photograph = (sides: number[]) => {
+    const was = [city.uIgnite.value, air.uGlow.value, city.uMains.value, city.uEnvGain.value, air.uAir.value.w];
+    city.uIgnite.value = 0.35 + 0.65 * heavens.lamps;
+    air.uGlow.value = 0.02 + 0.98 * heavens.lamps;
+    city.uMains.value = city.uEnvGain.value = air.uAir.value.w = 1;
+    const tone = gl.toneMapping;
+    const target = gl.getRenderTarget();
+    gl.toneMapping = THREE.NoToneMapping;
+    if (!cube.cam.children.length || cube.cam.coordinateSystem !== gl.coordinateSystem) {
+      cube.cam.coordinateSystem = gl.coordinateSystem;
+      cube.cam.updateCoordinateSystem();
+    }
+    cube.cam.updateMatrixWorld();
+    for (const i of sides) {
+      cube.next.texture.generateMipmaps = i === 5;
+      gl.setRenderTarget(cube.next, i);
+      gl.clear();
+      gl.render(scene, cube.cam.children[i] as THREE.PerspectiveCamera);
+    }
+    gl.setRenderTarget(target);
+    gl.toneMapping = tone;
+    [city.uIgnite.value, air.uGlow.value, city.uMains.value, city.uEnvGain.value, air.uAir.value.w] = was;
+    if (!sides.includes(5)) return;
+    [cube.rt, cube.next] = [cube.next, cube.rt];
+    city.uEnv.value = cube.rt.texture;
+    city.uEnvOn.value = 1;
+  };
 
   useFrame((state, dt) => {
     city.uTime.value += dt;
     air.uAirTime.value = city.uTime.value;
-    // Photograph the city once, fully lit, for glass and water to reflect.
-    if (opening.ready && ++frame.current === 2) {
-      city.uIgnite.value = 1;
-      air.uGlow.value = 1;
-      const inline = air.uAir.value.w;
-      air.uAir.value.w = 1;
-      const tone = gl.toneMapping;
-      gl.toneMapping = THREE.NoToneMapping;
-      cube.cam.update(gl, scene);
-      gl.toneMapping = tone;
-      air.uAir.value.w = inline;
-      city.uEnv.value = cube.rt.texture;
-      city.uEnvOn.value = 1;
+    // Photograph the city for glass and water to reflect, with every lamp on that this hour has. The first picture is
+    // taken at once; when the light has changed a new one is taken a side at a time, and swapped in when it is whole.
+    if (opening.ready) {
+      frame.current++;
+      cube.wait -= dt;
+      const first = frame.current === 2;
+      if (first) {
+        cube.of = changes.photo;
+        photograph([0, 1, 2, 3, 4, 5]);
+        cube.wait = 1.5;
+      } else if (cube.side >= 0) {
+        photograph([cube.side++]);
+        if (cube.side > 5) {
+          cube.side = -1;
+          cube.wait = 1.2;
+        }
+      } else if (frame.current > 2 && changes.photo !== cube.of && cube.wait < 0) {
+        cube.of = changes.photo;
+        cube.side = 0;
+      }
     }
-    city.uIgnite.value = world.ignition;
-    air.uGlow.value = 0.25 + 0.75 * world.ignition + world.cascade * 0.35;
     city.uCascade.value = world.cascade;
     city.uDistrict.value = live.districtTarget;
     city.uDistrictAmt.value = live.districtAmt;

@@ -5,6 +5,7 @@ import { tracks } from "../../shared/content/event";
 import type { Quality } from "../../shared/three/quality";
 import { live, PLAZA } from "./director";
 import { MIRROR_LAYER } from "./fx/Film";
+import { castSun } from "./SunShadow";
 import type { CityLayout } from "./layout";
 import { city, CITY_GLSL } from "./light";
 import type { Screen } from "./plots";
@@ -61,9 +62,9 @@ void main() {
   float ink = clamp(art.a * 2.0 - 1.0, 0.0, 1.0);
   float wave = 0.5 + 0.5 * sin(dot(vM, vec2(0.13, 0.09)) - uTime * 0.8 + vK.z * 6.3);
   light *= mix(mix(1.0, 0.55 + 0.75 * wave * wave, vK.w), 1.0, ink);
-  float on = smoothstep(vK.z * 0.5, vK.z * 0.5 + 0.3, uIgnite);
+  float on = smoothstep(vK.z * 0.5, vK.z * 0.5 + 0.3, uMains);
   vec3 col = vec3(0.010, 0.010, 0.013) * cityIrradiance(vWP, N) + envAt(reflect(ray, N), 0.35) * schlick(0.04, face) * 0.6;
-  col += art.rgb * light * vK.y * on * (1.0 + 0.3 * cascadeAt(vWP.xz).x);
+  col += art.rgb * light * vK.y * on * mix(2.4, 1.0, uNight) * (1.0 + 0.3 * cascadeAt(vWP.xz).x);
   gl_FragColor = vec4(airInline(col, vWP, cameraPosition), 1.0);
 }
 `;
@@ -227,10 +228,11 @@ export function Screens({ city: layout, quality }: { city: CityLayout; quality: 
       return m;
     });
     root.traverse((o) => o.layers.enable(MIRROR_LAYER));
-    return { root, sheet, labels };
+    return { root, sheet, labels, frames };
   }, [layout, quality.isMobile, quality.tier]);
   useEffect(() => {
     board.uSheet.value = made.sheet;
+    return castSun(made.frames);
   }, [made]);
   useEffect(
     () => () => {

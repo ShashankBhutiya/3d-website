@@ -1,9 +1,12 @@
 import { useEffect, useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { seeded } from "../../shared/three/random";
+import { heavens } from "../live/heavens";
 import { city, CITY_GLSL, HORIZON_GLSL } from "./light";
 import { BOARD_GLSL, board } from "./screens/board";
+import { castSun } from "./SunShadow";
 import { BOULEVARD, GRID, HOME, PALACE, SPIRE } from "./world";
 
 export const LAMP_GAP = GRID.step / 3;
@@ -100,10 +103,10 @@ void main() {
   }
   // Water: deepest along the kerbs and in the wheel ruts' low spots
   float gutter = road > 0.5 ? smoothstep(5.6, 7.1, abs(across)) * 0.22 : 0.0;
-  float lie = gr.a + (cc.r - 0.5) * 0.12 + gutter;
-  float wet = mix(smoothstep(0.30, 0.56, lie), 0.75, soft);
-  float pool = mix(smoothstep(0.60, 0.66, lie), 0.16, soft);
-  alb *= 1.0 - 0.45 * wet;
+  float lie = gr.a + (cc.r - 0.5) * 0.12 + gutter - (1.0 - uWet) * 0.34;
+  float wet = mix(smoothstep(0.30, 0.56, lie), 0.75 * uWet, soft);
+  float pool = mix(smoothstep(0.60, 0.66, lie), 0.16 * uWet * uWet, soft);
+  alb *= (1.0 - 0.45 * wet) * mix(1.75, 1.0, uWet);
   float rough = mix(mix(0.62, 0.30, wet), 0.09, pool);
   vec3 n = normalize(vec3((cc.r - 0.5) * 0.10 * (1.0 - pool) * (1.0 - soft), 1.0, (cc.b - 0.5) * 0.10 * (1.0 - pool) * (1.0 - soft)));
   vec3 V = -ray;
@@ -120,7 +123,8 @@ void main() {
     dif += streetTint(p) * (3.2 * exp(-max(edge, 0.0) / 2.6) + 0.55);
   } else dif += streetTint(p) * 0.35 * step(0.5, h12(floor(p / 6.0)));
   dif *= uGlow; spec *= uGlow;
-  vec3 col = alb * (dif / 3.14159 + cityIrradiance(vWP, vec3(0.0, 1.0, 0.0)) * 0.6) + spec;
+  vec3 up = vec3(0.0, 1.0, 0.0);
+  vec3 col = alb * (dif / 3.14159 + cityLamps(vWP, up) * 0.6 + dayLight(vWP, up)) + spec;
   vec3 R = reflect(ray, n);
   R.y = abs(R.y);
   vec3 seen = envAt(R, rough * 0.9);
@@ -133,7 +137,7 @@ void main() {
   if (canyon > 0.0) {
     seen = mix(seen, mix(uAirLow * 1.6 + streetTint(p + R.xz * 40.0) * 0.10 * uGlow, seen, smoothstep(0.4, 0.9, R.y)), canyon);
     float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))) + fract(uTime * 7.13));
-    seen += screensIn(vWP, R, rough, j) * canyon * uGlow;
+    seen += screensIn(vWP, R, rough, j) * canyon;
   }
   col += seen * schlick(0.028, V.y) * mix(0.35, 1.0, wet);
 
@@ -145,7 +149,19 @@ void main() {
 
   // Past the towers: the plain, sprinkled with villages and highway lamps.
   if (town < 0.999) {
-    vec3 far = vec3(0.010, 0.009, 0.020);
+    vec3 far = vec3(0.0);
+    vec3 land = vec3(0.0);
+    if (uNight < 0.999) {
+      // By day: fields, wheat and bare black soil, trees along their edges
+      vec2 q = p / 150.0 + (vec2(vnoise(p * 0.0031), vnoise(p * 0.0031 + 57.0)) - 0.5) * 2.2;
+      float tone = h12(floor(q) + 3.0);
+      vec2 f = abs(fract(q) - 0.5);
+      land = mix(vec3(0.150, 0.112, 0.074), tone < 0.62 ? vec3(0.070, 0.098, 0.034) : vec3(0.225, 0.180, 0.095), step(0.34, tone));
+      land *= (0.75 + 0.5 * vnoise(p * 0.02)) * (1.0 - 0.45 * smoothstep(0.46, 0.49, max(f.x, f.y)));
+      // The outskirts, too small to make out one by one
+      land = mix(land, vec3(0.19, 0.175, 0.16), 0.75 * smoothstep(0.5, 0.75, vnoise(p * 0.0021 + 3.0) * 0.6 + vnoise(p * 0.0075 + 40.0) * 0.5));
+      land *= dayLight(vWP, up);
+    }
     for (float i = 0.0; i < 2.0; i++) {
       float cs = 41.0 + i * 78.0;
       vec2 q = p / cs + i * 13.7;
@@ -163,7 +179,7 @@ void main() {
       vec3 dots = tone * lit * exp(-dot(o, o) / (r * r)) * (1.21 / (r * r)) * 30.0 * (0.12 + 1.3 * pow(h12(id + 21.0), 2.5));
       far += mix(dots, vec3(1.0, 0.77, 0.64) * near * odds * 56.0 / (cs * cs), melted);
     }
-    col = mix(far * uGlow, col, town);
+    col = mix(far * uGlow + vec3(0.010, 0.009, 0.020) * uNight + land, col, town);
   }
   vec2 wave = cascadeAt(p);
   col += uCyan * wave.y * 2.4 + uCyan * wave.x * 0.02;
@@ -337,7 +353,7 @@ function lampPosts(limit: number) {
       varying vec3 vWP; varying vec3 vN; flat varying float vPart;
       ${CITY_GLSL}
       void main() {
-        vec3 col = vPart > 0.5 ? vec3(0.86, 0.95, 1.05) * 16.0 * uGlow : vec3(0.10) * cityIrradiance(vWP, normalize(vN));
+        vec3 col = vec3(0.10) * cityIrradiance(vWP, normalize(vN)) + vec3(0.86, 0.95, 1.05) * 16.0 * uGlow * step(0.5, vPart);
         gl_FragColor = vec4(airInline(col, vWP, cameraPosition), 1.0);
       }
     `,
@@ -370,7 +386,7 @@ export const groundMaterial = () =>
 export const carMaterial = () => new THREE.ShaderMaterial({ uniforms: { ...city }, vertexShader: carVert, fragmentShader: carFrag, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
 
 export function Streets({ density }: { density: number }) {
-  const { group, dispose } = useMemo(() => {
+  const { group, vehicles, moving, posts, dispose } = useMemo(() => {
     const group = new THREE.Group();
     const ground = new THREE.Mesh(plainWithSquare(), groundMaterial());
     ground.renderOrder = 5; // after the buildings hide most of it
@@ -389,8 +405,12 @@ export function Streets({ density }: { density: number }) {
     cars.renderOrder = autos.renderOrder = 6;
     group.add(ground, cars, autos, posts);
     group.name = "streets";
+    const vehicles = [cars, autos].map((m) => ({ g: m.geometry as THREE.InstancedBufferGeometry, all: (m.geometry as THREE.InstancedBufferGeometry).instanceCount }));
     return {
       group,
+      vehicles,
+      moving: [cars, autos],
+      posts,
       dispose: () => {
         for (const m of [ground, cars, autos, posts]) {
           m.geometry.dispose();
@@ -400,5 +420,14 @@ export function Streets({ density }: { density: number }) {
     };
   }, [density]);
   useEffect(() => dispose, [dispose]);
+  useEffect(() => {
+    // Their lamps' light on the road is part of the shape, but throws no shadow
+    const away = [castSun(posts, { where: "near" }), ...moving.map((m) => castSun(m, { where: "near", fragment: "flat varying float vPart; void main() { if (vPart > 1.5) discard; gl_FragColor = vec4(1.0); }" }))];
+    return () => away.forEach((f) => f());
+  }, [moving, posts]);
+  // The small hours are quiet
+  useFrame(() => {
+    for (const v of vehicles) v.g.instanceCount = Math.round(v.all * (0.3 + 0.7 * heavens.bustle));
+  });
   return <primitive object={group} />;
 }

@@ -6,6 +6,7 @@ import { live } from "../director";
 import { MIRROR_LAYER } from "../fx/Film";
 import { city, CITY_GLSL } from "../light";
 import { opening, stub } from "../opening";
+import { castSun } from "../SunShadow";
 import { LAMP_GLSL, lampUniforms, near } from "./material";
 import { BONES, loadPerson, PARENT, type Sculpt } from "./sculpt";
 
@@ -139,12 +140,14 @@ void main() {
   if (dot(n, V) < 0.02) n = normalize(n + V * (0.02 - dot(n, V)));
 
   // Light: open sky and city, scaled by how much of it this fold can see; bulbs; the lit floor below
-  vec3 sky = cityIrradiance(vWP, normalize(mix(n, B, 0.45)));
+  vec3 soft = normalize(mix(n, B, 0.45));
+  vec3 sky = cityLamps(vWP, soft);
   vec3 bd, bs, fd = uFloorLit;
   bulbsOpen(vWP, n, V, rough, f0, B, open_, bd, bs);
   float below = max(0.0, 0.5 - 0.5 * n.y);
   vec3 E = sky * open_ + bd + fd * 0.16 * below * below * open_;
-  E *= mix(0.3, 1.0, uGlow);
+  E *= mix(0.3 * uNight, 1.0, uGlow);
+  E += skyLight(vWP, soft) * open_ + keyLight(vWP, n) * smoothstep(0.0, 0.35, open_);
   // Light bounced between folds of the same bright cloth keeps creases coloured, not black
   E *= mix(vec3(1.0), 1.0 + alb * 0.9, 1.0 - open_);
   vec3 col = alb * (1.0 - metal) * E;
@@ -153,7 +156,7 @@ void main() {
   vec3 R = reflect(ray, n);
   vec3 F = mix(vec3(schlick(f0, nv)), alb, metal);
   vec3 env = envAt(vec3(R.x, abs(R.y) * 0.85 + R.y * 0.15, R.z), rough);
-  if (R.y < 0.0) env = mix(env, fd * 0.12, min(1.0, -R.y * 2.5));
+  if (R.y < 0.0) env = mix(env, fd * 0.12 * uGlow + uDayDown, min(1.0, -R.y * 2.5));
   col += env * F * so * (1.0 - 0.5 * rough);
   col += bs * mix(vec3(1.0), alb * 14.0, metal) * uGlow;
   col += sheen * E * pow(1.0 - nv, 3.5) * 3.0;
@@ -191,6 +194,7 @@ export function Person() {
   useEffect(() => {
     let gone = false;
     let made: Sculpt | null = null;
+    let away = () => {};
     // Holds the material's place in the scene until the model arrives, so its program is built with the others.
     const stand = new THREE.Mesh(stub(), mat);
     stand.visible = false;
@@ -212,10 +216,12 @@ export function Person() {
       mesh.name = "person";
       mesh.renderOrder = -5;
       root.add(mesh);
+      away = castSun(mesh, { where: "near" });
       rig.current = { bones, rest, undo: s.joints.map((j) => new THREE.Matrix4().makeTranslation(-j.x, -j.y, -j.z)), mesh };
     });
     return () => {
       gone = true;
+      away();
       root.clear();
       rig.current = null;
       made?.geometry.dispose();

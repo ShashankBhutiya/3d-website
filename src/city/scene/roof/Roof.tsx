@@ -5,6 +5,8 @@ import { live } from "../director";
 import { MIRROR_LAYER, mirror } from "../fx/Film";
 import { Build, rect, structureMaterial } from "../structures";
 import { dress, model } from "../models";
+import { castSun, shadowsChanged } from "../SunShadow";
+import { city } from "../light";
 import { opening, stub } from "../opening";
 import { HOME, ROOF } from "../world";
 import { geometryOf } from "./kit";
@@ -46,11 +48,16 @@ export function Roof() {
         wearLamps("", []);
         wearLamps("roof", lamps.filter((l) => !l.aim).sort((a, b) => far(a) - far(b)));
         near.uBaked.value = baked ? 1 : 0;
+        shadowsChanged();
       }),
     );
     return () => {
       gone = true;
     };
+  }, [made]);
+  useEffect(() => {
+    const away = [castSun(made.things, { where: "near" }), castSun(made.building)];
+    return () => away.forEach((f) => f());
   }, [made]);
   useEffect(
     () => () => {
@@ -68,7 +75,7 @@ export function Roof() {
     mirror.on = f < 2.35;
     if (mirror.on) mirror.y = HOME.roofY;
     near.uBody.value.set(live.figurePos.x, live.figurePos.y, live.figurePos.z, live.figureVisible ? 1 : 0);
-    near.uDrizzle.value = live.rain;
+    near.uDrizzle.value = live.rain * city.uRain.value;
   });
   return <primitive object={made.root} />;
 }

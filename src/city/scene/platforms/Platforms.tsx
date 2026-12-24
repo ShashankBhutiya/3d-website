@@ -12,6 +12,7 @@ import { geometryOf } from "../roof/kit";
 import type { Lamp } from "../roof/plan";
 import { wearLamps } from "../roof/material";
 import { PRIZE_SCREEN } from "../Screens";
+import { castSun, shadowsChanged } from "../SunShadow";
 import { deckMaterial } from "./deck";
 
 const HALF = 22.9;
@@ -49,6 +50,7 @@ export function Platforms() {
         from.then(({ things, lamps }) => {
           if (gone) return;
           dress(p.things, geometryOf(things));
+          shadowsChanged();
           p.lamps.push(...lamps.map((l): Lamp => ({ ...l, at: [l.at[0] + p.at.x, l.at[1] + p.at.y, l.at[2] + p.at.z] })));
         }),
       );
@@ -57,6 +59,10 @@ export function Platforms() {
     return () => {
       gone = true;
     };
+  }, [made]);
+  useEffect(() => {
+    const away = [made.plaza, made.crown].map((p) => castSun(p.things, { where: "near" }));
+    return () => away.forEach((f) => f());
   }, [made]);
   useEffect(
     () => () => {

@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import type { CityLayout, Tower } from "./layout";
 import { city as shared, CITY_GLSL } from "./light";
+import { castSun } from "./SunShadow";
 import { FOODS, WORD_COUNT } from "./screens/wordlist";
 import { writeWords } from "./screens/words";
 import { BOULEVARD, C } from "./world";
@@ -121,8 +122,10 @@ export function signMaterial() {
           vec3 g = kind < 0.5 ? vec3(1.0, 0.93, 0.82) * 1.9 : kind < 1.5 ? tone * tone * 1.7 + 0.03 : vec3(0.012);
           vec3 l = kind < 0.5 ? tone * tone * tone * 0.4 : kind < 1.5 ? vec3(1.0, 0.96, 0.9) * 3.2 : (tone + 0.06) * 8.0;
           float line = kind > 1.5 ? smoothstep(px + 0.05, 0.0, abs(min(e.x, e.y) - rim * 2.0)) : 0.0;
-          glow = (mix(g * tubes, l, ink) + (kind > 1.5 ? tone * line * 4.0 + tone * 0.05 : vec3(0.0))) * inside * alive * uIgnite;
-          alb = mix(alb, vec3(0.03), inside);
+          glow = (mix(g * tubes, l, ink) + (kind > 1.5 ? tone * line * 4.0 + tone * 0.05 : vec3(0.0))) * inside * alive * uIgnite * step(fract(r * 7.7), 0.3 + uAwake);
+          // By day an unlit board is just printed plastic
+          vec3 print = kind > 1.5 ? mix(vec3(0.03), tone * 0.35 + 0.1, ink) : mix(g * 0.32, min(l * 0.24, vec3(0.7)), ink);
+          alb = mix(alb, mix(print, vec3(0.03), uNight), inside);
         }
         vec3 col = alb * cityIrradiance(vWP, N) + glow + envAt(reflect(ray, N), 0.35) * schlick(0.04, dot(-ray, N)) * 0.6;
         gl_FragColor = vec4(airInline(col, vWP, cameraPosition), 1.0);
@@ -156,6 +159,7 @@ export function WallSigns({ city }: { city: CityLayout }) {
     return m;
   }, [city]);
   useEffect(() => void writeWords(), []);
+  useEffect(() => castSun(mesh, { where: "near" }), [mesh]);
   useEffect(
     () => () => {
       mesh.geometry.dispose();

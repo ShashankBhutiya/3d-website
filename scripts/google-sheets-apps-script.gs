@@ -6,6 +6,16 @@
  */
 const SHEET_NAMES = ["Sponsor", "CommitteeVolunteer", "Participant"];
 
+/**
+ * The home page lights one window per registration. It only ever learns this number: no names, no rows.
+ * After pasting a new version of this script: Deploy > Manage deployments > Edit > New version.
+ */
+function doGet(e) {
+  if (!e || !e.parameter || e.parameter.count !== "lights") return json({ ok: false, message: "Nothing here." }, 404);
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Participant");
+  return json({ ok: true, lights: sheet ? Math.max(0, sheet.getLastRow() - 1) : 0 });
+}
+
 function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents || "{}");

@@ -5,6 +5,7 @@ import type { Quality } from "../../shared/three/quality";
 import { seeded } from "../../shared/three/random";
 import { FLIGHT } from "./director";
 import { city, CITY_GLSL } from "./light";
+import { castAll } from "./SunShadow";
 import { chunks, Parts, type Skin, type Spot, type V3 } from "./parts";
 import { LAMP_GAP, LAMP_TINT_GLSL } from "./Streets";
 import { BOULEVARD, GRID, HOME, PALACE, SPIRE, TITLE } from "./world";
@@ -104,15 +105,22 @@ void main() {
   dye = mix(vec3(dot(dye, vec3(0.333))), dye, 0.55) * mix(0.05, 0.42, fract(seed * 5.31));
   vSkin = aSkin;
   float at = 0.0;
-  if (aSkin.w > 4.5) { p *= step(0.58, fract(seed * 71.3)); vSkin.rgb = dye.gbr * 1.2 + 0.015; }
+  // Umbrellas come out with the rain
+  if (aSkin.w > 4.5) { p *= step(1.0 - 0.85 * uRain, fract(seed * 71.3)); vSkin.rgb = dye.gbr * 1.2 + 0.015; }
   else if (aSkin.w > 3.5) vSkin.rgb = dye + 0.02;
-  else if (aSkin.w > 2.5) { p += vec3(sin(uTime * 0.9 + position.x * 1.3 + seed * 40.0), 0.0, cos(uTime * 0.7 + position.z * 1.1 + seed * 30.0)) * 0.035 * position.y * 0.3; vSkin.rgb *= mix(vec3(1.0), vec3(1.35, 1.0, 0.7), fract(seed * 9.3)); }
+  else if (aSkin.w > 2.5) {
+    float blow = 0.6 + 1.6 * length(uBreeze);
+    p.xz += uBreeze * (0.05 + 0.05 * sin(uTime * 1.3 + seed * 20.0 + position.y)) * max(position.y - 3.0, 0.0) * 0.4;
+    p += blow * vec3(sin(uTime * 0.9 + position.x * 1.3 + seed * 40.0), 0.0, cos(uTime * 0.7 + position.z * 1.1 + seed * 30.0)) * 0.035 * position.y * 0.3; vSkin.rgb *= mix(vec3(1.0), vec3(1.35, 1.0, 0.7), fract(seed * 9.3)) * uLeaf;
+    // Some trees flower with the season, most thickly on top
+    if (fract(seed * 5.77) < uBloom.w && h12(floor(position.xz * 1.7 + position.y * 0.9) + 0.5) < 0.42 + 0.08 * (position.y - 5.0)) vSkin.rgb = uBloom.rgb * (0.7 + 0.5 * fract(seed * 31.0 + position.x));
+  }
   else if (aSkin.w > 0.5 && aSkin.w < 1.5) { vec3 q = 0.5 + 0.5 * cos(6.2832 * (fract(seed * 7.7 + floor(position.x / 0.82 + 2.0) * 0.37) + vec3(0.0, 0.33, 0.67))); float dull = fract(seed * 3.3 + floor(position.x / 0.82 + 2.0) * 0.61); vSkin.rgb = dull < 0.45 ? vec3(0.03 + 0.3 * step(0.25, dull)) : q * q * 0.22; }
   if (iLook.w > 0.0) {
     // Strolls the length of the block, in at one doorway and out at another
     float t = fract(seed * 17.0 + uTime * iLook.w / 50.0);
     at = (t - 0.5) * 50.0;
-    p *= smoothstep(0.0, 0.012, t) * smoothstep(1.0, 0.988, t);
+    p *= smoothstep(0.0, 0.012, t) * smoothstep(1.0, 0.988, t) * step(fract(seed * 23.1), uBustle);
     float step_ = sin(uTime * iLook.w * 4.4 + seed * 50.0);
     if (position.y < 0.82 && aSkin.w < 0.5) p.z += (position.x > 0.0 ? 1.0 : -1.0) * step_ * 0.2 * (0.84 - position.y) * s;
     p.y += abs(step_) * 0.03;
@@ -166,6 +174,8 @@ void main() {
     shade = 0.55 + 0.45 * smoothstep(3.6, 7.6, vUp); gloss = 0.5; rough = 0.3;
   } else if (look > 0.5 && look < 1.5) { gloss = 1.0; rough = 0.15; }
   vec3 E = cityIrradiance(vWP, n) * shade + vLamp * uGlow;
+  // Sun shining through the leaves from behind
+  if (look > 2.5 && look < 3.5) E += keyLight(vWP, -n) * vec3(0.55, 0.62, 0.25) * shade;
   vec3 col = alb * E * 1.15 + envAt(reflect(ray, n), rough) * schlick(0.04, abs(dot(ray, n))) * gloss * shade;
   gl_FragColor = vec4(airInline(col, vWP, cameraPosition), 1.0);
 }`;
@@ -254,6 +264,14 @@ export function Kerbside({ quality }: { quality: Quality }) {
       for (const g of made.shared) g.dispose();
       made.material.dispose();
     },
+    [made],
+  );
+  useEffect(
+    () =>
+      castAll(made.root, {
+        where: "near",
+        fragment: "varying vec4 vSkin; varying vec2 vUv; void main() { if (vSkin.w > 2.5 && vSkin.w < 3.5) { vec2 o = fract(vUv * 5.5) - 0.5; if (length(o * vec2(1.0, 1.5)) > 0.5 || length(vUv - 0.5) > 0.46) discard; } gl_FragColor = vec4(1.0); }",
+      }),
     [made],
   );
   useFrame(({ camera }) => {

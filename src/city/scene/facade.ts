@@ -136,7 +136,8 @@ void wallAt(inout Surf w, vec3 T, vec2 uv, vec2 size, vec3 rd, vec2 fw, vec4 gr,
   float level = h12(vec2(id.y * 1.7, seed * 53.0));
   float zone = office > 0.5 ? floor(id.x / (2.0 + floor(h12(vec2(id.y, seed * 91.0)) * 7.0))) : style < 2.5 ? floor(id.x * 0.5) : id.x;
   float r = h12(vec2(zone, id.y) + seed * 137.0);
-  float share = min((office > 0.5 ? (level > 0.80 ? 0.90 : 0.12) : style < 2.5 ? 0.40 : 0.30) * busy, 0.95);
+  // Late at night rooms go dark one by one.
+  float share = min((office > 0.5 ? (level > 0.80 ? 0.90 : 0.12) : style < 2.5 ? 0.40 : 0.30) * busy, 0.95) * uAwake;
   // A plant floor every so often: louvres, no windows.
   float plant = step(20.0, ny) * step(mod(id.y + floor(seed * 13.0), 17.0), 0.5);
   float on = step(1.0 - share, r) * step(fract(r * 7.31), uIgnite) * (1.0 - plant);
@@ -152,10 +153,12 @@ void wallAt(inout Surf w, vec3 T, vec2 uv, vec2 size, vec3 rd, vec2 fw, vec4 gr,
     if (own > 0.965) lamp *= 0.6 + 0.4 * vnoise(vec2(uTime * 6.0, r * 90.0));
     lamp *= on;
   }
+  // By day a room gets what comes in at its window
+  lamp += (uDaySide + uDayAway) * 0.055;
   // Looking up one sees ceilings and their lights, looking down only floors and desks.
   float up = clamp(0.5 + 0.8 * rd.y / max(rd.z, 0.25), 0.0, 1.0);
 
-  float meanLit = (office > 0.5 ? 0.28 * busy * 1.25 : share * 1.2) * uIgnite * (0.45 + 0.75 * up) + woke * 0.4;
+  float meanLit = (office > 0.5 ? 0.28 * busy * 1.25 * uAwake : share * 1.2) * uIgnite * (0.45 + 0.75 * up) + woke * 0.4;
   vec3 farGlow = (office > 0.5 ? lampColour(fract(hue * 3.7) * 0.66) : vec3(1.0, 0.85, 0.66)) * meanLit * (style < 0.5 ? 0.32 : style < 1.5 ? 0.24 : style < 2.5 ? 0.13 : style < 3.5 ? 0.10 : 0.34);
   farGlow = mix(farGlow, accent * 1.6, boost * 0.6);
 
@@ -232,7 +235,7 @@ void wallAt(inout Surf w, vec3 T, vec2 uv, vec2 size, vec3 rd, vec2 fw, vec4 gr,
         float bays = style < 1.5 ? 4.0 : 1.0;
         rp = vec2(b.x + o.x + mod(id.x, bays) * cell.x, b.y + o.y - 0.02); rs = vec2(cell.x * bays, cell.y - 0.12);
         deep = style < 1.5 ? 7.0 : 3.8; rseed = r + (style < 1.5 ? floor(id.x / bays) * 0.31 : 0.0);
-        cp = b; cs = osz; cseed = fract(r * 3.1 + id.x * 0.61); cover = step(0.02, on);
+        cp = b; cs = osz; cseed = fract(r * 3.1 + id.x * 0.61); cover = step(0.02, on + uDayUp.g);
         // Frames
         float fx = style < 1.5 ? 1.0 : 1.0 - box1(abs(b.x - osz.x * 0.5), -1.0, 0.03, px);
         glass = box2(b, vec4(vec2(0.045), osz - 0.045), vec2(px)) * fx;
@@ -258,7 +261,7 @@ void wallAt(inout Surf w, vec3 T, vec2 uv, vec2 size, vec3 rd, vec2 fw, vec4 gr,
   } else if (shop) {
     // Street level: shutters, shopfronts and their signs
     vec2 q = vec2((sx - sid) * 4.4, uv.y);
-    float shopOn = step(0.38, sr) * uIgnite, k = smoothstep(1.5, 4.0, 4.4 / px);
+    float shopOn = step(1.0 - 0.62 * smoothstep(0.1, 0.7, uAwake + 0.1), sr) * uIgnite, k = smoothstep(1.5, 4.0, 4.4 / px);
     vec3 sign = sr < 0.55 ? vec3(0.15, 0.85, 1.0) : sr < 0.7 ? vec3(1.0, 0.18, 0.5) : sr < 0.85 ? vec3(1.0, 0.72, 0.32) : vec3(0.6, 0.35, 1.0);
     float board = box1(q.x, 0.15, 4.25, px) * box1(q.y, 3.0, 4.05, px);
     // Three kinds of shop board: lit panel with coloured letters, coloured panel with white ones, dark with neon
@@ -270,7 +273,7 @@ void wallAt(inout Surf w, vec3 T, vec2 uv, vec2 size, vec3 rd, vec2 fw, vec4 gr,
 #else
     float ink = wordAt(q - vec2(2.2, 3.52), vec2(4.0, 0.95), 20.0 + floor(fract(sr * 91.0) * 44.0), fw);
 #endif
-    w.emit = mix(vec3(0.9, 0.8, 0.85) * 1.5 * uIgnite, board * mix(ground * tubes, letters, ink) * shopOn, k);
+    w.emit = mix(vec3(0.9, 0.8, 0.85) * 1.5 * uIgnite * uAwake, board * mix(ground * tubes, letters, ink) * shopOn, k);
     through = box1(q.x, 0.2, 4.2, px) * box1(q.y, 0.15, 2.7, px) * shopOn * k;
     rp = q; rs = vec2(4.4, 2.9); deep = 5.0; rseed = sr;
   }
@@ -288,7 +291,8 @@ float ledLine(float d, float width, float px) {
 }
 // Light on a finished surface. N: its overall facing (the pane tilt only bends reflections).
 vec3 lightIt(Surf w, vec3 N, vec3 at, float ao, vec3 ray, float sheen) {
-  float f = schlick(0.05, dot(-ray, w.n));
+  // Coated panes mirror the day; at night nobody would notice
+  float f = schlick(mix(0.15, 0.05, uNight), dot(-ray, w.n));
   return w.albedo * cityIrradiance(at, N) * ao + w.emit + envAt(reflect(ray, w.n), w.rough) * (f * w.gloss + sheen);
 }
 // Light strips along the top edge (d1 metres away) and the corners (d2), on the few buildings that have them,
@@ -297,6 +301,6 @@ vec3 strips(float d1, float d2, float led, float px, vec3 accent, vec3 albedo, f
   float a = step(0.64, led), b = step(0.86, led), wash = step(0.50, led) * (1.0 - a);
   float line = ledLine(abs(d1 - 0.35), 0.13, px) * a + ledLine(abs(d2 - 0.12), 0.11, px) * b * 0.7;
   float spill = a * exp(-d1 * 0.55) * 0.06 + b * exp(-d2 * 1.1) * 0.035;
-  return accent * (line + spill * (0.3 + albedo)) * on + albedo * vec3(1.15, 0.86, 0.60) * wash * (exp(-d1 * 0.16) * 0.55) * uIgnite;
+  return accent * (line + spill * (0.3 + albedo)) * on + albedo * vec3(1.15, 0.86, 0.60) * wash * (exp(-d1 * 0.16) * 0.55) * uGlow;
 }
 `;

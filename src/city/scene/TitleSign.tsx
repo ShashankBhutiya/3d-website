@@ -3,6 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { event } from "../../shared/content/event";
 import { live } from "./director";
+import { castSun } from "./SunShadow";
 import { MIRROR_LAYER } from "./fx/Film";
 import { city, CITY_GLSL } from "./light";
 import { TITLE_GLYPHS } from "./titleGlyphs";
@@ -121,7 +122,8 @@ void main() {
   body *= mix(1.0, 0.72 + 0.16 * vnoise(vec2(uTime * 5.0, sheet.x * 7.0)), step(0.975, h12(sheet + 8.0)));
   vec2 js = abs(fract(vL.xy / vec2(9.0, 16.0)) - 0.5) * vec2(9.0, 16.0);
   body *= 1.0 - 0.22 * fade * max(smoothstep(4.42, 4.48, js.x), smoothstep(7.92, 7.98, js.y));
-  vec3 lit = vec3(0.86, 0.93, 1.05) * body * uPower;
+  // By day the milk-white sheets catch the light themselves; the lamps behind them stay on, turned down.
+  vec3 lit = vec3(0.86, 0.93, 1.05) * body * uPower * mix(0.42, 1.0, uNight) + vec3(0.74, 0.76, 0.80) * dayLight(vWP, vN) * (0.8 + 0.2 * body);
   vec3 col = mix(lit, vec3(0.05) * cityIrradiance(vWP, vN) + uCyan * 0.9 * uGlow, trim);
   gl_FragColor = vec4(airInline(col, vWP, cameraPosition), 1.0);
 }
@@ -139,7 +141,7 @@ void main() {
   vec3 alb = vec3(0.16, 0.17, 0.21) * (0.6 + 0.7 * cc.g);
   vec3 col = alb * cityIrradiance(vWP, n) + envAt(reflect(ray, n), 0.35) * schlick(0.12, dot(-ray, n)) * 0.8;
   // Halo tube behind the letter washes its own sides and the frame.
-  col += uCyan * uPower * (0.34 * exp(-back * 7.0) + 0.05 * exp(-back * 1.6));
+  col += uCyan * uPower * (0.34 * exp(-back * 7.0) + 0.05 * exp(-back * 1.6)) * mix(0.12, 1.0, uNight);
   gl_FragColor = vec4(airInline(col, vWP, cameraPosition), 1.0);
 }
 `;
@@ -186,7 +188,7 @@ function useTicker() {
           float t = texture(uText, vec2(id.x / 416.0 + uTime * 0.010, id.y / 13.0)).r;
           vec2 q = fract(m / cell) - 0.5;
           float dot_ = mix(smoothstep(0.42, 0.30, length(q)) * 1.7, 0.75, clamp(px * 1.6, 0.0, 1.0));
-          vec3 col = vec3(0.010, 0.012, 0.022) + uCyan * smoothstep(0.3 - 0.25 * blur, 0.7, t) * dot_ * 6.5 * uPower;
+          vec3 col = vec3(0.010, 0.012, 0.022) + uCyan * smoothstep(0.3 - 0.25 * blur, 0.7, t) * dot_ * 6.5 * uPower * mix(1.5, 1.0, uNight);
           gl_FragColor = vec4(airInline(col, vWP, cameraPosition), 1.0);
         }`,
     });
@@ -232,6 +234,7 @@ export function TitleSign() {
     },
     [made],
   );
+  useEffect(() => (made ? castSun(made.mesh) : undefined), [made]);
   useFrame(({ size }) => {
     const k = 0.62 + 0.38 * world.ignition + world.cascade * 0.5;
     // Phones see a narrow slice of the skyline: the name shrinks (and lifts clear of the rooftops) to stay whole.

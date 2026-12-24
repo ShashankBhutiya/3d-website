@@ -23,6 +23,12 @@ const blankVolume = () => {
   return t;
 };
 
+const blankSun = () => {
+  const t = new THREE.DepthTexture(1, 1);
+  t.compareFunction = THREE.LessEqualCompare;
+  return t;
+};
+
 /** One object of uniforms, shared by reference between every material that sees the air. */
 export const air = {
   /** x: mist density at street level, y: height it thins over (m), z: density everywhere, w: 1 = apply in the material. */
@@ -36,6 +42,23 @@ export const air = {
   /** City lights master (0 dark → 1 lit), follows the entrance. */
   uGlow: { value: 1 },
   uAirTime: { value: 0 },
+  /* The real sky over Indore; written by Heavens.tsx. */
+  /** 1 at night, 0 by day: the colours the city gives its own night sky. */
+  uNight: { value: 1 },
+  uSunAt: { value: new THREE.Vector3(0, -1, 0) },
+  /** Compass direction of the sun, flat (x, z). */
+  uSunFlat: { value: new THREE.Vector2(0, -1) },
+  /** The one light that casts shadows: the sun, or the moon after dark. Colour: what a white wall facing it sends back. */
+  uKeyAt: { value: new THREE.Vector3(0, 1, 0) },
+  uKeyCol: { value: new THREE.Color(0, 0, 0) },
+  /** What the open air shines by day, looking level: towards the sun, sideways, away from it. */
+  uDayNear: { value: [new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0)] },
+  /** What the sun sees: the whole city in the left half, the place the camera is at in the right (SunShadow.tsx). */
+  uSunMap: { value: blankSun() as THREE.DepthTexture },
+  uSunCity: { value: new THREE.Matrix4().makeScale(0, 0, 0) },
+  uSunNear: { value: new THREE.Matrix4().makeScale(0, 0, 0) },
+  /** Metres per pixel of the near view and of the whole city's. */
+  uSunGrain: { value: new THREE.Vector2(0.05, 1) },
 };
 
 export const AIR_GLSL = /* glsl */ `
@@ -48,6 +71,32 @@ uniform vec3 uVolMin;
 uniform vec3 uVolInv;
 uniform float uGlow;
 uniform float uAirTime;
+uniform float uNight;
+uniform vec3 uSunAt;
+uniform vec2 uSunFlat;
+uniform vec3 uKeyAt;
+uniform vec3 uKeyCol;
+uniform vec3 uDayNear[3];
+uniform highp sampler2DShadow uSunMap;
+uniform mat4 uSunCity;
+uniform mat4 uSunNear;
+uniform vec2 uSunGrain;
+// 1 where the sun (or the moon) reaches a point, 0 in shadow. n: which way the surface faces (it must not shade itself), o: a nudge in shadow-map pixels.
+float sunReaches(vec3 p, vec3 n, vec2 o) {
+  vec2 px = 1.0 / vec2(textureSize(uSunMap, 0));
+  vec4 q = uSunNear * vec4(p + n * uSunGrain.x * 2.0, 1.0);
+  vec2 e = min(q.xy, 1.0 - q.xy);
+  if (q.w > 0.5 && min(e.x, e.y) > 0.012 && q.z > 0.0 && q.z < 1.0) return textureLod(uSunMap, vec3(vec2(0.5 + q.x * 0.5, q.y) + o * px, q.z), 0.0);
+  q = uSunCity * vec4(p + n * uSunGrain.y * 1.8, 1.0);
+  e = min(q.xy, 1.0 - q.xy);
+  if (q.w > 0.5 && min(e.x, e.y) > 0.004 && q.z > 0.0 && q.z < 1.0) return textureLod(uSunMap, vec3(vec2(q.x * 0.5, q.y) + o * px, q.z), 0.0);
+  return 1.0;
+}
+// The day in the air, looking along rd: brighter and warmer towards the sun.
+vec3 airDay(vec3 rd) {
+  float c = dot(rd.xz, uSunFlat) / max(length(rd.xz), 1e-3);
+  return c > 0.0 ? mix(uDayNear[1], uDayNear[0], pow(c, 9.0)) : mix(uDayNear[1], uDayNear[2], c * c);
+}
 // Light arriving at a point from the signs around it (rgb irradiance).
 vec3 volumeAt(vec3 p) {
   vec3 q = (p - uVolMin) * uVolInv;
@@ -67,11 +116,14 @@ vec3 airSource(vec3 p, vec3 rd) {
   vec3 s = mix(uAirLow, uAirHigh, sqrt(h));
   float west = max(-rd.z, 0.0);
   s += uAirWest * (0.10 + 0.5 * pow(west, 6.0)) * exp(-max(p.y, 0.0) / 190.0) * exp(-abs(rd.y) * 5.0);
+  s *= uNight;
   // The streets glow from below.
   s += vec3(0.17, 0.13, 0.125) * exp(-max(p.y, 0.0) / 34.0) * uGlow;
   s += volumeAt(p) * 0.17;
   return s;
 }
+// The day's share of it: half comes from the whole sky, half straight from the sun (so it is missing in shadow).
+vec3 airSunny(vec3 rd, float open_) { return airDay(rd) * (0.42 + 0.58 * open_); }
 // Last step of every material. Also stops the odd broken pixel, which a blurred mirror image would smear into a blot.
 vec3 airInline(vec3 col, vec3 wp, vec3 eye) {
   col = min(max(col, vec3(0.0)), vec3(2000.0));
@@ -81,7 +133,7 @@ vec3 airInline(vec3 col, vec3 wp, vec3 eye) {
   vec3 rd = v / max(d, 1e-3);
   float T = airClear(eye, rd, min(d, 4200.0));
   vec3 mid = eye + rd * min(d, 1500.0) * 0.72;
-  return col * T + airSource(mid, rd) * (1.0 - T);
+  return col * T + (airSource(mid, rd) + airSunny(rd, 0.8)) * (1.0 - T);
 }
 `;
 

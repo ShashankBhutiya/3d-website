@@ -10,6 +10,7 @@ attribute vec3 aLook;
 attribute vec2 aUv;
 attribute vec4 aLight;
 uniform float uTime;
+uniform float uBustle;
 varying vec3 vWP;
 varying vec3 vN;
 varying vec3 vCol;
@@ -19,6 +20,8 @@ flat varying vec3 vK;
 void main() {
   vec3 p = position;
   if (aLook.x > 22.5 && aLook.x < 23.5) {
+    // The square empties in the small hours
+    if (fract(aLook.y * 37.7) > uBustle) p *= 0.0;
     if (aLook.z > 0.0) {
       // Out for a stroll: walks its stretch, shrinks away at the ends where nobody is looking
       float len = max(length(aUv), 1.0), t = fract(uTime * aLook.z / len + aLook.y);
@@ -41,7 +44,19 @@ uniform float uBaked;
 #ifdef LIVE
 vec3 lightHere(vec3 n) { return vLight * uGlow + cityIrradiance(vWP, n); }
 #else
-vec3 lightHere(vec3 n) { return uBaked > 0.5 ? vLight * uGlow : cityIrradiance(vWP, n) + vec3(0.8, 0.45, 0.2) * uGlow; }
+// The night market lights the square; when it has packed up only the street does.
+float marketOn() { return uGlow * mix(0.42, 1.0, uStalls); }
+vec3 festive(vec3 e) {
+  if (uTricolour < 0.01) return e;
+  vec3 c = vWP.y > 19.0 ? vec3(1.9, 0.62, 0.08) : vWP.y > 11.0 ? vec3(1.15, 1.12, 1.05) : vec3(0.10, 1.35, 0.22);
+  return mix(e, c * (dot(e, vec3(0.35, 0.5, 0.15)) * 1.6 + 0.12), uTricolour * smoothstep(4.0, 5.5, vWP.y));
+}
+#ifdef MIRRORED
+vec3 dayHere(vec3 n) { return dayLight(vec3(vWP.x, 0.08 - vWP.y, vWP.z), n); }
+#else
+vec3 dayHere(vec3 n) { return dayLight(vWP, n); }
+#endif
+vec3 lightHere(vec3 n) { return (uBaked > 0.5 ? festive(vLight) * marketOn() : cityLamps(vWP, n) + vec3(0.8, 0.45, 0.2) * uGlow) + dayHere(n); }
 #endif
 `;
 
@@ -102,9 +117,10 @@ void main() {
     float near = exp(-dot(o, o) / 0.0022), far = 0.21;
     float id = floor(vM.x / 0.34) + seed * 91.0;
     float twinkle = 0.72 + 0.28 * sin(uTime * (1.6 + 2.0 * h11(id)) + id * 2.4);
-    glow = vCol * vK.z * mix(near * twinkle * 3.2, far * 3.2, clamp(sx * 4.5 - 0.35, 0.0, 1.0)) * uGlow;
+    glow = vCol * vK.z * mix(near * twinkle * 3.2, far * 3.2, clamp(sx * 4.5 - 0.35, 0.0, 1.0));
     alb = vec3(0.02);
     if (glow.r < 0.02) discard;
+    glow *= uGlow * mix(0.35, 1.0, uStalls);
   } else if (m > 21.5 && m < 22.5) {
     // Pierced screen
     vec2 o = fract(vM / 0.32) - 0.5;
@@ -118,8 +134,9 @@ void main() {
     float ink = abs(N.z) > 0.5 ? wordAt(vM - vec2(wide * 0.5, 0.4), vec2(wide * 0.96, 0.74), id, abs(mx) + abs(my)) : 0.0;
     float rim = max(line(min(vM.x, wide - vM.x), 0.05, px), line(min(vM.y, 0.8 - vM.y), 0.05, px));
     vec3 letters = pale ? (h11(id + floor(wide * 40.0)) < 0.6 ? vec3(0.62, 0.02, 0.01) : vec3(0.02, 0.06, 0.40)) : vec3(1.0, 0.92, 0.72) * 2.0;
-    glow = mix(vCol * (pale ? 2.1 : 1.5) * (0.85 + 0.15 * cos((vM.y - 0.4) * 5.0)), letters * 1.3, ink) * (1.0 - 0.8 * rim) * uGlow;
-    alb = vec3(0.02);
+    glow = mix(vCol * (pale ? 2.1 : 1.5) * (0.85 + 0.15 * cos((vM.y - 0.4) * 5.0)), letters * 1.3, ink) * (1.0 - 0.8 * rim);
+    alb = mix(glow * 0.3, vec3(0.02), uNight);
+    glow *= uGlow * uStalls;
   } else if (m > 23.5) {
     // A window; behind most of them somebody left the light on
     vec2 s = vec2(h11(seed * 91.0), h11(seed * 47.0));
@@ -130,8 +147,8 @@ void main() {
     gloss = 0.08;
   } else if (m > 7.5 && m < 8.5) {
     // Bulbs and lit boards. From afar a bulb is smaller than a pixel: keep its light, not its size.
-    glow = vCol * vK.z * mix(1.0, 0.55, clamp(px * 6.0 - 0.4, 0.0, 1.0)) * uGlow;
-    alb = vec3(0.0);
+    glow = vCol * vK.z * mix(1.0, 0.55, clamp(px * 6.0 - 0.4, 0.0, 1.0)) * uGlow * mix(0.4, 1.0, uStalls);
+    alb = vec3(0.35) * (1.0 - uNight);
   } else if (m > 8.5 && m < 9.5) gloss = 0.35;
   else if (m > 13.5 && m < 14.5) gloss = 0.2;
   else if (m > 18.5 && m < 19.5) gloss = 0.12;
@@ -172,11 +189,13 @@ export const steamMaterial = () =>
     blendDst: THREE.OneMinusSrcAlphaFactor,
     vertexShader: /* glsl */ `
       attribute vec4 aAt;
+      uniform vec2 uBreeze;
       varying vec3 vWP; varying vec2 vQ; flat varying float vS;
       void main() {
         vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - aAt.xyz));
         vQ = position.xy; vS = aAt.w;
-        vWP = aAt.xyz + side * position.x * 2.4 + vec3(0.0, (position.y + 0.5) * 5.2, 0.0);
+        float rise = position.y + 0.5;
+        vWP = aAt.xyz + side * position.x * 2.4 + vec3(uBreeze.x, 0.0, uBreeze.y) * 3.4 * rise * sqrt(rise) + vec3(0.0, rise * 5.2, 0.0);
         gl_Position = projectionMatrix * viewMatrix * vec4(vWP, 1.0);
       }`,
     fragmentShader: /* glsl */ `
@@ -188,8 +207,8 @@ export const steamMaterial = () =>
         float wide = mix(0.07, 0.30, sqrt(y));
         float body = exp(-pow((vQ.x - bend) / wide, 2.0));
         float curl = vnoise(vec2(vQ.x * 7.0 + vS * 30.0, y * 6.0 - t * 1.6)) * 0.65 + vnoise(vec2(vQ.x * 15.0, y * 13.0 - t * 2.9)) * 0.35;
-        float d = body * smoothstep(0.26, 0.78, curl) * smoothstep(0.0, 0.10, y) * pow(1.0 - y, 1.3) * 0.75;
-        vec3 lit = mix(vec3(1.30, 0.72, 0.34), vec3(0.30, 0.22, 0.30), smoothstep(0.0, 0.55, y)) * uGlow;
+        float d = body * smoothstep(0.26, 0.78, curl) * smoothstep(0.0, 0.10, y) * pow(1.0 - y, 1.3) * 0.75 * uStalls;
+        vec3 lit = mix(vec3(1.30, 0.72, 0.34), vec3(0.30, 0.22, 0.30), smoothstep(0.0, 0.55, y)) * uGlow + uDayUp * 0.45 + uKeyCol * 0.16;
         gl_FragColor = vec4(airInline(lit, vWP, cameraPosition) * d, d * 0.55);
       }`,
   });
@@ -215,12 +234,12 @@ void main() {
   vec2 f = abs(fract(b) - 0.5);
   float joint = max(line(0.5 - f.x, 0.014, fw.x / 0.9), line(0.5 - f.y, 0.02, fw.y / 0.6));
   float tone = h12(floor(b));
-  float lie = g.a + (c.r - 0.5) * 0.12 + (tone - 0.5) * 0.05;
+  float lie = g.a + (c.r - 0.5) * 0.12 + (tone - 0.5) * 0.05 - (1.0 - uWet) * 0.62;
   float damp_ = smoothstep(0.30, 0.52, lie), pool = smoothstep(0.50, 0.58, lie);
   vec3 alb = vec3(0.21, 0.195, 0.185) * (0.6 + 0.35 * tone + 0.45 * c.g) * (1.0 - 0.5 * joint) * (1.0 - 0.5 * damp_);
   float cosV = clamp(-ray.y, 0.02, 1.0);
   float fres = 0.022 + 0.978 * pow(1.0 - cosV, 5.0);
-  float R = clamp(fres * mix(0.45, 1.0, damp_) * mix(0.55, 1.0, pool) * (1.0 - 0.6 * joint * (1.0 - pool)), 0.0, 1.0);
+  float R = clamp(fres * mix(0.45, 1.0, damp_) * mix(0.55, 1.0, pool) * mix(0.3, 1.0, max(damp_, uWet)) * (1.0 - 0.6 * joint * (1.0 - pool)), 0.0, 1.0);
   vec3 col = alb * lightHere(vec3(0.0, 1.0, 0.0));
   // What shows through (1 − alpha) is the mirrored square drawn below.
   vec3 v = vWP - cameraPosition;

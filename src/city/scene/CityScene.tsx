@@ -20,6 +20,8 @@ import { Kerbside } from "./Kerbside";
 import { Streets } from "./Streets";
 import { Screens } from "./Screens";
 import { CityLight } from "./CityLight";
+import { Heavens } from "./Heavens";
+import { SunShadow } from "./SunShadow";
 import { Film } from "./fx/Film";
 import { Sky } from "./Sky";
 import { warmUp } from "./warmup";
@@ -39,6 +41,7 @@ export function CityScene({ quality, reduced, onReady }: { quality: Quality; red
   return (
     <>
       <color attach="background" args={[C.night]} />
+      <Heavens />
       <CityLight layout={city} quality={quality} />
 
       {!OFF.has("sky") && <Sky />}
@@ -60,6 +63,7 @@ export function CityScene({ quality, reduced, onReady }: { quality: Quality; red
       <CascadeBurst />
       {!OFF.has("signs") && <Screens city={city} quality={quality} />}
       {!OFF.has("partners") && <PartnerRoofs city={city} />}
+      {!OFF.has("sun") && <SunShadow quality={quality} />}
       {!OFF.has("film") && <Film quality={quality} reduced={reduced} onReady={onReady} />}
     </>
   );

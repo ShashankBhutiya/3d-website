@@ -2,9 +2,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { registrationApi } from "./server/registrationPlugin";
 import { seo } from "./server/seoPlugin";
+import { skyApi } from "./server/skyPlugin";
 
 export default defineConfig({
-  plugins: [react(), registrationApi(), seo()],
+  plugins: [react(), registrationApi(), skyApi(), seo()],
   server: { port: 5173 },
   preview: { port: 4173 },
   build: {

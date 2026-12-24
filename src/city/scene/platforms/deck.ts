@@ -44,7 +44,7 @@ export const deckMaterial = (round: boolean, middle: THREE.Vector3) =>
         vec4 c = textureGrad(uConcrete, p / 3.1 + tone * 5.0, dx / 3.1, dy / 3.1);
         vec4 g = textureGrad(uGrime, p / 17.0 + 0.43, dx / 17.0, dy / 17.0);
         // Slabs have settled a little: water stands on some and has run off others
-        float lie = g.a + (tone - 0.5) * 0.10 + (c.r - 0.5) * 0.09;
+        float lie = g.a + (tone - 0.5) * 0.10 + (c.r - 0.5) * 0.09 - (1.0 - uWet) * 0.44;
         float wet = smoothstep(0.32, 0.47, lie), pool = smoothstep(0.49, 0.525, lie) * (1.0 - joint * 0.6);
         vec3 alb = vec3(0.135, 0.132, 0.140) * (0.72 + 0.4 * tone + 0.4 * c.g) * (1.0 - 0.75 * joint) * (1.0 - 0.45 * wet);
         float rough = mix(mix(0.55, 0.26, wet), 0.045, pool);
@@ -72,7 +72,7 @@ export const deckMaterial = (round: boolean, middle: THREE.Vector3) =>
           }
         }
         #endif
-        vec3 E = cityIrradiance(vWP, n) + bd;
+        vec3 E = cityIrradiance(vWP, n) + bd * uGlow;
         float sh = 1.0;
         if (uBody.w > 0.5) {
           vec2 q = p - uBody.xz;

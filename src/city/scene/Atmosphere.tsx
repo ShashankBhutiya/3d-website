@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { seeded } from "../../shared/three/random";
 import { FOG_GLSL, fogUniforms } from "./Towers";
+import { city } from "./light";
 import { C, GRID, SPIRE, world } from "./world";
 
 const disposeAll = (...x: { dispose: () => void }[]) => x.forEach((i) => i.dispose());
@@ -42,7 +43,7 @@ export function Traffic({ density, fogDensity }: { density: number; fogDensity: 
     g.setAttribute("aTint", new THREE.InstancedBufferAttribute(tint, 1));
     g.instanceCount = count;
     const m = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uRange: { value: 3600 }, uCyan: { value: C.cyan }, uMagenta: { value: C.magenta }, uIce: { value: C.ice }, ...fogUniforms(fogDensity) },
+      uniforms: { uTime: { value: 0 }, uRange: { value: 3600 }, uCyan: { value: C.cyan }, uMagenta: { value: C.magenta }, uIce: { value: C.ice }, uDayUp: city.uDayUp, ...fogUniforms(fogDensity) },
       vertexShader: /* glsl */ `
         attribute vec3 aStart; attribute float aAxis; attribute float aSpeed; attribute float aOffset; attribute float aTint;
         uniform float uTime; uniform float uRange;
@@ -61,12 +62,12 @@ export function Traffic({ density, fogDensity }: { density: number; fogDensity: 
         }
       `,
       fragmentShader: /* glsl */ `
-        uniform vec3 uCyan; uniform vec3 uMagenta; uniform vec3 uIce;
+        uniform vec3 uCyan; uniform vec3 uMagenta; uniform vec3 uIce; uniform vec3 uDayUp;
         varying float vFront; varying float vTint; varying vec3 vWP;
         ${FOG_GLSL}
         void main() {
           // Headlights ice/cyan, tail lights magenta — warm is reserved for the builder.
-          vec3 body = vec3(0.03, 0.035, 0.09);
+          vec3 body = vec3(0.03, 0.035, 0.09) + uDayUp * mix(vec3(0.5), vec3(0.12, 0.16, 0.24), step(0.45, vTint));
           vec3 head = mix(uIce, uCyan, step(0.6, vTint)) * 3.0;
           vec3 tail = uMagenta * 2.4;
           vec3 col = body;

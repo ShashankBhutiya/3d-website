@@ -4,6 +4,7 @@ import * as THREE from "three";
 import osenLogo from "../assets/partners/osen-night.webp";
 import skillfulLogo from "../assets/partners/skillful-night.webp";
 import { MIRROR_LAYER } from "./fx/Film";
+import { castAll } from "./SunShadow";
 import { ROOF_BOARD, type CityLayout, type RoofSign } from "./layout";
 import { city, CITY_GLSL } from "./light";
 import { opening } from "./opening";
@@ -149,8 +150,8 @@ ${CITY_GLSL}
 void main() {
   float px = max(max(fwidth(vAt.x), fwidth(vAt.y)) * uFine, 1e-3);
   // As the city comes on, each sign strikes with a stutter, then holds.
-  float turn = uIgnite - vTone.g * 0.12;
-  float on = smoothstep(0.46, 0.48, turn) * mix(step(0.45, h11(floor(uTime * 15.0) + vTone.g * 90.0)), 1.0, smoothstep(0.60, 0.68, turn)) * uGlow;
+  float turn = uMains - vTone.g * 0.12;
+  float on = smoothstep(0.46, 0.48, turn) * mix(step(0.45, h11(floor(uTime * 15.0) + vTone.g * 90.0)), 1.0, smoothstep(0.60, 0.68, turn)) * (0.25 + 0.75 * uMains);
 
   // Dark sheet metal, washed by the logo in front of it and by the tube round the edge.
   vec2 sheet = vec2(${(W / 10).toFixed(3)}, ${(H / 4).toFixed(3)});
@@ -186,6 +187,7 @@ function Signs({ signs }: { signs: RoofSign[] }) {
     g.children.forEach((m) => m.layers.enable(MIRROR_LAYER));
     return g;
   }, [signs, sheet]);
+  useEffect(() => castAll(group), [group]);
   useEffect(
     () => () =>
       (group.children as THREE.Mesh<THREE.BufferGeometry, THREE.Material>[]).forEach((m) => {

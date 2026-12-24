@@ -215,16 +215,16 @@ void main() {
       w.albedo = vec3(0.10, 0.108, 0.135) * (0.8 + 0.35 * tone) * (1.0 - 0.35 * gr.r) * (1.0 - 0.8 * seam);
       w.rough = 0.30 + 0.2 * gr.g; w.gloss = 0.75 * (1.0 - seam);
     } else if (style < 9.5) {
-      float lie = gr.a + (cc.r - 0.5) * 0.10;
+      float lie = gr.a + (cc.r - 0.5) * 0.10 - (1.0 - uWet) * 0.30;
       float wet = smoothstep(0.36, 0.60, lie), pool = smoothstep(0.585, 0.63, lie);
       w.albedo = vec3(0.30, 0.29, 0.31) * (0.55 + 0.6 * cc.g) * (1.0 - 0.42 * wet);
       w.rough = mix(0.62, 0.03, pool); w.gloss = mix(0.18, 1.0, max(pool, wet * 0.45));
       // Lights along the rail, and what the city's haze sends back down
-      w.emit = w.albedo * mix(accent, vec3(1.0, 0.72, 0.42), 0.55) * (1.5 * exp(-inner / 1.3) + 0.35 * exp(-inner / 7.0)) * uIgnite;
+      w.emit = w.albedo * mix(accent, vec3(1.0, 0.72, 0.42), 0.55) * (1.5 * exp(-inner / 1.3) + 0.35 * exp(-inner / 7.0)) * uGlow;
     } else if (style < 10.5) {
       // White paint under work lights from below; the district's colour only tints its shaded side
-      w.albedo = vec3(0.30, 0.31, 0.32) * (0.85 + 0.2 * cc.g) * (1.0 - 0.35 * gr.r); w.rough = 0.35; w.gloss = 0.5;
-      w.emit = w.albedo * vec3(1.0, 1.04, 1.10) * (1.5 * max(dot(N, normalize(vec3(0.45, -0.35, 0.82))), 0.0) + 0.05) * uIgnite;
+      w.albedo = mix(vec3(0.56), vec3(0.30, 0.31, 0.32), uNight) * (0.85 + 0.2 * cc.g) * (1.0 - 0.35 * gr.r); w.rough = 0.35; w.gloss = 0.5;
+      w.emit = w.albedo * vec3(1.0, 1.04, 1.10) * (1.5 * max(dot(N, normalize(vec3(0.45, -0.35, 0.82))), 0.0) + 0.05) * uGlow;
     }
     else if (style < 11.5) { w.albedo = vec3(0.13, 0.13, 0.15) * (0.7 + 0.6 * cc.g); w.rough = 0.5; w.gloss = 0.4; }
     else { w.albedo = vec3(0.50, 0.46, 0.42) * (0.65 + 0.5 * cc.g) * (1.0 - 0.45 * gr.r); w.rough = 0.85; w.gloss = 0.1; }
@@ -259,6 +259,6 @@ export function glowMaterial(color: THREE.Color, power: number) {
     fragmentShader: /* glsl */ `
       varying vec3 vWP; uniform vec3 uShine; uniform float uAmount;
       ${CITY_GLSL}
-      void main() { gl_FragColor = vec4(airInline(uShine * uAmount * uGlow, vWP, cameraPosition), 1.0); }`,
+      void main() { gl_FragColor = vec4(airInline(uShine * uAmount * uGlow + vec3(0.32) * skyLight(vWP, vec3(0.0, 1.0, 0.0)), vWP, cameraPosition), 1.0); }`,
   });
 }

@@ -170,7 +170,7 @@ void main() {
   // The deck falls a little towards the drain by the left wall; low spots hold water.
   float lie = g1.a * 0.72 + g2.a * 0.28 - h * 0.17;
   float edge = min(min(vWP.x + 17.0, 17.0 - vWP.x), vWP.z - 1.7);
-  lie += 0.055 * exp(-max(edge, 0.0) * 1.1) + 0.012;
+  lie += 0.055 * exp(-max(edge, 0.0) * 1.1) + 0.012 - (1.0 - uWet) * 0.17;
   float wet = smoothstep(0.35, 0.50, lie);
   float pool = smoothstep(0.505, 0.530, lie);
   float rim = smoothstep(0.482, 0.507, lie) * (1.0 - pool);
@@ -197,8 +197,8 @@ void main() {
   if (uBaked > 0.5) {
     E = vE;
     if (dl > 0.01) { vec3 L = dir / dl; E *= mix(1.0, clamp(max(dot(n, L), 0.0) / max(L.y, 0.12), 0.25, 2.4), dl); }
-  } else E = cityIrradiance(vWP, n) + bd;
-  E *= mix(0.3, 1.0, uGlow);
+  } else E = cityLamps(vWP, n) + bd;
+  E *= mix(0.3 * uNight, 1.0, uGlow);
   // The person: contact shadow at the feet, and a long soft one away from the light behind them.
   float sh = 1.0, spOcc = 1.0;
   if (uBody.w > 0.5) {
@@ -209,6 +209,9 @@ void main() {
     sh *= mix(1.0, standShadow(vWP, L, uBody.xyz + vec3(0.0, 0.2, 0.0), uBody.xyz + vec3(0.0, 1.55, 0.0), 0.17, 2.2), 0.62);
   }
   E *= sh;
+  vec3 day = skyLight(vWP, n) * (1.0 - 0.45 * exp(-max(edge, 0.0) * 1.3)) + keyLight(vWP, n);
+  if (uBody.w > 0.5) { vec2 q = p - uBody.xz; day *= 1.0 - 0.45 * exp(-dot(q, q) * 11.0); }
+  E += day;
 
   vec3 col = alb * E;
   // Reflection: the real city, upside down. Sharp in the pools, smeared where it is only damp.
@@ -245,9 +248,10 @@ void main() {
 #ifdef PLAIN
   {
     // In the puddles: colour, light and lamps are enough.
-    vec3 lit = uMoving > 0.5 ? cityIrradiance(vWP, N) * vOpen * vOpen + vE * uBaked : uBaked > 0.5 ? vE : cityIrradiance(vWP, N);
+    vec3 lit = uMoving > 0.5 ? cityLamps(vWP, N) * vOpen * vOpen + vE * uBaked : uBaked > 0.5 ? vE : cityLamps(vWP, N);
+    vec3 day = dayLight(vWP, N) * (uMoving > 0.5 ? vOpen * vOpen : 0.75);
     vec3 shine = is(8.0) * vCol * vLook.z * 0.8 + is(18.0) * vec3(0.16, 0.26, 0.34) * vLook.z;
-    gl_FragColor = vec4(airInline(vCol * lit * mix(0.3, 1.0, uGlow) + shine * mix(0.15, 1.0, uGlow), vWP, cameraPosition), 1.0);
+    gl_FragColor = vec4(airInline(vCol * (lit * mix(0.3 * uNight, 1.0, uGlow) + day) + shine * mix(0.15, 1.0, uGlow), vWP, cameraPosition), 1.0);
   }
 #else
   float seed = vLook.y;
@@ -377,9 +381,11 @@ void main() {
   bulbs(vWP, n, V, rough, f0, bd, bs);
   // How open this spot is; for fixed things judged from their baked light. Keeps reflections out of corners.
   float open_ = uBaked > 0.5 ? clamp(dot(vE, vec3(0.333)) * 3.0 + 0.15, 0.0, 1.0) : 1.0;
-  E = cityIrradiance(vWP, n) + bd;
+  E = cityLamps(vWP, n) + bd;
+  float openDay = 0.45 + 0.55 * open_;
   if (uMoving > 0.5) {
     open_ = uBaked > 0.5 ? vOpen * vOpen : 0.8;
+    openDay = open_;
     bs *= open_;
     E = E * open_ + vE * uBaked;
   } else if (uBaked > 0.5) {
@@ -387,7 +393,10 @@ void main() {
     float dl = length(vD);
     if (dl > 0.01) { vec3 L = vD / dl; E *= mix(1.0, clamp(max(dot(n, L), 0.0) / max(dot(N, L), 0.15), 0.3, 2.2), dl * 0.8); }
   }
-  E *= mix(0.3, 1.0, uGlow);
+  E *= mix(0.3 * uNight, 1.0, uGlow);
+  E += skyLight(vWP, n) * openDay + keyLight(vWP, n);
+  // Cloth and leaves let the sun through
+  if (through > 0.3) E += keyLight(vWP, -n) * 0.4 * through;
   vec3 col = alb * (1.0 - metal) * E * (1.0 + through);
   vec3 env = envAt(reflect(ray, n), rough);
   float fr = schlick(f0, dot(n, V));
