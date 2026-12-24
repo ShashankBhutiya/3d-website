@@ -18,7 +18,8 @@ export const site = {
   /** Shorter line for social cards, where the title already carries the facts. */
   socialTitle: `${event.name} · ${kind} in ${event.location.city}`,
   socialDescription: `${event.tagline} On-site in ${event.location.city}, ${event.dateLabel}. Teams of ${event.team.min}–${event.team.max}, ${event.fee.amount} ${event.fee.label.toLowerCase()}.`,
-  ogImage: { path: "/og.jpg", width: 1200, height: 630, alt: `${event.name}: a lone builder on a rooftop facing a neon city, ${kind} in ${event.location.city}` },
+  /** The picture shows dateLabel, format and city: retake it when they change, and raise v so apps that show links fetch the new one. */
+  ogImage: { path: "/og.jpg?v=2", width: 1200, height: 630, alt: `${event.name}: a lone builder on a rooftop facing a neon city, ${kind} in ${event.location.city}` },
   logo: { path: "/icon-512.png", width: 512, height: 512 },
   locale: "en_IN",
 } as const;
