@@ -5,13 +5,13 @@
 * (only the number). Everything is fetched on the server and kept for hours, so visitors never talk to these services
 * themselves. Any part that can't be had is left out; the page then shows a usual day for the month.
 *
-* Weather: MET Norway, Locationforecast 2.0, CC BY 4.0 (credited on the page). Their terms ask every site to say who it is
-* (SKY_USER_AGENT) and, outside the Nordics, not to ask again within three hours.
+* Weather: MET Norway, Locationforecast 2.0, CC BY 4.0 (credited on the page). Their terms ask every site to say who it is,
+* with a way to reach it (AGENT, sent to them only), and, outside the Nordics, not to ask again within three hours.
 * Orbit: CelesTrak.
 */
 const KEEP_SECONDS = 10800;
 const WHERE = "lat=22.72&lon=75.86";
-const AGENT = process.env.SKY_USER_AGENT || "live-sky-page/1.0";
+const AGENT = process.env.SKY_USER_AGENT || "www.yugmahack.xyz core@yugmahack.xyz";
 const patient = (ms) => ({ signal: AbortSignal.timeout(ms) });
 const round = (x, k = 10) => typeof x === "number" && Number.isFinite(x) ? Math.round(x * k) / k : 0;
 /** Rows as described in src/city/live/weather.ts. Throws if it isn't a forecast. */

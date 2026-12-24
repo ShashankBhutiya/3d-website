@@ -31,7 +31,7 @@ fireworks at New Year and after registering, a wave of light at 36 minutes past 
 
 ## Before it goes live
 1. Paste the new `scripts/google-sheets-apps-script.gs` and deploy a new version; until then no windows are lit by count.
-2. MET Norway wants callers to say who they are: set `SKY_USER_AGENT` in Vercel, e.g. `your-site.example contact@…`.
+2. Done 25 December: MET Norway is told the site address and contact email, as its terms ask (`server/sky.ts`).
 
 ## Not built
 Towers for the teams during the 36 hours: there are no teams or repositories yet. Worth starting after the shortlist

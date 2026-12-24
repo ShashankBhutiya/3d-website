@@ -158,8 +158,9 @@ reads them at runtime while the frontend build is deployed alongside it.
 The home page shows Indore's own time, sun, moon, stars and weather. `/api/sky`
 (weather from MET Norway, space station from CelesTrak, registration count from
 the Sheet) and `/api/visitor` are built from `server/` by `npm run build:api`.
-Set `SKY_USER_AGENT` in Vercel to say who is asking: MET Norway requires it, and
-the credit in the footer and sky panel must stay. Any moment can be looked at
+MET Norway requires callers to say who they are: `server/sky.ts` sends it the site
+address and contact email (`SKY_USER_AGENT` overrides them). The credit in the
+footer and sky panel must stay. Any moment can be looked at
 with `/?at=2027-01-14T17:20` (Indore time). Details:
 `docs/superpowers/specs/2026-12-24-live-indore-sky-design.md`.
 

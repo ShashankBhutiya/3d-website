@@ -46,6 +46,17 @@ test("one service failing leaves the others standing", async () => {
   assert.deepEqual(await skyReport(async () => { throw new Error("offline"); }, T0), { hours: [], station: null, lights: null });
 });
 
+test("only the weather service is told who is asking", async () => {
+  process.env.VITE_GOOGLE_SHEETS_ENDPOINT = "https://sheet.invalid/x";
+  const told: Record<string, string | null> = {};
+  await skyReport(async (url: string, init?: RequestInit) => {
+    told[new URL(url).hostname] = new Headers(init?.headers).get("user-agent");
+    return new Response("{}");
+  }, T0);
+  delete process.env.VITE_GOOGLE_SHEETS_ENDPOINT;
+  assert.deepEqual(told, { "api.met.no": "www.yugmahack.xyz core@yugmahack.xyz", "celestrak.org": null, "sheet.invalid": null });
+});
+
 test("a visitor's city comes only from complete, sensible headers", () => {
   const h = { "x-vercel-ip-city": "S%C3%A3o%20Paulo", "x-vercel-ip-latitude": "-23.5475", "x-vercel-ip-longitude": "-46.6361" };
   assert.deepEqual(visitorFrom(h), { city: "São Paulo", lat: -23.5, lon: -46.6 });
