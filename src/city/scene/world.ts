@@ -15,6 +15,8 @@ export const world = {
   cascade: 0,
   /** Goes up by one for a few seconds of fireworks (Flyers.tsx). */
   cheer: 0,
+  /** Holds the flight at one of its keys while a postcard is taken (Shutter.tsx); −1 lets go. */
+  hold: -1,
   /** Current timeline milestone lit on the spire (floors), 0..n. */
   milestone: 0,
 };
@@ -24,6 +26,7 @@ export function resetWorld() {
   world.district = -1;
   world.ignition = 0;
   world.milestone = 0;
+  world.hold = -1;
   // cascade persists for the session on purpose: once you've registered, your city stays lit.
 }
 

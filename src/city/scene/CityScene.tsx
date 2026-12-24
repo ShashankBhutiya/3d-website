@@ -22,6 +22,7 @@ import { Screens } from "./Screens";
 import { CityLight } from "./CityLight";
 import { Heavens } from "./Heavens";
 import { Flyers } from "./Flyers";
+import { Shutter } from "./Shutter";
 import { Signpost } from "./Signpost";
 import { SkyNames } from "./SkyNames";
 import { TeamWindows } from "./TeamWindows";
@@ -64,6 +65,7 @@ export function CityScene({ quality, reduced, onReady }: { quality: Quality; red
       {!OFF.has("flyers") && <Flyers city={city} />}
       {!OFF.has("windows") && <TeamWindows city={city} />}
       <SkyNames />
+      <Shutter />
       {!OFF.has("figure") && <Person />}
       {!OFF.has("figure") && <Ride />}
       {!OFF.has("traffic") && <Traffic density={quality.density} fogDensity={fog} />}

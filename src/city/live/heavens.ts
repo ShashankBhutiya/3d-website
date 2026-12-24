@@ -33,6 +33,7 @@ export const heavens = {
 /** While developing: ?lights=80 pretends there are that many registrations. */
 const tried = import.meta.env?.DEV ? Number(new URLSearchParams(location.search).get("lights")) || null : null;
 let hours: number[][] = [];
+let orbit: Orbiter | null = null;
 let fresh = true;
 let looked = 0;
 
@@ -48,11 +49,15 @@ const tell = () => heard.forEach((f) => f());
 export function step(dt: number) {
   const h = heavens;
   const ms = clock.now();
+  // Somebody is moving the time: the page hears of it about ten times a second
+  if (Math.abs(ms - h.ms) > 60000) looked += 0.09;
   if (Math.abs(ms - h.ms) > 2000 || fresh) {
     h.sun = sunAt(ms);
     h.moon = moonAt(ms);
     h.planets = planetsAt(ms);
     h.ms = ms;
+    // The orbit changes a little every day: good for about a week either way
+    h.station = orbit && Math.abs(ms - orbit.epoch) < 7 * 86400000 ? orbit : null;
   }
   const said = weatherAt(hours, ms);
   h.reported = !!said;
@@ -86,7 +91,7 @@ export function readSky(): Promise<void> {
       if (!isReport(body)) return;
       wait = 3 * 3600000;
       hours = body.hours;
-      heavens.station = body.station ? readOrbit(...body.station) : null;
+      orbit = body.station ? readOrbit(...body.station) : null;
       heavens.lights = tried ?? body.lights;
       if (performance.now() < 6000) fresh = true;
       tell();

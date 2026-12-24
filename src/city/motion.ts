@@ -71,7 +71,7 @@ export function useCityMotion(
       });
 
       // Hero copy steps aside as the camera pulls back for the scale reveal.
-      gsap.to(q(".cy-hero__block, .cy-hero__cue, .cy-hero__count"), {
+      gsap.to(q(".cy-hero__block, .cy-hero__cue, .cy-hero__count, .cy-sky"), {
         opacity: 0,
         y: -30,
         ease: "none",

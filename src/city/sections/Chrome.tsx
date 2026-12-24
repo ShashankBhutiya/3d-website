@@ -8,6 +8,7 @@ import { seeded } from "../../shared/three/random";
 import { goTo, lockScroll } from "../../shared/scroll";
 import { startRegistration } from "../../shared/registration/tally";
 import { watchSpiral } from "../../shared/loader/gate";
+import { WeatherCredit } from "./WeatherCredit";
 
 /** `to` = a page of its own; the rest are sections of the home page. */
 const NAV: { id: string; label: string; to?: string }[] = [
@@ -281,6 +282,9 @@ export function Footer() {
             Back to the rooftop ↑
           </a>
         </div>
+        <p className="cy-sky__credit">
+          The sky in this city is the one over Indore. <WeatherCredit />
+        </p>
       </div>
     </footer>
   );

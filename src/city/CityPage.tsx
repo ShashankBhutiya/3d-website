@@ -8,6 +8,8 @@ import { useLenis, useScrollWorld } from "../shared/scroll";
 import { CityScene } from "./scene/CityScene";
 import { DIRECTOR_ANCHORS } from "./scene/director";
 import { resetWorld, world } from "./scene/world";
+import { smooth } from "./live/astro";
+import { heavens, onSky } from "./live/heavens";
 import { useCityMotion } from "./motion";
 import { StandIn } from "./StandIn";
 import { Curtain, Footer, Nav } from "./sections/Chrome";
@@ -77,6 +79,18 @@ export default function CityPage() {
     gsap.to(world, { ignition: 1, duration: still ? 0 : 3.4, delay: still ? 0 : 0.3, ease: "power2.inOut" });
   }, [ready, drawn, reduced]);
 
+  // How light it is out there, 0–1: the page puts more shade behind its words by day (--day in city.css)
+  useEffect(() => {
+    const root = document.documentElement;
+    const tell = () => root.style.setProperty("--day", smooth(-8, 4, heavens.sun.alt).toFixed(2));
+    tell();
+    const off = onSky(tell);
+    return () => {
+      off();
+      root.style.removeProperty("--day");
+    };
+  }, []);
+
   useLenis(!reduced);
   useEffect(() => {
     if (!watching) return;
@@ -107,7 +121,7 @@ export default function CityPage() {
       <Curtain />
       <Nav active={active} />
       <main>
-        <Hero />
+        <Hero live={drawn} />
         <Intro />
         <Why />
         <Tracks />

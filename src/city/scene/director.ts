@@ -139,7 +139,7 @@ export function useDirector({ reduced }: { reduced: boolean }) {
     camera.updateProjectionMatrix();
   }, [aspect, camera]);
 
-  const s = useRef({ u: -1, px: 0, py: 0, wide: false });
+  const s = useRef({ u: -1, px: 0, py: 0, wide: false, held: false });
   const tmp = useMemo(() => ({ p: new THREE.Vector3(), t: new THREE.Vector3(), from: new THREE.Vector3(...IGNITION_FROM), dir: new THREE.Vector3(), right: new THREE.Vector3(), up: new THREE.Vector3(), a: new THREE.Vector3() }), []);
 
   useFrame((_, rawDt) => {
@@ -155,7 +155,10 @@ export function useDirector({ reduced }: { reduced: boolean }) {
     const goal = (i + eased) / (n - 1);
     const S0 = s.current;
     S0.u = S0.u < 0 ? goal : damp(S0.u, goal, reduced ? 9 : 2.3, dt);
-    if (HELD >= 0) S0.u = HELD / (n - 1);
+    const hold = world.hold >= 0 ? world.hold : HELD;
+    if (hold >= 0) S0.u = hold / (n - 1);
+    else if (s.current.held) S0.u = goal;
+    s.current.held = hold >= 0;
     const f = S0.u * (n - 1);
     live.f = f;
     const k = Math.min(n - 2, Math.floor(f));

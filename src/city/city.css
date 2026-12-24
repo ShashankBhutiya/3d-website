@@ -3263,3 +3263,316 @@ html.lenis body {
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   The live sky over the city: chip, panel, looking up, postcard (Dec 2026).
+   --day (CityPage.tsx) is 0 at night and 1 in daylight: words get more shade behind them.
+   ------------------------------------------------------------------------ */
+.cy-sky {
+  position: absolute;
+  right: var(--gx);
+  bottom: clamp(36px, 7vh, 80px);
+  z-index: 3;
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+.cy-sky ~ .cy-hero__cue,
+.cy-hero:has(.cy-sky) .cy-hero__cue {
+  bottom: calc(clamp(36px, 7vh, 80px) + 58px);
+}
+.cy-hero:has(.cy-sky.is-open) .cy-hero__cue {
+  visibility: hidden;
+}
+.cy-sky__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  background: rgba(6, 7, 26, 0.72);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+.cy-sky__chip:hover,
+.cy-sky.is-open .cy-sky__chip {
+  border-color: var(--cyan);
+}
+.cy-sky__chip i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+.cy-sky__chip i.is-live {
+  background: var(--warm);
+  box-shadow: 0 0 0 0 rgba(255, 122, 60, 0.6);
+  animation: cy-live 2.4s ease-out infinite;
+}
+@keyframes cy-live {
+  70%, 100% { box-shadow: 0 0 0 9px rgba(255, 122, 60, 0); }
+}
+.cy-sky__chip svg {
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+.cy-sky.is-open .cy-sky__chip svg {
+  transform: rotate(180deg);
+}
+.cy-sky__card {
+  width: min(400px, calc(100vw - 2 * var(--gx)));
+  padding: 22px 22px 16px;
+  border: 1px solid var(--line-2);
+  background: #080a21;
+  animation: cy-sky-in 0.45s var(--ease);
+}
+@keyframes cy-sky-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.cy-sky__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 20px;
+  line-height: 1.15;
+}
+.cy-sky__body {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.cy-sky__time {
+  display: block;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.cy-sky__time input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 8px 0 0;
+  border: 1px solid var(--line-2);
+  background-color: #12123a;
+  cursor: ew-resize;
+}
+.cy-sky__time input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 36px;
+  border: 2px solid var(--night);
+  background: var(--ink);
+}
+.cy-sky__time input::-moz-range-thumb {
+  width: 6px;
+  height: 32px;
+  border: 2px solid var(--night);
+  border-radius: 0;
+  background: var(--ink);
+}
+.cy-sky__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 18px;
+}
+.cy-sky__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.cy-sky__facts dt {
+  color: var(--dim);
+}
+.cy-sky__facts dd {
+  margin: 0;
+}
+.cy-sky__credit {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--dim);
+}
+.cy-sky__credit a {
+  color: inherit;
+}
+
+/* Looking up: the page steps aside, the sky gets names */
+.is-gazing .cy > main,
+.is-gazing .cy > header,
+.is-gazing .cy > footer,
+.is-gazing .cy > .cy-shade {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+.cy.cy-look {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.cy-look:active {
+  cursor: grabbing;
+}
+.cy-look__names {
+  position: absolute;
+  inset: 0;
+}
+.cy-look__names span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 12px 0 0 12px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: rgba(214, 226, 255, 0.72);
+  text-shadow: 0 0 6px rgba(6, 7, 26, 0.9), 0 0 2px rgba(6, 7, 26, 0.9);
+  opacity: 0;
+}
+.cy-look__names .is-moon,
+.cy-look__names .is-sun,
+.cy-look__names .is-planet,
+.cy-look__names .is-station {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+.cy-look__names .is-station {
+  color: var(--warm);
+}
+.cy-look__bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 60px var(--gx) max(28px, env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, rgba(6, 7, 26, 0.85), rgba(6, 7, 26, 0));
+}
+.cy-look__bar p {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.cy-look__bar strong {
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 400;
+}
+.cy-look__bar span {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+/* Postcard */
+.cy-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: #04050f;
+  animation: cy-shutter 0.18s ease-out;
+}
+@keyframes cy-shutter {
+  from { clip-path: inset(50% 0); }
+  to { clip-path: inset(0); }
+}
+.cy-postcard {
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--line-2);
+  background: var(--night);
+  color: var(--ink);
+}
+.cy-postcard::backdrop {
+  background: rgba(3, 4, 14, 0.86);
+}
+.cy-postcard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 130px);
+  object-fit: contain;
+}
+.cy-postcard__row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px;
+}
+.cy-postcard__sorry {
+  font-size: 14px;
+  color: var(--warm);
+}
+
+/* Words over a daylit city */
+.cy-shade {
+  background:
+    linear-gradient(0deg, rgba(6, 7, 26, 0.65) 0%, rgba(6, 7, 26, 0) 32%),
+    linear-gradient(180deg, rgba(6, 7, 26, calc(0.55 + 0.27 * var(--day, 0))) 0%, rgba(6, 7, 26, calc(0.4 * var(--day, 0))) 9%, rgba(6, 7, 26, 0) 18%);
+}
+.cy-nav:not(.is-scrolled) .cy-nav__links a:not(:hover, .is-active) {
+  color: color-mix(in srgb, var(--dim), var(--ink) calc(var(--day, 0) * 78%));
+}
+.cy-hero__block::before {
+  opacity: calc(0.86 + 0.14 * var(--day, 0));
+  background: radial-gradient(closest-side, rgba(6, 7, 26, calc(0.8 + 0.08 * var(--day, 0))), rgba(6, 7, 26, calc(0.58 + 0.16 * var(--day, 0))) 55%, rgba(6, 7, 26, 0));
+}
+.cy-hero__block .cy-dim {
+  color: color-mix(in srgb, var(--dim), var(--ink) calc(var(--day, 0) * 60%));
+}
+
+@media (max-width: 900px) {
+  .cy-sky {
+    left: var(--gx);
+    right: var(--gx);
+    bottom: 10px;
+    justify-items: center;
+  }
+  .cy-sky__chip {
+    min-height: 34px;
+    border-color: transparent;
+    background: none;
+    font-size: 11.5px;
+  }
+  .cy-sky.is-open .cy-sky__chip {
+    background: rgba(7, 9, 30, 0.94);
+  }
+  .cy-sky__card {
+    width: 100%;
+  }
+  .cy-hero__block::before {
+    background: linear-gradient(180deg, rgba(6, 7, 26, 0), rgba(6, 7, 26, calc(0.68 + 0.1 * var(--day, 0))) 74px, rgba(6, 7, 26, calc(0.4 + 0.3 * var(--day, 0))));
+  }
+  .cy-look__bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
+@media (max-width: 380px) {
+  .cy-sky__place {
+    display: none;
+  }
+}

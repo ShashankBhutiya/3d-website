@@ -8,6 +8,8 @@ import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 import { createCashfreeOrder, getCashfreeOrderStatus, openCashfreeCheckout } from "../../shared/forms/cashfree";
 import { useLoaderPhase } from "../../shared/loader/useLoader";
 import { goTo } from "../../shared/scroll";
+import { lightMine } from "../live/mine";
+import { PostcardButton } from "./Postcard";
 
 const WHATSAPP = "https://chat.whatsapp.com/GiAjNyNs6VWDyjLoujw4CK";
 const STEPS = ["Profile", "Contact", "Contribution"] as const;
@@ -243,6 +245,14 @@ function ParticipantForm() {
     window.addEventListener("pageshow", onShow);
     return () => window.removeEventListener("pageshow", onShow);
   }, []);
+  // In: their window is lit from now on, and the city says so with fireworks.
+  useEffect(() => {
+    if (!submitted) return;
+    lightMine();
+    if (prefersReducedMotion()) return;
+    world.cheer++;
+    if (world.cascade < 1) gsap.to(world, { cascade: 1, duration: 4.2, ease: "power1.out" });
+  }, [submitted]);
   const update = (name: keyof ParticipantValues, value: string | boolean) => { setValues((current) => { const next = { ...current, [name]: value } as ParticipantValues; if (name === "phone" && sameWhatsapp) next.whatsapp = String(value); return next; }); setErrors((current) => current.filter((item) => item !== name)); };
   const setTeamStatus = (status: string) => { setValues((current) => ({ ...current, teamStatus: status, teamName: status === "I have a team" ? current.teamName : "", teamMembers: status === "I have a team" && current.teamMembers.length === 0 ? [{ name: "", github: "", linkedin: "" }] : status === "I have a team" ? current.teamMembers : [] })); setErrors((current) => current.filter((item) => item !== "teamStatus")); };
   const updateMember = (index: number, key: keyof TeamMember, value: string) => setValues((current) => ({ ...current, teamMembers: current.teamMembers.map((member, memberIndex) => memberIndex === index ? { ...member, [key]: value } : member) }));
@@ -274,6 +284,7 @@ function ParticipantForm() {
         {submitted ? <div className="cy-done" role="status" aria-live="polite">
           <p className="cy-label cy-plate cy-plate--warm">Application received</p>
           <h3 className="cy-done__title">The city is yours.</h3>
+          <p className="cy-tally__body">One more orange window is lit in the skyline: yours. <PostcardButton registered className="cy-link">Get your postcard</PostcardButton></p>
           <p className="cy-tally__body">We received your participant registration. The team will review it and contact you with the next steps.</p>
           <p className="cy-tally__body">For updates, join the <a href="https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c" target="_blank" rel="noopener noreferrer">WhatsApp group</a>.</p>
         </div> : <form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>

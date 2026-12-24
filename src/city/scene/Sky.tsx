@@ -187,9 +187,12 @@ export const starMaterial = () =>
       uniform mat3 uStarTurn;
       uniform vec3 uMoonAt;
       uniform float uSeen;
+      uniform float uFigures;
       void main() {
         vec3 d = normalize(aStar.w > 0.5 ? position : uStarTurn * position);
-        float seen = smoothstep(uSeen + 0.25, uSeen - 0.7, aStar.x) * smoothstep(0.004, 0.10, d.y) * exp(-0.055 / (d.y + 0.05)) * step(dot(d, uMoonAt), 0.99990);
+        // Eyes that look up get used to the dark: more stars, and brighter
+        float faintest = uSeen + 0.9 * uFigures;
+        float seen = smoothstep(faintest + 0.25, faintest - 0.7, aStar.x) * smoothstep(0.004, 0.10, d.y) * exp(-0.055 / (d.y + 0.05)) * step(dot(d, uMoonAt), 0.99990);
         if (seen < 0.01) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; vCol = vec3(0.0); return; }
         seen *= clearAt(d);
         // Steady planets, twinkling stars, more so low in the sky
@@ -197,10 +200,11 @@ export const starMaterial = () =>
         float tw = 1.0 + shake * sin(uTime * (3.0 + 5.0 * aStar.z) + aStar.z * 91.0) * sin(uTime * 1.7 + aStar.z * 37.0);
         float power = 1.15 * pow(10.0, -0.30 * (aStar.x - 1.0));
         vec3 blue = vec3(0.66, 0.78, 1.0), gold = vec3(1.0, 0.72, 0.44);
+        power *= 1.0 + 3.0 * uFigures;
         vCol = mix(blue, mix(vec3(1.0, 0.97, 0.94), gold, smoothstep(0.45, 1.7, aStar.y)), smoothstep(-0.25, 0.45, aStar.y)) * seen * tw * power;
         vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(d, 1.0);
         gl_Position = p.xyww;
-        gl_PointSize = 3.0 + 2.2 * clamp(2.0 - aStar.x, 0.0, 3.4) * 0.6;
+        gl_PointSize = 3.0 + 2.2 * clamp(2.0 - aStar.x, 0.0, 3.4) * 0.6 + uFigures;
       }
     `,
     fragmentShader: /* glsl */ `
@@ -233,7 +237,8 @@ const figureMaterial = () =>
     fragmentShader: /* glsl */ `
       varying float vUp;
       uniform float uFigures;
-      void main() { gl_FragColor = vec4(vec3(0.16, 0.24, 0.42) * uFigures * smoothstep(0.02, 0.14, vUp), 1.0); }
+      uniform float uNight;
+      void main() { gl_FragColor = vec4(vec3(0.16, 0.24, 0.42) * uFigures * mix(3.2, 1.0, uNight) * smoothstep(0.02, 0.14, vUp), 1.0); }
     `,
   });
 

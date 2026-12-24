@@ -139,7 +139,10 @@ export function CityLight({ layout, quality }: { layout: CityLayout; quality: Qu
         cube.side = 0;
       }
     }
-    city.uCascade.value = world.cascade;
+    // At 36 minutes past every hour of the night the lights run out from the middle once, and back
+    const at = (heavens.ms / 1000) % 3600 - 36 * 60;
+    const wave = at > 0 && at < 13 ? Math.min(at / 4, 1, (13 - at) / 4) * heavens.lamps : 0;
+    city.uCascade.value = Math.max(world.cascade, wave);
     city.uDistrict.value = live.districtTarget;
     city.uDistrictAmt.value = live.districtAmt;
     void state;

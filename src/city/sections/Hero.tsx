@@ -4,6 +4,7 @@ import { pad, useCountdown } from "../../shared/hooks";
 import { goTo } from "../../shared/scroll";
 import { startRegistration } from "../../shared/registration/tally";
 import { Arrow } from "./Chrome";
+import { SkyPanel } from "./SkyPanel";
 import skillfulLogo from "../assets/partners/skillful-night.webp";
 import osenLogo from "../assets/partners/osen-night.webp";
 
@@ -56,7 +57,8 @@ const toPartners = (e: MouseEvent) => {
   goTo("partners");
 };
 
-export function Hero() {
+/** `live`: the city is on screen, not its photograph. */
+export function Hero({ live }: { live: boolean }) {
   return (
     <section id="top" className="cy-hero" aria-labelledby="cy-title">
       {/* The visible title stands in the skyline as 3D lettering; this is its accessible twin. */}
@@ -103,6 +105,7 @@ export function Hero() {
       <p className="cy-hero__cue cy-label" data-hero aria-hidden>
         <i /> Scroll to step back
       </p>
+      {live && <SkyPanel />}
     </section>
   );
 }
