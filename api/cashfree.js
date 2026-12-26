@@ -1,6 +1,25 @@
 const API_VERSION = process.env.CASHFREE_API_VERSION || "2025-01-01";
 const PRICE_PER_MEMBER = 119;
 
+function sheetsEndpoint() {
+  return (process.env.GOOGLE_SHEETS_ENDPOINT || process.env.VITE_GOOGLE_SHEETS_ENDPOINT || "").trim();
+}
+
+async function writeSheet(form, data) {
+  const endpoint = sheetsEndpoint();
+  if (!endpoint) return;
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ form, data }),
+    });
+    if (!response.ok) console.error(`[sheets:${form}]`, response.status);
+  } catch (error) {
+    console.error(`[sheets:${form}]`, error);
+  }
+}
+
 function send(res, status, body) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json");
@@ -89,6 +108,15 @@ async function createOrder(req, res) {
     console.error("[cashfree:create-order]", response.status, result);
     return send(res, 502, { message: result.message || "Cashfree could not create the payment order." });
   }
+  await writeSheet("Participant", {
+    ...body,
+    cashfreeOrderId: orderId,
+    paymentStatus: "NOT PAID YET",
+    paymentAmount: PRICE_PER_MEMBER * memberCount,
+    pricePerMember: PRICE_PER_MEMBER,
+    paidMemberCount: memberCount,
+    isTest: false,
+  });
   return send(res, 200, { orderId, paymentSessionId: result.payment_session_id, environment: config.environment, returnUrl, memberCount, totalAmount: PRICE_PER_MEMBER * memberCount, pricePerMember: PRICE_PER_MEMBER });
 }
 
@@ -100,7 +128,18 @@ async function getStatus(req, res) {
   const response = await fetch(`${config.baseUrl}/orders/${encodeURIComponent(orderId)}`, { headers: headers(config) });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) return send(res, 502, { message: result.message || "Could not verify the Cashfree order." });
-  return send(res, 200, { orderId, orderStatus: result.order_status || "UNKNOWN", orderAmount: Number(result.order_amount || 0), orderCurrency: result.order_currency || "INR" });
+  const orderStatus = result.order_status || "UNKNOWN";
+  if (orderStatus === "PAID") {
+    await writeSheet("PaymentUpdate", {
+      cashfreeOrderId: orderId,
+      paymentStatus: "PAID",
+      paymentAmount: Number(result.order_amount || 0),
+      pricePerMember: PRICE_PER_MEMBER,
+      paidMemberCount: Number(result.order_amount || 0) / PRICE_PER_MEMBER,
+      isTest: false,
+    });
+  }
+  return send(res, 200, { orderId, orderStatus, orderAmount: Number(result.order_amount || 0), orderCurrency: result.order_currency || "INR" });
 }
 
 export default async function handler(req, res) {
