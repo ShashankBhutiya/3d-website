@@ -4,6 +4,7 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": { "api/partner-report.js": { "maxDuration": 300 } },
   "rewrites": [
     { "source": "/guidelines", "destination": "/guidelines.html" },
     { "source": "/code-of-conduct", "destination": "/guidelines.html" },
@@ -16,6 +17,7 @@
     { "source": "/join", "destination": "/join.html" },
     { "source": "/criteria", "destination": "/criteria.html" },
     { "source": "/sponsor", "destination": "/sponsor.html" },
+    { "source": "/partner-report", "destination": "/api/partner-report" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [

@@ -16,7 +16,7 @@ export const REASONS: Reason[] = [
   {
     figure: `${event.durationHours}h`,
     title: "One build sprint",
-    body: `${event.durationHours} hours, on-site in ${event.location.city}, ${event.dateLabel}. The start time will be announced soon.`,
+    body: `${event.durationHours} hours, on-site in ${event.location.city}, ${event.dateLabel}. It starts on the ${finale.startLabel}.`,
   },
   {
     figure: `${event.team.min}–${event.team.max}`,
@@ -58,9 +58,9 @@ export function milestones(now = Date.now()): Milestone[] {
     { when: `${event.registrationDeadline}, 23:59 IST`, title: "Registration closes", detail: "Last day to register.", now: false },
     ...rounds.map((r) => ({ ...r, now: false })),
     {
-      when: `${finale.startLabel} · ${finale.startNote}`,
+      when: event.dateLabel,
       title: `${event.durationHours}-hour finale in ${event.location.city}`,
-      detail: `On-site build sprint. ${finale.reporting}.`,
+      detail: `On-site build sprint, starting on the ${finale.startLabel}. ${finale.reporting}.`,
       now: false,
     },
     { when: "After the 36 hours · TBA", title: "Results", detail: finale.endNote + ". Timings to be announced.", now: false },

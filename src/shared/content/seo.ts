@@ -4,7 +4,7 @@
  * don't run JavaScript (most AI crawlers), robots.txt, sitemap.xml and llms.txt.
  * Used only by server/seoPlugin.ts at build time; never shipped to the browser.
  */
-import { event, faqs, rounds, sealed, sponsorship, travel } from "./event";
+import { event, faqs, finale, rounds, sealed, sponsorship, travel } from "./event";
 import { REASONS, milestones, sponsorPitch } from "./derived";
 import { conduct, guidelines, rulesUpdated } from "./rules";
 import { business, contactDetails, linkParts, phoneHref, policies, policiesUpdated, type Policy } from "./policies";
@@ -102,8 +102,8 @@ export function jsonLd(buildDate: Date) {
       description: event.description,
       url: `${SITE_URL}/`,
       image: [abs(site.ogImage.path)],
-      // Date only: the start time hasn't been announced. Omitted while the date is being re-set.
-      ...(event.dateAnnounced ? { startDate: dateOnly(event.startISO) } : {}),
+      // Dates only: the exact start time hasn't been announced. Omitted while the date is being re-set.
+      ...(event.dateAnnounced ? { startDate: dateOnly(event.startISO), endDate: dateOnly(event.endISO) } : {}),
       duration: `PT${event.durationHours}H`,
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -452,7 +452,7 @@ export function prerenderHtml(buildDate: Date) {
     ["What", esc(`${event.kind}, ${event.location.format.toLowerCase()}`)],
     [
       "When",
-      `${event.dateAnnounced ? `<time datetime="${dateOnly(event.startISO)}">${esc(event.dateLabel)}</time>` : esc(event.dateLabel)}${event.timeAnnounced ? "" : ". Start time to be announced"}`,
+      `${event.dateAnnounced ? `<time datetime="${dateOnly(event.startISO)}">${esc(event.dateLabel)}</time>` : esc(event.dateLabel)}${event.timeAnnounced ? "" : `. Starts on the ${finale.startLabel}; exact reporting time to be announced`}`,
     ],
     ["Where", esc(`${event.location.hub} · ${event.location.format} · ${event.location.venue}`)],
     ["Who can join", esc(event.eligibility)],
@@ -801,7 +801,7 @@ export function llmsTxt(buildDate: Date) {
     "",
     `- Name: ${event.name}`,
     `- Format: ${event.kind}, ${event.location.format.toLowerCase()} only (no online participation)`,
-    `- Dates: ${event.dateLabel} (start time to be announced)`,
+    `- Dates: ${event.dateLabel}, starting on the ${finale.startLabel} (exact reporting time to be announced)`,
     `- City: ${event.location.hub}; ${event.location.venue.toLowerCase()}`,
     `- Who can join: ${event.eligibility}; no prior hackathon experience needed`,
     `- Team size: ${event.team.min} to ${event.team.max} members; solo builders welcome`,
@@ -888,7 +888,7 @@ export function homeMd(buildDate: Date) {
     "## Key facts",
     "",
     `- What: ${event.kind}, ${event.location.format.toLowerCase()} only (no online participation)`,
-    `- When: ${event.dateLabel}${event.timeAnnounced ? "" : " (start time to be announced)"}`,
+    `- When: ${event.dateLabel}${event.timeAnnounced ? "" : `, starting on the ${finale.startLabel} (exact reporting time to be announced)`}`,
     `- Where: ${event.location.hub}; ${event.location.venue.toLowerCase()}`,
     `- Who can join: ${event.eligibility}; no prior hackathon experience needed`,
     `- Team size: ${event.team.min} to ${event.team.max} members; solo builders welcome`,

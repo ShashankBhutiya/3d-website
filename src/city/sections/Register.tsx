@@ -8,6 +8,7 @@ import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 import { createCashfreeOrder, getCashfreeOrderStatus, openCashfreeCheckout } from "../../shared/forms/cashfree";
 import { useLoaderPhase } from "../../shared/loader/useLoader";
 import { goTo } from "../../shared/scroll";
+import { currentPartner } from "../../shared/partnerRef";
 import { lightMine } from "../live/mine";
 import { PostcardButton } from "./Postcard";
 
@@ -197,6 +198,7 @@ function ParticipantForm() {
     return orderId && pending?.orderId === orderId ? pending : null;
   });
   const [unsettled, setUnsettled] = useState(false);
+  const [partner] = useState(currentPartner);
   const loading = useLoaderPhase() === "loading";
 
   const finish = async (pending: PendingPayment) => {
@@ -214,7 +216,7 @@ function ParticipantForm() {
       }
       if (status.orderCurrency !== "INR" || status.orderAmount !== pending.totalAmount) throw new Error("The paid amount could not be verified. Please contact Team Yugma.");
       paid = true;
-      await submitToGoogleSheet("Participant", { ...pending.values, cashfreeOrderId: pending.orderId, paymentStatus: "PAID", paymentAmount: pending.totalAmount, pricePerMember: pending.pricePerMember, paidMemberCount: pending.memberCount });
+      await submitToGoogleSheet("Participant", { ...pending.values, cashfreeOrderId: pending.orderId, paymentStatus: "PAID", paymentAmount: pending.totalAmount, pricePerMember: pending.pricePerMember, paidMemberCount: pending.memberCount, ...(status.partnerRef && { partner_ref: status.partnerRef }) });
       clearPending();
       window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.hash}`);
       setUnsettled(false);
@@ -267,7 +269,7 @@ function ParticipantForm() {
     setErrors(missing);
     return missing.length === 0;
   };
-  const next = async () => { if (isSubmitting || paymentPending) return; if (unsettled && returned) return finish(returned); if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); setIsSubmitting(true); try { const order = await createCashfreeOrder(values); localStorage.setItem(PENDING_KEY, JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember, savedAt: Date.now() } satisfies PendingPayment)); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { clearPending(); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); setIsSubmitting(false); } } };
+  const next = async () => { if (isSubmitting || paymentPending) return; if (unsettled && returned) return finish(returned); if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); setIsSubmitting(true); try { const order = await createCashfreeOrder(values, partner?.slug); localStorage.setItem(PENDING_KEY, JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember, savedAt: Date.now() } satisfies PendingPayment)); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { clearPending(); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); setIsSubmitting(false); } } };
   const hasError = (name: string) => errors.includes(name);
   const members = values.teamStatus === "I have a team" ? values.teamMembers.length + 1 : 1;
   const total = 119 * members;
@@ -287,7 +289,7 @@ function ParticipantForm() {
           <p className="cy-tally__body">We received your participant registration. The team will review it and contact you with the next steps.</p>
           <p className="cy-tally__body">One more orange window is lit in the skyline: yours. <PostcardButton registered className="cy-link">Get your postcard</PostcardButton></p>
           <p className="cy-tally__body">For updates, join the <a href="https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c" target="_blank" rel="noopener noreferrer">WhatsApp group</a>.</p>
-        </div> : <form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
+        </div> : <>{partner && <p className="cy-partner-ref">Registering via <strong>{partner.name}</strong></p>}<form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
           <div className="cy-steps" aria-label="Participant registration progress">{PARTICIPANT_STEPS.map((title, index) => <span key={title} className={index === step ? "is-current" : index < step ? "is-done" : undefined}>{String(index + 1).padStart(2, "0")} {title}</span>)}</div>
           <h3 className="cy-form__heading" tabIndex={-1} ref={heading}>{PARTICIPANT_STEPS[step]}</h3>
           <div className="cy-form__grid" key={step}>
@@ -321,7 +323,7 @@ function ParticipantForm() {
                   <span>Price per member</span><strong>₹119</strong>
                   <span className="cy-payment-summary__total-label">Total payable</span><strong className="cy-payment-summary__total">₹{total}</strong>
                 </div>
-                <p className="cy-field__hint">One combined Cashfree payment is collected for the whole team. Every member is charged equally at ₹119 per person.</p>
+                <p className="cy-field__hint">One combined Cashfree payment is collected for the whole team. Every member is charged equally at ₹119 per person. Your details are saved when you continue to payment.</p>
               </div>
               <div className="cy-field cy-field--full cy-checks"><label className="cy-check"><input type="checkbox" checked={values.terms} onChange={(e) => update("terms", e.target.checked)} aria-invalid={hasError("terms")} /><span>I agree to the buildathon <Link to="/code-of-conduct">code of conduct</Link> and event guidelines.</span></label></div>
             </>}
@@ -329,7 +331,7 @@ function ParticipantForm() {
           {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
           {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
           <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" disabled={isSubmitting || paymentPending || unsettled} onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={isSubmitting || paymentPending}>{isSubmitting ? "Submitting…" : paymentPending ? "Checking payment" : unsettled ? "Try again" : step < PARTICIPANT_STEPS.length - 1 ? "Continue" : `Pay ₹${total} & submit`}<Arrow /></button></div>
-        </form>}
+        </form></>}
       </div>
     </div>
   </section>;

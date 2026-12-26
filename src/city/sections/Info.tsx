@@ -26,7 +26,7 @@ export function Schedule() {
               <h3 className="cy-agenda__title">{first.items[0].title}</h3>
               <p>{first.items[0].detail}</p>
             </div>
-            <span className="cy-label cy-agenda__kind">Time {first.items[0].time}</span>
+            <span className="cy-label cy-agenda__kind">{first.items[0].time}</span>
           </li>
           <li className="cy-agenda__item cy-agenda__item--sealed">
             <span className="cy-agenda__time cy-label">In between</span>
@@ -43,7 +43,7 @@ export function Schedule() {
               <h3 className="cy-agenda__title">{last.items[0].title}</h3>
               <p>{last.items[0].detail}</p>
             </div>
-            <span className="cy-label cy-agenda__kind">Time {last.items[0].time}</span>
+            <span className="cy-label cy-agenda__kind">{last.items[0].time}</span>
           </li>
         </ol>
         <div className="cy-schedule__foot" data-reveal>

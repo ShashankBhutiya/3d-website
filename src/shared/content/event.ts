@@ -4,7 +4,8 @@
  * Confirmed by the organisers (Nov 2026): name, city, dates, duration, format,
  * eligibility, team size, early-bird fee, prize range, registration deadline and the
  * Round 1 / shortlist dates (`rounds`).
- * Still to come: venue, start time, problem statements, judges, partners, the
+ * Finale dates confirmed 25 Dec 2026: 12–14 February 2027, starting in the evening of the 12th.
+ * Still to come: venue, exact reporting time, problem statements, judges, partners, the
  * detailed schedule, the prize split, contact email and social links.
  * Anything not confirmed is either marked "to be announced" or kept sealed (see `sealed`).
  */
@@ -58,14 +59,16 @@ export const event = {
   coordinates: "22.72° N · 75.86° E",
   description:
     "Yugma brings students and working professionals together in Indore for one 36-hour, on-site build sprint. Form a team of up to five, build something real, and demo it before the clock runs out.",
-  /** Date only: the start time is still to be announced. */
+  /** Date only: it starts in the evening, and the exact time is still to be announced. */
   startISO: "2027-02-12T00:00:00+05:30",
-  /** False while the date is being re-set: hides the countdown and the exact start date from the page and search data. */
-  dateAnnounced: false,
+  /** Last day. The finale starts in the evening of the 12th, so its 36 hours end on the 14th. */
+  endISO: "2027-02-14T00:00:00+05:30",
+  /** Set to false if the date is ever re-set: hides the countdown and the exact start date from the page and search data. */
+  dateAnnounced: true,
   timeAnnounced: false,
   durationHours: 36,
-  dateLabel: "February 2027",
-  dateShort: "Feb 2027",
+  dateLabel: "12–14 February 2027",
+  dateShort: "12–14 Feb 2027",
   location: {
     hub: "Indore, India",
     city: "Indore",
@@ -122,7 +125,13 @@ export const schedule: ScheduleDay[] = [
     id: "day-1",
     label: "Day 1",
     date: "12 February",
-    items: [{ time: "Evening, tentative", title: "The finale begins", detail: "The 36-hour clock starts, on-site in Indore. Reporting time to be announced.", kind: "milestone" }],
+    items: [{ time: "Evening", title: "The finale begins", detail: "The 36-hour clock starts, on-site in Indore. Exact reporting time and venue to be announced.", kind: "milestone" }],
+  },
+  {
+    id: "day-3",
+    label: "Day 3",
+    date: "14 February",
+    items: [{ time: "Time to be announced", title: "The 36 hours end", detail: "Results, prize distribution and closing ceremony follow.", kind: "milestone" }],
   },
 ];
 
@@ -140,15 +149,14 @@ export const rounds = [
 ];
 
 /**
- * The finale (organisers, 8 Dec 2026): starts the evening of 12 Feb 2027, around 9 PM. NOT FINAL.
- * Reporting time, venue and the closing programme are still to come. Edit here and the timeline,
- * FAQ and hero all follow.
+ * The finale (confirmed by the organisers, 25 Dec 2026): 12–14 February 2027 (event.dateLabel),
+ * starting in the evening of the 12th. The exact reporting time, the venue and the closing programme
+ * are still to come. Edit here and the timeline and FAQ follow.
  */
 export const finale = {
-  startLabel: "12 February 2027",
-  startNote: "Evening, tentative",
+  startLabel: "evening of 12 February",
   /** TODO(organisers): reporting time is still to be announced. */
-  reporting: "Reporting time TBA",
+  reporting: "Exact reporting time and venue to be announced",
   endNote: "Results, prize distribution and closing ceremony follow the 36 hours",
 };
 
@@ -177,7 +185,7 @@ export const sealed = {
   },
   schedule: {
     title: "The schedule is sealed",
-    body: "Half the fun is not knowing what's coming. Here's what we can tell you: 36 hours, on-site in Indore, February 2027.",
+    body: "Half the fun is not knowing what's coming. Here's what we can tell you: 36 hours, on-site in Indore, 12–14 February 2027.",
   },
   prizes: {
     title: "The split is a secret",
@@ -238,9 +246,14 @@ export const faqs: Faq[] = [
   { q: "Who can take part?", a: "Students and working professionals. You don't need prior hackathon experience." },
   { q: "How big can a team be?", a: "1 to 5 members. Solo builders are welcome." },
   { q: "Is there a registration fee?", a: "Early bird entry is ₹119 per person." },
+  /* Wording from the organisers, 25 Dec 2026. */
+  {
+    q: "Do I get cashback on the entry fee?",
+    a: "Yes. You get 100% cashback through our sponsor VVDx, to use at VVDx partner outlets. If a shop you like isn't a partner yet, you can request it, even if it's a small one, and the VVDx team will review it. This is cashback, not a refund. VVDx's terms apply.",
+  },
   /* The registration form asks "Do you need financial aid?" (yes/no). What aid covers isn't announced, so promise nothing more. */
   { q: "What if I need financial aid?", a: "Tell us in the registration form. It asks whether you need financial aid." },
-  { q: "Where and when is it?", a: "On-site in Indore. The finale is planned to start on the evening of 12 February 2027 (not final). The venue and reporting time will be announced soon." },
+  { q: "Where and when is it?", a: `On-site in Indore, ${event.dateLabel}. The finale starts on the ${finale.startLabel}. The exact reporting time and venue are to be announced.` },
   { q: "Can I join online?", a: "No. The finale is fully on-site in Indore." },
   {
     q: "Can you help with travel to Indore?",
@@ -257,7 +270,7 @@ export const faqs: Faq[] = [
   { q: "When does registration close?", a: `Registration is open now and closes on ${event.registrationDeadline}.` },
   {
     q: "Is there a selection round?",
-    a: `Yes. Registration closes on ${event.registrationDeadline}. Round 1 is an online PPT screening round, ${rounds[0].when}. The shortlist is announced on ${rounds[1].when} and shortlisted teams confirm ${rounds[2].when.replace(/^By /, "by ")}. The finale is on-site in Indore, planned for ${finale.startLabel} (evening, not final).`,
+    a: `Yes. Registration closes on ${event.registrationDeadline}. Round 1 is an online PPT screening round, ${rounds[0].when}. The shortlist is announced on ${rounds[1].when} and shortlisted teams confirm ${rounds[2].when.replace(/^By /, "by ")}. The finale is on-site in Indore, ${event.dateLabel}, starting on the ${finale.startLabel}.`,
   },
   {
     q: "Why are the problem statements, judges and schedule hidden?",

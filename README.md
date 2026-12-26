@@ -106,11 +106,11 @@ The builder and the city are procedural; no model files are needed. If you
 add a `.glb` to `public/models/`, wire it in `src/city/scene/Figure.tsx`.
 
 **Event content** lives in `src/shared/content/event.ts`. Confirmed: Yugma 1.0,
-on-site in Indore, February 2027, 36 hours; registration open until
+on-site in Indore, 12–14 February 2027 (from the evening of the 12th), 36 hours; registration open until
 15 January 2027, then Round 1 submissions 16 – 22 January, shortlist announced
 24 January and shortlisted teams confirm on 27 January; students and working professionals; teams of 1–5; early bird
 ₹119 per person; AI credits prize pool worth ₹10–15 lakh (final amount TBA).
-Still to come: venue, start time, contact email (currently a placeholder),
+Still to come: venue, exact reporting time, contact email (currently a placeholder),
 social links and a payment link. Problem statements, judges, partners, the
 detailed schedule and the prize split are deliberately **sealed**: every design
 shows a "kept secret because it's too exciting to spoil" treatment (copy in
@@ -132,10 +132,18 @@ platform's serverless function, or point the client elsewhere with
 
 ### Cashfree participant payments
 
-Participant registration creates a Cashfree order on `/api/cashfree`, opens
-Cashfree Web Checkout, verifies the returned order status, and only then saves
-the participant in Google Sheets. Keep the Cashfree secret on the server; never
-use a `VITE_` prefix for it.
+Participant registration creates a Cashfree order on `/api/cashfree`, which also
+writes the participant to Google Sheets as `NOT PAID YET`, and opens Cashfree Web
+Checkout. The row becomes `PAID` when Cashfree reports the payment to
+`/api/cashfree?notify=1` or when the person comes back, whichever is first; both
+ask Cashfree for the order status before believing it. One row per order, so
+someone who tried twice has one unpaid row and one paid row. Keep the Cashfree
+secret on the server; never use a `VITE_` prefix for it.
+
+The sheet runs `scripts/google-sheets-apps-script.gs`. After changing that file,
+paste it into the sheet's Apps Script editor and publish it with Deploy → Manage
+deployments → edit → New version, which keeps the same URL. Tests for the whole
+path: `node --test qa/payment.test.ts`.
 
 Set these variables in Vercel Project Settings → Environment Variables:
 
@@ -144,6 +152,9 @@ CASHFREE_CLIENT_ID=your-app-id
 CASHFREE_CLIENT_SECRET=your-secret-key
 CASHFREE_ENVIRONMENT=production
 CASHFREE_RETURN_URL=https://your-domain.example/?cashfree_order_id={order_id}
+VITE_GOOGLE_SHEETS_ENDPOINT=https://script.google.com/macros/s/your-deployment/exec
+PARTNER_REPORT_PASSWORD=at-least-12-characters
+SHEET_REPORT_KEY=same-value-as-REPORT_KEY-in-the-sheet-script
 ```
 
 This integration is production-only. Use production Cashfree credentials and
@@ -163,6 +174,23 @@ address and contact email (`SKY_USER_AGENT` overrides them). The credit in the
 footer and sky panel must stay. Any moment can be looked at
 with `/?at=2027-01-14T17:20` (Indore time). Details:
 `docs/superpowers/specs/2026-12-24-live-indore-sky-design.md`.
+
+### Community partners
+
+Partners who send people to register are listed in `src/shared/content/communityPartners.js`, and
+only there: add an entry and deploy. `/pydata` opens `/?ref=pydata#register`. A valid `ref` is
+kept in the `yugma_ref` cookie for 30 days (the latest link wins), shown above the form, checked
+again by `/api/cashfree`, and saved as `partner_ref` in the sheet and as a tag on the Cashfree order.
+
+`/partner-report` shows, per partner: total registrations, paid, refunded, net paid and the amount
+due, with dates and CSV files that hold totals only. Sign in with any name and
+`PARTNER_REPORT_PASSWORD`. It reads the order numbers from the sheet and asks Cashfree about each
+one, so the sheet alone can't earn a payout. The counting rules are in `server/partnerReport.js`.
+
+Set up once: paste `scripts/google-sheets-apps-script.gs` into the sheet's script and publish a new
+version; in the script's Project Settings add the Script property `REPORT_KEY`; set the two
+variables above in Vercel and redeploy. The `partner_ref` column adds itself. Tests:
+`node --test qa/partners.test.ts`.
 
 ## Performance notes
 

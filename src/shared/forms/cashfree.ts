@@ -26,11 +26,12 @@ function loadCashfreeSdk() {
   });
 }
 
-export async function createCashfreeOrder(values: { fullName: string; email: string; phone: string }): Promise<CashfreeOrder> {
+/** `partnerRef`: the community partner shown above the form. The server checks it again and ignores what it doesn't know. */
+export async function createCashfreeOrder(values: { fullName: string; email: string; phone: string }, partnerRef?: string): Promise<CashfreeOrder> {
   const response = await fetch("/api/cashfree", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(values),
+    body: JSON.stringify({ ...values, partnerRef }),
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok || !result.orderId || !result.paymentSessionId) throw new Error(result.message || "Could not start Cashfree checkout.");
@@ -47,5 +48,5 @@ export async function getCashfreeOrderStatus(orderId: string) {
   const response = await fetch(`/api/cashfree?order_id=${encodeURIComponent(orderId)}`, { cache: "no-store" });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.message || "Could not verify payment status.");
-  return result as { orderId: string; orderStatus: string; orderAmount: number; orderCurrency: string };
+  return result as { orderId: string; orderStatus: string; orderAmount: number; orderCurrency: string; partnerRef?: string };
 }

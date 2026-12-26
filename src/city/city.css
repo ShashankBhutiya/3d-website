@@ -2218,6 +2218,20 @@ html.lenis body {
   width: 100%;
 }
 
+/* Above the form when a community partner's link brought the visitor. */
+.cy-partner-ref {
+  margin: 0 0 18px;
+  padding-left: 12px;
+  border-left: 2px solid var(--cyan);
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.cy-partner-ref strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .cy-steps {
   display: none;
   flex-wrap: wrap;
@@ -2697,11 +2711,9 @@ html.lenis body {
   .cy-menu a {
     font-size: clamp(24px, 8vw, 32px);
   }
+  /* The partners' plates take this place on narrow screens; the date and the registration countdown are below. */
   .cy-hero__count {
-    top: 82px;
-    left: var(--gx);
-    right: auto;
-    justify-items: start;
+    display: none;
   }
   .cy-hero__partner {
     top: clamp(60px, 10.5svh, 70px);
@@ -2710,9 +2722,6 @@ html.lenis body {
   .cy-hero__partner-label {
     font-size: 9px;
     letter-spacing: 0.08em;
-  }
-  .cy-hero__count strong {
-    font-size: 18px;
   }
   .cy-hero__block {
     right: var(--gx);

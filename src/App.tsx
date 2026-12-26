@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
-import { Link, Navigate, Route, Routes, useLocation } from "react-router";
+import { Link, Navigate, Route, Routes, useLocation, useParams } from "react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { beginLoader, endLoader } from "./shared/loader/gate";
 import { useLoaderPhase, useLoaderRun } from "./shared/loader/useLoader";
 import { spiralFor } from "./shared/loader/shuffle";
 import { SpiralLoader } from "./shared/loader/SpiralLoader";
 import { MOVED_SECTIONS } from "./shared/content/site";
+import { partnerFor } from "./shared/content/communityPartners.js";
+import { rememberPartner } from "./shared/partnerRef";
 
 // Each design version is its own chunk: visiting one never downloads the other's code or CSS.
 const CyberversePage = lazy(() => import("./versions/cyberverse/CyberversePage"));
@@ -40,6 +42,13 @@ function ScrollReset() {
     }, 100);
     return () => window.clearInterval(timer);
   }, [pathname, hash]);
+  return null;
+}
+
+/** ?ref= in the address of any page: remember which community partner sent this visitor. */
+function PartnerMemory() {
+  const { search } = useLocation();
+  useEffect(() => rememberPartner(search), [search]);
   return null;
 }
 
@@ -93,10 +102,17 @@ function NotFound() {
   );
 }
 
+/** /pydata and the other community partners' short links; any other unknown name is the normal 404. */
+function PartnerLink() {
+  const partner = partnerFor(useParams().slug);
+  return partner ? <Navigate to={`/?ref=${partner.slug}#register`} replace /> : <NotFound />;
+}
+
 export default function App() {
   return (
     <>
       <ScrollReset />
+      <PartnerMemory />
       <HomeLoader />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
@@ -115,6 +131,7 @@ export default function App() {
           {["/terms", "/privacy", "/refunds", "/shipping", "/contact"].map((path) => (
             <Route key={path} path={path} element={<PolicyPage />} />
           ))}
+          <Route path="/:slug" element={<PartnerLink />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

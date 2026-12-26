@@ -77,7 +77,7 @@ export function CvHero() {
         )}
         <p className="cv-countdown__foot cv-mono">
           Registration closes {event.registrationDeadline}
-          {!event.timeAnnounced && " · Date and start time TBA"}
+          {!event.timeAnnounced && " · Reporting time TBA"}
         </p>
       </aside>
 

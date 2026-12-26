@@ -18,12 +18,14 @@ import { event } from "./event";
  * Travel-together lines in the privacy policy (collect / use / share, for /travel) approved by the
  * organisers on 29 Nov 2026.
  *
+ * Community-partner lines (collect / share / cookies) added at the organisers' request, 25 Dec 2026.
+ *
  * Inline links use [label](/path) or [label](mailto:…); both the pages and the static HTML render them.
  */
 
 export const policiesApproved = true;
 
-export const policiesUpdated = { label: "29 November 2026", iso: "2026-11-29" };
+export const policiesUpdated = { label: "25 December 2026", iso: "2026-12-25" };
 
 /** Facts only the organisers can supply. */
 export const business = {
@@ -86,7 +88,7 @@ export const terms: Policy = {
       id: "event",
       title: "The event",
       paras: [
-        `${event.name} is a ${event.durationHours}-hour hackathon held ${event.location.format.toLowerCase()} in ${event.location.hub} in ${event.dateLabel}. The venue and start time will be announced on this website.`,
+        `${event.name} is a ${event.durationHours}-hour hackathon held ${event.location.format.toLowerCase()} in ${event.location.hub} on ${event.dateLabel}. The venue and exact reporting time will be announced on this website.`,
       ],
     },
     {
@@ -179,8 +181,9 @@ export const privacy: Policy = {
       id: "collect",
       title: "What we collect",
       items: [
-        "Registration details: what you enter in the registration form, such as your name, email address, phone number, city, college or company, role and team.",
+        "Registration details: what you enter in the registration form, such as your name, email address, phone number, city, college or company, role and team. They are saved when you continue to payment, even if you don't finish paying.",
         `Payment details: the amount, date and transaction reference. Your card, UPI and bank details are handled by ${pay} and never reach us.`,
+        "Which community partner sent you, if you open one of our community partners' links before you register. We save the partner's name with your registration.",
         "Travel-together details: your city and contact details, if you use the [travel-together form](/travel).",
         "Messages you send us, for example by email.",
         "Basic technical data, such as your IP address, browser and device, which our hosting provider records in server logs to keep this site running and secure.",
@@ -192,6 +195,7 @@ export const privacy: Policy = {
       items: [
         "To register you, confirm your payment and process any refund.",
         "To send you event updates, such as the venue, start time and any changes.",
+        "To count how many people registered and paid through each community partner's link, so we can pay the partner.",
         "To help you find a team, if you ask us to.",
         "To introduce you to other participants travelling from your city, if you sign up for it.",
         "To check you in, keep the event safe and handle code of conduct reports.",
@@ -203,8 +207,9 @@ export const privacy: Policy = {
       id: "share",
       title: "Who we share it with",
       items: [
-        `Service providers who help us run the event: Vercel (website hosting), Tally (registration and travel forms), ${business.gateway ? `${business.gateway} (payments)` : "our payment partner"} and our email provider. They may use your information only to provide their service to us.`,
+        `Service providers who help us run the event: Vercel (website hosting), Google (Google Sheets, where registrations are kept), Tally (registration and travel forms), ${business.gateway ? `${business.gateway} (payments)` : "our payment partner"} and our email provider. They may use your information only to provide their service to us.`,
         `Event partners, only if you agree to it, for example by opting in on the registration form.`,
+        "Community partners get totals only: how many people registered, paid or were refunded through their link, and what we owe them. They never get your name, phone number or email address from us.",
         "Other participants from your city who've also signed up to travel together: your name, city and the contact details you gave on that form.",
         "Authorities, when the law requires it.",
       ],
@@ -213,7 +218,7 @@ export const privacy: Policy = {
       id: "cookies",
       title: "Cookies",
       paras: [
-        "This website doesn't use advertising or analytics cookies. The registration form and the payment page may set cookies they need to work. Fonts are loaded from Google Fonts, which receives your IP address.",
+        "This website doesn't use advertising or analytics cookies. If you open a community partner's link, one cookie (yugma_ref) remembers that partner for 30 days, so your registration is counted for them. The latest partner link you open replaces the one before, and you can delete the cookie in your browser at any time. The registration form and the payment page may set cookies they need to work. Fonts are loaded from Google Fonts, which receives your IP address.",
       ],
     },
     {
@@ -320,7 +325,7 @@ export const shipping: Policy = {
     {
       id: "where",
       title: "Where the event takes place",
-      paras: [`${event.location.format} in ${event.location.hub}, in ${event.dateLabel}. The venue will be announced on this website.`],
+      paras: [`${event.location.format} in ${event.location.hub}, on ${event.dateLabel}. The venue will be announced on this website.`],
     },
     {
       id: "goods",
