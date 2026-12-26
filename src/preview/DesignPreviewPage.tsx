@@ -286,7 +286,7 @@ export default function DesignPreviewPage() {
           <li>
             <strong>One content source</strong>
             <span>
-              {event.name} in {event.location.city}, {event.dateLabel}: the {event.prizePool} prize pool, the FAQ, and the same sealed sections until the
+              {event.name} in {event.location.city}, {event.dateLabel}: the {event.prizePool} {event.prizeLabel}, the FAQ, and the same sealed sections until the
               reveal.
             </span>
           </li>

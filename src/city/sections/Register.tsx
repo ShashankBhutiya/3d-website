@@ -6,6 +6,10 @@ import { world } from "../scene/world";
 import { Arrow } from "./Chrome";
 import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 import { createCashfreeOrder, getCashfreeOrderStatus, openCashfreeCheckout } from "../../shared/forms/cashfree";
+import { useLoaderPhase } from "../../shared/loader/useLoader";
+import { goTo } from "../../shared/scroll";
+import { lightMine } from "../live/mine";
+import { PostcardButton } from "./Postcard";
 
 const WHATSAPP = "https://chat.whatsapp.com/GiAjNyNs6VWDyjLoujw4CK";
 const STEPS = ["Profile", "Contact", "Contribution"] as const;
@@ -142,6 +146,31 @@ type TeamMember = { name: string; github: string; linkedin: string };
 type ParticipantValues = { fullName: string; role: string; teamStatus: string; teamName: string; phone: string; whatsapp: string; email: string; city: string; experience: string; heard: string; teamMembers: TeamMember[]; portfolio: string; linkedin: string; travel: string; idea: string; aid: string; terms: boolean };
 const EMPTY_PARTICIPANT: ParticipantValues = { fullName: "", role: "", teamStatus: "", teamName: "", phone: "", whatsapp: "", email: "", city: "", experience: "", heard: "", teamMembers: [], portfolio: "", linkedin: "", travel: "", idea: "", aid: "", terms: false };
 
+/** A registration waiting for its payment: kept in this browser until the sheet has it, for a day at most. */
+type PendingPayment = { orderId: string; values: ParticipantValues; memberCount: number; totalAmount: number; pricePerMember: number; savedAt: number };
+const PENDING_KEY = "yugma_cashfree_pending";
+const PENDING_MS = 24 * 60 * 60 * 1000;
+const RESULT_ID = "registration-result";
+
+function clearPending() {
+  localStorage.removeItem(PENDING_KEY);
+  sessionStorage.removeItem(PENDING_KEY);
+}
+
+// localStorage, because a payment app may bring people back in a new tab. Payments begun before
+// 24 December 2026 are in sessionStorage, without a time.
+function readPending(): PendingPayment | null {
+  try {
+    const pending = JSON.parse(localStorage.getItem(PENDING_KEY) ?? sessionStorage.getItem(PENDING_KEY) ?? "null") as PendingPayment | null;
+    if (pending && Date.now() - (pending.savedAt ?? Date.now()) < PENDING_MS) return pending;
+    clearPending();
+  } catch { /* storage blocked or unreadable: nothing is waiting */ }
+  return null;
+}
+
+/** Orders being checked right now, so a remount never saves the same registration twice. */
+const checking = new Set<string>();
+
 function ParticipantText({ label, name, value, onChange, ...rest }: { label: string; name: keyof ParticipantValues; value: string; onChange: (name: keyof ParticipantValues, value: string) => void } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "name" | "value">) {
   return <div className="cy-field"><label className="cy-field__label" htmlFor={`participant-${name}`}>{label}</label><input id={`participant-${name}`} className="cy-input" value={value} onChange={(e) => onChange(name, e.target.value)} {...rest} /></div>;
 }
@@ -159,28 +188,71 @@ function ParticipantForm() {
   const [paymentPending, setPaymentPending] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [sameWhatsapp, setSameWhatsapp] = useState(true);
-  const panel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
+  // Back from Cashfree: this order's registration, and whether it still has to be checked or saved.
+  const [returned] = useState<PendingPayment | null>(() => {
     const params = new URLSearchParams(window.location.search);
     const orderId = params.get("cashfree_order_id") || params.get("order_id");
-    if (!orderId) return;
-    const pendingRaw = sessionStorage.getItem("yugma_cashfree_pending");
-    if (!pendingRaw) return;
-    let pending: { orderId: string; values: ParticipantValues; memberCount: number; totalAmount: number; pricePerMember: number };
-    try { pending = JSON.parse(pendingRaw); } catch { sessionStorage.removeItem("yugma_cashfree_pending"); return; }
-    if (pending.orderId !== orderId) return;
+    const pending = readPending();
+    return orderId && pending?.orderId === orderId ? pending : null;
+  });
+  const [unsettled, setUnsettled] = useState(false);
+  const loading = useLoaderPhase() === "loading";
+
+  const finish = async (pending: PendingPayment) => {
+    if (checking.has(pending.orderId)) return;
+    checking.add(pending.orderId);
     setPaymentPending(true);
-    getCashfreeOrderStatus(orderId).then(async (status) => {
-      if (status.orderStatus !== "PAID") throw new Error("Payment was not completed. You can try again.");
+    setSubmitError("");
+    setUnsettled(true);
+    let paid = false;
+    try {
+      const status = await getCashfreeOrderStatus(pending.orderId);
+      if (status.orderStatus !== "PAID") {
+        setUnsettled(false);
+        throw new Error("Payment was not completed. Your answers are still here, so you can try again.");
+      }
       if (status.orderCurrency !== "INR" || status.orderAmount !== pending.totalAmount) throw new Error("The paid amount could not be verified. Please contact Team Yugma.");
-      await submitToGoogleSheet("Participant", { ...pending.values, cashfreeOrderId: orderId, paymentStatus: "PAID", paymentAmount: pending.totalAmount, pricePerMember: pending.pricePerMember, paidMemberCount: pending.memberCount });
-      sessionStorage.removeItem("yugma_cashfree_pending");
+      paid = true;
+      await submitToGoogleSheet("Participant", { ...pending.values, cashfreeOrderId: pending.orderId, paymentStatus: "PAID", paymentAmount: pending.totalAmount, pricePerMember: pending.pricePerMember, paidMemberCount: pending.memberCount });
+      clearPending();
       window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.hash}`);
-      setValues(pending.values);
+      setUnsettled(false);
       setSubmitted(true);
-    }).catch((error) => setSubmitError(error instanceof Error ? error.message : "Could not verify your payment.")).finally(() => setPaymentPending(false));
+    } catch (error) {
+      setSubmitError(paid
+        ? `Your payment went through, but your details are not saved yet. Please don't pay again: try saving once more, or contact Team Yugma with order ${pending.orderId}.`
+        : error instanceof Error ? error.message : "Could not verify your payment.");
+    } finally {
+      checking.delete(pending.orderId);
+      setPaymentPending(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!returned) return;
+    setValues(returned.values);
+    setStep(PARTICIPANT_STEPS.length - 1);
+    void finish(returned);
+  }, [returned]);
+  // The page opens at the top: take people who have just paid to their result.
+  useEffect(() => {
+    if (returned && !loading) goTo(RESULT_ID);
+  }, [returned, loading]);
+  // Browser "back" from the payment page can bring this page back as it was, still "submitting".
+  useEffect(() => {
+    const onShow = (event: PageTransitionEvent) => { if (event.persisted) setIsSubmitting(false); };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
   }, []);
+  // In: their window is lit from now on, and the city says so with fireworks.
+  useEffect(() => {
+    if (!submitted) return;
+    lightMine();
+    if (prefersReducedMotion()) return;
+    world.cheer++;
+    if (world.cascade < 1) gsap.to(world, { cascade: 1, duration: 4.2, ease: "power1.out" });
+  }, [submitted]);
   const update = (name: keyof ParticipantValues, value: string | boolean) => { setValues((current) => { const next = { ...current, [name]: value } as ParticipantValues; if (name === "phone" && sameWhatsapp) next.whatsapp = String(value); return next; }); setErrors((current) => current.filter((item) => item !== name)); };
   const setTeamStatus = (status: string) => { setValues((current) => ({ ...current, teamStatus: status, teamName: status === "I have a team" ? current.teamName : "", teamMembers: status === "I have a team" && current.teamMembers.length === 0 ? [{ name: "", github: "", linkedin: "" }] : status === "I have a team" ? current.teamMembers : [] })); setErrors((current) => current.filter((item) => item !== "teamStatus")); };
   const updateMember = (index: number, key: keyof TeamMember, value: string) => setValues((current) => ({ ...current, teamMembers: current.teamMembers.map((member, memberIndex) => memberIndex === index ? { ...member, [key]: value } : member) }));
@@ -195,8 +267,10 @@ function ParticipantForm() {
     setErrors(missing);
     return missing.length === 0;
   };
-  const next = async () => { if (isSubmitting || !validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); setIsSubmitting(true); try { const order = await createCashfreeOrder(values); sessionStorage.setItem("yugma_cashfree_pending", JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember })); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { sessionStorage.removeItem("yugma_cashfree_pending"); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); setIsSubmitting(false); } } };
+  const next = async () => { if (isSubmitting || paymentPending) return; if (unsettled && returned) return finish(returned); if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); setIsSubmitting(true); try { const order = await createCashfreeOrder(values); localStorage.setItem(PENDING_KEY, JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember, savedAt: Date.now() } satisfies PendingPayment)); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { clearPending(); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); setIsSubmitting(false); } } };
   const hasError = (name: string) => errors.includes(name);
+  const members = values.teamStatus === "I have a team" ? values.teamMembers.length + 1 : 1;
+  const total = 119 * members;
 
   return <section id="register" className="cy-section cy-register cy-participant" data-dim="0" aria-labelledby="cy-participant-title">
     <div className="cy-wrap cy-register__grid">
@@ -206,11 +280,12 @@ function ParticipantForm() {
         <p className="cy-lead" data-reveal="l">Every participant fills this form individually. Early bird entry is ₹119 per person. Bring a team, find one, or go solo.</p>
         <p className="cy-register__fine" data-reveal="l">Need travel support? Visit the <Link to="/travel">travel page</Link>. Questions? Contact Team Yugma.</p>
       </div>
-      <div className="cy-panel cy-form-panel" ref={panel} data-reveal="r">
+      <div id={RESULT_ID} className="cy-panel cy-form-panel" data-reveal="r">
         {submitted ? <div className="cy-done" role="status" aria-live="polite">
           <p className="cy-label cy-plate cy-plate--warm">Application received</p>
           <h3 className="cy-done__title">The city is yours.</h3>
           <p className="cy-tally__body">We received your participant registration. The team will review it and contact you with the next steps.</p>
+          <p className="cy-tally__body">One more orange window is lit in the skyline: yours. <PostcardButton registered className="cy-link">Get your postcard</PostcardButton></p>
           <p className="cy-tally__body">For updates, join the <a href="https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c" target="_blank" rel="noopener noreferrer">WhatsApp group</a>.</p>
         </div> : <form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
           <div className="cy-steps" aria-label="Participant registration progress">{PARTICIPANT_STEPS.map((title, index) => <span key={title} className={index === step ? "is-current" : index < step ? "is-done" : undefined}>{String(index + 1).padStart(2, "0")} {title}</span>)}</div>
@@ -242,9 +317,9 @@ function ParticipantForm() {
               <div className="cy-field cy-field--full cy-payment-summary">
                 <p className="cy-field__label">Payment summary</p>
                 <div className="cy-payment-summary__rows">
-                  <span>Registered members</span><strong>{values.teamStatus === "I have a team" ? values.teamMembers.length + 1 : 1}</strong>
+                  <span>Registered members</span><strong>{members}</strong>
                   <span>Price per member</span><strong>₹119</strong>
-                  <span className="cy-payment-summary__total-label">Total payable</span><strong className="cy-payment-summary__total">₹{119 * (values.teamStatus === "I have a team" ? values.teamMembers.length + 1 : 1)}</strong>
+                  <span className="cy-payment-summary__total-label">Total payable</span><strong className="cy-payment-summary__total">₹{total}</strong>
                 </div>
                 <p className="cy-field__hint">One combined Cashfree payment is collected for the whole team. Every member is charged equally at ₹119 per person.</p>
               </div>
@@ -253,7 +328,7 @@ function ParticipantForm() {
           </div>
           {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
           {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
-          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" disabled={isSubmitting || paymentPending} onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={isSubmitting || paymentPending}>{isSubmitting ? "Submitting…" : paymentPending ? "Checking payment" : step < PARTICIPANT_STEPS.length - 1 ? "Continue" : "Pay ₹119 & submit"}<Arrow /></button></div>
+          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" disabled={isSubmitting || paymentPending || unsettled} onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={isSubmitting || paymentPending}>{isSubmitting ? "Submitting…" : paymentPending ? "Checking payment" : unsettled ? "Try again" : step < PARTICIPANT_STEPS.length - 1 ? "Continue" : `Pay ₹${total} & submit`}<Arrow /></button></div>
         </form>}
       </div>
     </div>

@@ -72,8 +72,10 @@ export const event = {
     venue: "Venue to be announced",
     format: "On-site",
   },
-  prizePool: "₹50K – ₹1L",
-  prizePoolLong: "₹50,000 – ₹1,00,000",
+  /** The pool is AI credits, not cash (from the organisers, 23 Dec 2026). */
+  prizeLabel: "AI credits prize pool",
+  prizePool: "₹10–15L",
+  prizePoolLong: "₹10–15 lakh in AI credits",
   prizeNote: "Final amount to be announced",
   fee: { label: "Early bird", amount: "₹119", per: "per person" },
   eligibility: "Students and working professionals",
@@ -108,7 +110,7 @@ export const stats: { value: number; prefix?: string; suffix?: string; display?:
   { value: 36, suffix: "h", label: "Non-stop build time" },
   { value: 5, prefix: "1–", label: "Builders per team" },
   { value: 119, prefix: "₹", label: "Early bird, per person" },
-  { value: 1, prefix: "₹50K–", suffix: "L", display: "₹50K–1L", label: "Prize pool" },
+  { value: 15, prefix: "₹10–", suffix: "L", display: "₹10–15L", label: "AI credits prize pool" },
 ];
 
 /** Problem statements are not decided yet: every design shows the sealed panel instead. */
@@ -179,7 +181,7 @@ export const sealed = {
   },
   prizes: {
     title: "The split is a secret",
-    body: "How the prize pool is divided stays secret for now. The final amount will be announced.",
+    body: "How the AI credits are divided stays secret for now. The final amount will be announced.",
   },
 };
 
@@ -250,7 +252,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How can my company sponsor Yugma?",
-    a: "Write to core@yugmahack.xyz or use the Sponsor section on this page. You can back the prizes, set a challenge, send mentors, give tools and credits, or fuel the 36 hours with food and swag.",
+    a: "Write to core@yugmahack.xyz or use the form at yugmahack.xyz/sponsor. You can back the prizes, set a challenge, send mentors, give tools and credits, or fuel the 36 hours with food and swag.",
   },
   { q: "When does registration close?", a: `Registration is open now and closes on ${event.registrationDeadline}.` },
   {

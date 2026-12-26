@@ -25,8 +25,8 @@ export const REASONS: Reason[] = [
   },
   {
     figure: event.prizePool.replace(/\s/g, ""),
-    title: "In prizes",
-    body: `A ${event.prizePoolLong} prize pool. ${event.prizeNote}; how it's split stays a secret for now.`,
+    title: "In AI credits",
+    body: `A prize pool worth ${event.prizePoolLong}. ${event.prizeNote}; how it's split stays a secret for now.`,
   },
   {
     figure: event.fee.amount,

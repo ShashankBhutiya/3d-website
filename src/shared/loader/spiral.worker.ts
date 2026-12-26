@@ -1,13 +1,15 @@
 // Draws the loader's spiral off the main thread, so it stays smooth while the 3D city compiles.
-import { SpiralRenderer, type SpiralEvent } from "./spiral";
+import type { SpiralId } from "./shuffle";
+import type { LoaderSpiral, SpiralEvent } from "./spirals/canvas";
+import { createSpiral } from "./spirals/create";
 
 export type SpiralSize = { w: number; h: number; dpr: number };
 export type SpiralWorkerIn =
-  | ({ type: "init"; canvas: OffscreenCanvas; startEpoch: number; reduced: boolean } & SpiralSize)
+  | ({ type: "init"; spiral: SpiralId; canvas: OffscreenCanvas; startEpoch: number; reduced: boolean } & SpiralSize)
   | ({ type: "resize" } & SpiralSize)
   | { type: "finish" };
 
-let renderer: SpiralRenderer | null = null;
+let renderer: LoaderSpiral | null = null;
 let startEpoch = 0;
 const now = () => performance.timeOrigin + performance.now();
 const nextFrame: (cb: () => void) => void =
@@ -24,7 +26,7 @@ self.onmessage = (e: MessageEvent<SpiralWorkerIn>) => {
     const ctx = msg.canvas.getContext("2d");
     if (!ctx) return;
     startEpoch = msg.startEpoch;
-    renderer = new SpiralRenderer(ctx, {
+    renderer = createSpiral(msg.spiral, ctx, {
       reduced: msg.reduced,
       onEvent: (ev: SpiralEvent) => self.postMessage(ev),
     });

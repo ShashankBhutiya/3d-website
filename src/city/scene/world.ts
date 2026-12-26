@@ -13,6 +13,10 @@ export const world = {
   ignition: 0,
   /** Registration success: the city lights up in a wave, 0 → 1. */
   cascade: 0,
+  /** Goes up by one for a few seconds of fireworks (Flyers.tsx). */
+  cheer: 0,
+  /** Holds the flight at one of its keys while a postcard is taken (Shutter.tsx); −1 lets go. */
+  hold: -1,
   /** Current timeline milestone lit on the spire (floors), 0..n. */
   milestone: 0,
 };
@@ -22,6 +26,7 @@ export function resetWorld() {
   world.district = -1;
   world.ignition = 0;
   world.milestone = 0;
+  world.hold = -1;
   // cascade persists for the session on purpose: once you've registered, your city stays lit.
 }
 
@@ -60,9 +65,12 @@ export const HOME = {
   size: 34,
   /** Where the builder stands at the roof edge, facing the city (−z). */
   standAt: new THREE.Vector3(2, 64, 6.4),
-  /** The pod's parking spot on the roof. */
-  podAt: new THREE.Vector3(9, 64.9, 9),
+  /** Where the flying auto waits, just past the open gate. */
+  podAt: new THREE.Vector3(5.55, 64, -0.12),
 };
+
+/** The terrace itself: its open front edge looks at the city. */
+export const ROOF = { x0: -17, x1: 17, z0: 1.5, z1: 39, /** gap in the railing where the ride waits */ gate: [5.0, 6.6] as const };
 
 export const SPIRE = {
   center: new THREE.Vector3(0, 0, -1150),
@@ -119,8 +127,56 @@ export const DISTRICTS = [0, 1, 2, 3, 4, 5].map((i) => {
   return new THREE.Vector3(SPIRE.center.x + Math.cos(a) * r, 0, SPIRE.center.z + Math.sin(a) * r);
 });
 
-/** Billboard avenue the pod flies down in "Why". */
-export const AVENUE = { x: 320, z0: -40, z1: -560, y: 150 };
+/** Kept free of towers when the skyline is drawn. */
+/** Low lamps along the sky-bridge's walkways: how far apart, and how far from the middle line. */
+export const POST_GAP = 8;
+export const POST_Z = 6.9;
+
+export const AVENUE = { x: 320, z0: -40, z1: -560 };
+
+/** The boulevard flown down in "Why": houses stand back from it, and four of them carry a big screen. */
+export const BOULEVARD = {
+  x: 320,
+  /** Half the gap between the house fronts. */
+  half: 24,
+  z0: -229,
+  z1: -780,
+  /** The flight: height, first and last camera position. */
+  y: 42,
+  from: -240,
+  to: -520,
+  /** Side of the street and front wall of each screen's building, in flight order. */
+  hosts: [
+    { side: -1, z: -415, h: 118 },
+    { side: 1, z: -495, h: 142 },
+    { side: -1, z: -575, h: 164 },
+    { side: 1, z: -655, h: 190 },
+  ],
+  /** Screens bend around the street corner: metres along the front, along the side, height, lower edge. */
+  screen: { front: 42, side: 18, h: 28, y: 33 },
+};
+
+/** Rajwada stands at the back of its square, in line with the rooftop and the parked auto. */
+export const PALACE = {
+  /** Middle of its front. */
+  x: 40,
+  square: { x0: 11, x1: 69, z0: -331, z1: -469 },
+  /** Its front, facing the rooftop. */
+  front: { x0: 12, x1: 68, z: -428 },
+  /** Where the flight to the boulevard passes it. */
+  flyBy: new THREE.Vector3(86, 25, -303),
+};
+
+/** The partners' screens stand on three roofs in a row; behind them the event's own name and the spire. */
+export const PARTNER_VIEW = {
+  eye: new THREE.Vector3(-900, 200, -100),
+  target: new THREE.Vector3(-631.7, 110, -382.8),
+  plots: [
+    { x: -640, z: -360, roof: 139, w: 60 },
+    { x: -640, z: -280, roof: 137, w: 56 },
+    { x: -640, z: -200, roof: 143, w: 52 },
+  ],
+};
 
 /** Street grid: tower blocks are centred on (80i+40, 80j+40); streets run along multiples of 80. */
 export const GRID = { step: 80, block: 58 };

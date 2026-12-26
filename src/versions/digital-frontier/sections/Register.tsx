@@ -127,7 +127,7 @@ export function DfRegister() {
               builders per team
             </li>
             <li>
-              <strong>{event.prizePool}</strong> prize pool
+              <strong>{event.prizePool}</strong> {event.prizeLabel}
             </li>
           </ul>
         </div>

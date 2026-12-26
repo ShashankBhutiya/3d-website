@@ -18,7 +18,8 @@ export const site = {
   /** Shorter line for social cards, where the title already carries the facts. */
   socialTitle: `${event.name} · ${kind} in ${event.location.city}`,
   socialDescription: `${event.tagline} On-site in ${event.location.city}, ${event.dateLabel}. Teams of ${event.team.min}–${event.team.max}, ${event.fee.amount} ${event.fee.label.toLowerCase()}.`,
-  ogImage: { path: "/og.jpg", width: 1200, height: 630, alt: `${event.name}: a lone builder on a rooftop facing a neon city, ${kind} in ${event.location.city}` },
+  /** The picture shows dateLabel, format and city: retake it when they change, and raise v so apps that show links fetch the new one. */
+  ogImage: { path: "/og.jpg?v=2", width: 1200, height: 630, alt: `${event.name}: a lone builder on a rooftop facing a neon city, ${kind} in ${event.location.city}` },
   logo: { path: "/icon-512.png", width: 512, height: 512 },
   locale: "en_IN",
 } as const;
@@ -50,6 +51,31 @@ export const joinPage = {
   title: `Volunteer or join the core team · ${event.name}`,
   description: `Help run ${event.name}, the ${kind} in ${event.location.city}. Join the core team (paid stipend, a serious time commitment) or volunteer at the event (certificate). Teams, timeline and how to apply.`,
 } as const;
+
+export const criteriaPage = {
+  path: "/criteria",
+  file: "criteria.html",
+  title: `Selection & winning criteria · ${event.name}`,
+  description: `How teams are selected and how winners are judged at ${event.name}, the ${kind} in ${event.location.city}: the online PPT round, the shortlist, the final round and the weight of each criterion.`,
+  updated: { iso: "2026-12-23", label: "23 December 2026" },
+} as const;
+
+export const sponsorPage = {
+  path: "/sponsor",
+  file: "sponsor.html",
+  title: `Sponsor ${event.name}`,
+  description: `Sponsor ${event.name}, the ${kind} in ${event.location.city}: back the prizes, set a challenge, send mentors, give tools and credits, or fuel the ${event.durationHours} hours.`,
+  updated: { iso: "2026-12-23", label: "23 December 2026" },
+} as const;
+
+/** Home sections that became pages: old links like /#sponsor still land in the right place. */
+export const MOVED_SECTIONS: Record<string, string> = {
+  "#evaluation": criteriaPage.path,
+  "#schedule": `${criteriaPage.path}#schedule`,
+  "#sponsor": sponsorPage.path,
+  "#join": joinPage.path,
+  "#organizers": `${joinPage.path}#organizers`,
+};
 
 /** Earlier design explorations: kept online, kept out of search results. */
 export const NOINDEX_ROUTES = ["/meridian", "/cyberverse", "/digital-frontier", "/design-preview"] as const;

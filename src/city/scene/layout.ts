@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { seeded } from "../../shared/three/random";
+import { shapePlots, wallBehind, type Screen } from "./plots";
 import { AVENUE, CAMERA_CLEAR, DISTRICTS, GRID, HERO_EYE, HOME, SPIRE, TITLE } from "./world";
 
 export interface Tower {
@@ -11,6 +12,10 @@ export interface Tower {
   rot: number;
   district: number;
   seed: number;
+  /** 0 glass office, 1 office bands, 2 flats with balconies, 3 plain windows, 4 lit media tower. */
+  style: number;
+  /** Light strips: above 0.45 along the roofline, above 0.78 on the corners too. */
+  led: number;
 }
 
 export interface SignSlot {
@@ -26,13 +31,89 @@ export interface CityLayout {
   towers: Tower[];
   signs: SignSlot[];
   beacons: THREE.Vector3[];
-  /** Content billboards along the avenue (facts), in flight order. */
-  avenue: { position: THREE.Vector3; rotY: number }[];
-  /** Rooftop signs for partner names. */
-  partnerSlots: { position: THREE.Vector3; rotY: number }[];
+  /** The big screens: facts along the boulevard, partners on their roofs. */
+  screens: Screen[];
+  /** The collaboration partners' logos, each on its own building. */
+  partnerRoofs: RoofSign[];
+}
+
+/** A collaboration partner's logo on a roof (drawn by PartnerRoofs.tsx). */
+export interface RoofSign {
+  id: "skillful" | "osen";
+  /** Middle of the board. */
+  position: THREE.Vector3;
+  rotY: number;
+  /** Deck the posts stand on. */
+  roofY: number;
+  tone: THREE.Color;
+}
+
+/** The board of a roof sign (m). */
+export const ROOF_BOARD = { w: 70, h: 26.5 };
+
+/**
+ * Skillful and OSEN stand left and right of the name in the opening shot, equally far from the
+ * hero eye, so both logos show at the same size. The boards turn in towards the name, which also
+ * keeps their ends out of the flying lanes beside the plots.
+ */
+const PARTNER_HOSTS: { id: RoofSign["id"]; x: number; y: number; rotY: number; tone: string; tower: Tower }[] = [
+  { id: "skillful", x: -293.5, y: 138, rotY: 0.91, tone: "#9a4dff", tower: { x: -282, z: -360, w: 58, d: 58, h: 116, rot: 0, district: -1, seed: 0.37, style: 0, led: 0 } },
+  { id: "osen", x: 116.6, y: 146, rotY: -0.47, tone: "#2cc4f2", tower: { x: 120, z: -440, w: 58, d: 54, h: 126, rot: 0, district: -1, seed: 0.62, style: 1, led: 0 } },
+];
+
+/** Low buildings are flats and plain blocks; height and downtown bring glass and light strips. */
+function dress(h: number, downtown: number, seed: number) {
+  const a = (seed * 61.7) % 1;
+  const b = (seed * 173.3) % 1;
+  const c = (seed * 397.1) % 1;
+  let style: number;
+  if (h < 52) style = a < 0.52 ? 2 : a < 0.86 ? 3 : 1;
+  else if (h < 130) style = a < 0.3 ? 2 : a < 0.5 ? 3 : a < 0.8 ? 1 : 0;
+  else style = a < 0.4 ? 0 : a < 0.66 ? 1 : a < 0.8 ? 4 : a < 0.9 ? 2 : 3;
+  if (downtown < 420 && style === 3) style = 0;
+  const led = style === 4 ? 0.9 : h < 40 ? b * 0.56 : b * (0.6 + 0.3 * c);
+  return { style, led };
 }
 
 const dist2 = (x: number, z: number, p: { x: number; z: number }) => Math.hypot(x - p.x, z - p.z);
+
+const bearing = (p: { x: number; z: number }) => Math.atan2(p.x - HERO_EYE.x, HERO_EYE.z - p.z);
+
+/** Gives each partner its building: whatever stood on the plot goes, and whatever would hide the board from the hero eye is cut down. */
+function addPartnerRoofs(towers: Tower[]) {
+  /** Towers that change, and how tall they may stay. */
+  const cut = new Map<Tower, number>();
+  for (const { tower: host } of PARTNER_HOSTS) {
+    const far = dist2(host.x, host.z, HERO_EYE);
+    const half = Math.atan((ROOF_BOARD.w / 2 + 5) / far);
+    // The host's top storeys must show too, or the board seems to float.
+    const rise = (host.h - 15 - HERO_EYE.y) / far;
+    for (const t of towers) {
+      if (Math.abs(t.x - host.x) < GRID.step / 2 && Math.abs(t.z - host.z) < GRID.step / 2) {
+        cut.set(t, 0);
+        continue;
+      }
+      const r = Math.hypot(t.w, t.d) / 2;
+      const d = dist2(t.x, t.z, HERO_EYE);
+      if (d > far || Math.abs(bearing(t) - bearing(host)) > half + Math.asin(Math.min(1, r / d))) continue;
+      const max = HERO_EYE.y + rise * (d - r);
+      if (t.h > max) cut.set(t, Math.min(max, cut.get(t) ?? max));
+    }
+  }
+  // A slimmer upper tier has nothing to stand on above a cut: it goes.
+  for (const t of cut.keys()) if (towers.some((o) => o.x === t.x && o.z === t.z && o.w > t.w)) cut.set(t, 0);
+
+  const kept = towers.flatMap((t) => {
+    const h = cut.get(t);
+    return h === undefined ? [t] : h ? [{ ...t, h }] : [];
+  });
+  return {
+    towers: [...kept, ...PARTNER_HOSTS.map((p) => p.tower)],
+    /** Nothing may hang where a wall no longer is. */
+    stands: (p: THREE.Vector3, top: number) => ![...cut].some(([t, h]) => Math.abs(p.x - t.x) < t.w / 2 + 1 && Math.abs(p.z - t.z) < t.d / 2 + 1 && top > h),
+    roofs: PARTNER_HOSTS.map(({ id, x, y, rotY, tone, tower }): RoofSign => ({ id, position: new THREE.Vector3(x, y, tower.z), rotY, roofY: tower.h, tone: new THREE.Color(tone) })),
+  };
+}
 
 /** Deterministic procedural city. `density` (0–1) trims the outer rings on lighter devices. */
 export function buildCity(density: number): CityLayout {
@@ -96,13 +177,15 @@ export function buildCity(density: number): CityLayout {
           }
         });
         const rot = rnd() < 0.12 ? (rnd() - 0.5) * 0.5 : 0;
-        towers.push({ x, z, w, d, h, rot, district, seed: rnd() });
+        const seed0 = rnd();
+        const look = dress(h, dd, seed0);
+        towers.push({ x, z, w, d, h, rot, district, seed: seed0, ...look });
         // Setbacks: some tall towers step back into a slimmer upper tier.
         if (h > 110 && rnd() < 0.42) {
           const k = 0.5 + rnd() * 0.2;
           const h2 = Math.min(h + 18 + rnd() * h * 0.35, maxH);
           const seed = rnd();
-          if (h2 > h + 8) towers.push({ x, z, w: w * k, d: d * k, h: h2, rot, district, seed });
+          if (h2 > h + 8) towers.push({ x, z, w: w * k, d: d * k, h: h2, rot, district, seed, style: look.style, led: look.led });
         }
       }
     }
@@ -110,7 +193,11 @@ export function buildCity(density: number): CityLayout {
 
   // Front-to-back from the vantage points (home roof, then downtown) so early depth
   // testing rejects hidden fragments — the single biggest win for a dense skyline.
-  towers.sort((a, b) => dist2(a.x, a.z, HOME.center) - dist2(b.x, b.z, HOME.center));
+  const nearFirst = (list: Tower[]) => {
+    const far = new Map(list.map((t) => [t, dist2(t.x, t.z, HOME.center)]));
+    return list.sort((a, b) => far.get(a)! - far.get(b)!);
+  };
+  nearFirst(towers);
 
   // Animated signage on facades (instanced later).
   const signs: SignSlot[] = [];
@@ -132,24 +219,14 @@ export function buildCity(density: number): CityLayout {
   // Aviation beacons on the tall towers.
   const beacons = towers.filter((t) => t.h > 210).map((t) => new THREE.Vector3(t.x, t.h + 3, t.z));
 
-  // Fact billboards along the avenue, alternating sides, facing the street.
-  const avenue = [-150, -270, -390, -510].map((z, i) => {
-    const side = i % 2 === 0 ? -1 : 1;
-    return { position: new THREE.Vector3(AVENUE.x + side * 30, AVENUE.y + 18 + (i % 2) * 10, z), rotY: side < 0 ? Math.PI / 2 : -Math.PI / 2 };
-  });
-
-  // Partner signs: rooftop frames on tall towers in front of downtown, facing the skyline camera.
-  const cam = new THREE.Vector2(-575, -328);
-  const band = towers
-    .filter((t) => t.h > 185 && t.h < 420 && t.z < -480 && t.z > -1060 && t.x > -620 && t.x < 520 && !(t.x > TITLE.corridor.x0 && t.x < TITLE.corridor.x1 && t.z > -700))
-    .sort((a, b) => a.seed - b.seed);
-  const partnerSlots: CityLayout["partnerSlots"] = [];
-  for (const t of band) {
-    if (partnerSlots.length >= 12) break;
-    if (partnerSlots.some((p) => Math.hypot(p.position.x - t.x, p.position.z - t.z) < 150)) continue;
-    const rotY = Math.atan2(cam.x - t.x, cam.y - t.z);
-    partnerSlots.push({ position: new THREE.Vector3(t.x, t.h + 30, t.z), rotY });
-  }
-
-  return { towers, signs, beacons, avenue, partnerSlots };
+  // Last, so that the random draws above (and with them the rest of the skyline) stay as they are.
+  const partner = addPartnerRoofs(towers);
+  const { towers: built, screens } = shapePlots(partner.towers);
+  return {
+    towers: nearFirst(built),
+    signs: signs.filter((s) => partner.stands(s.position, s.position.y + s.h / 2) && wallBehind(built, s.position, s.rotY, s.position.y + s.h / 2)),
+    beacons: beacons.filter((b) => partner.stands(b, b.y) && built.some((t) => t.x === b.x && t.z === b.z && Math.abs(t.h + 3 - b.y) < 1)),
+    screens,
+    partnerRoofs: partner.roofs,
+  };
 }

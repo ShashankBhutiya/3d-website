@@ -81,3 +81,16 @@ test("keep watching during a normal load continues the same spiral", async () =>
   g.watchSpiral();
   assert.equal(g.loaderRun(), run);
 });
+
+test("coming back to the home page starts a new run; a remount before the reveal does not", async () => {
+  const g = await import("../src/shared/loader/gate.ts");
+  g.beginLoader(60000);
+  const run = g.loaderRun();
+  g.endLoader(); // React's development double-mount: unmounted and remounted at once
+  g.beginLoader(60001);
+  assert.equal(g.loaderRun(), run);
+  g.revealLoader();
+  g.endLoader(); // the visitor goes to another page…
+  g.beginLoader(70000); // …and returns
+  assert.equal(g.loaderRun(), run + 1);
+});

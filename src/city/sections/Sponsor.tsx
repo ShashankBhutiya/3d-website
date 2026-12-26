@@ -4,7 +4,7 @@ import { sponsorPitch } from "../../shared/content/derived";
 import { Arrow } from "./Chrome";
 import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 
-/* 8b · Sponsor — right after the partner billboards: the empty skyline is the pitch. */
+/* The /sponsor page: the pitch beside the enquiry form. */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // same rule as registration
 const OTHER = { id: "other", title: "Something else" };
@@ -88,15 +88,15 @@ export function Sponsor() {
           <p className="cy-label cy-plate" data-reveal="l">
             {sponsorship.kicker}
           </p>
-          <h2 id="cy-sponsor-title" className="cy-h2" data-chars>
+          <h1 id="cy-sponsor-title" className="cy-h2">
             {sponsorship.title}
-          </h2>
+          </h1>
           <p className="cy-lead" data-reveal="l">
             {sponsorPitch} {sponsorship.promise}
           </p>
-          <h3 className="cy-label cy-ways__label" data-reveal="l">
+          <h2 className="cy-label cy-ways__label" data-reveal="l">
             Ways to back it
-          </h3>
+          </h2>
           <ol className="cy-ways">
             {sponsorship.ways.map((w, i) => (
               <li key={w.id} className="cy-way" data-reveal="l">
@@ -122,7 +122,7 @@ export function Sponsor() {
           ) : (
             <form className="cy-form" noValidate onSubmit={submit} ref={form}>
               <p className="cy-label cy-sponsor__kicker">Start a conversation</p>
-              <h3 className="cy-form__heading">Become a sponsor</h3>
+              <h2 className="cy-form__heading">Become a sponsor</h2>
               <div className="cy-form__grid">
                 {text("name", "Your name", { autoComplete: "name", placeholder: "Ada Lovelace" })}
                 {text("email", "Work email", { type: "email", inputMode: "email", autoComplete: "email", placeholder: "you@company.com" })}

@@ -208,7 +208,7 @@ export function CvPrizes() {
         <SectionHead id="cv-prizes-title" label="Prize pool" title="Rewards unlocked" />
         <div className="cv-prizes">
           <article className="cv-prize cv-prize--grand cv-frame" data-cv-reveal>
-            <p className="cv-label">Prize pool</p>
+            <p className="cv-label">{event.prizeLabel}</p>
             <p className="cv-prize__amount">{event.prizePool}</p>
             <p className="cv-prize__note">
               {event.prizePoolLong}. {event.prizeNote}.

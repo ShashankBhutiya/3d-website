@@ -89,7 +89,7 @@ export const crew = {
     { label: "Where", core: "Remote, then on-site in Indore", volunteer: "On-site in Indore" },
   ],
   steps: [
-    { title: "Apply", body: "Fill in the short Google Form: who you are, which path and which teams interest you." },
+    { title: "Apply", body: "Fill in the short form: who you are, which path and which teams interest you." },
     { title: "Talk", body: "Core committee applicants get a short call. Volunteers get a confirmation." },
     { title: "Start", body: "The committee starts right away. Volunteers join a briefing before the event." },
   ],

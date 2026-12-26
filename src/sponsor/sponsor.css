@@ -1,0 +1,13 @@
+.cy-sponsor-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.cy-sponsor-page .cy-rules-hero__sky {
+  bottom: auto;
+  height: 100vh;
+}
+
+.cy-sponsor-page .cy-sponsor {
+  padding-bottom: 0;
+}

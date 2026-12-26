@@ -1,119 +1,12 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { glslHash, seeded } from "../../shared/three/random";
+import { seeded } from "../../shared/three/random";
 import { FOG_GLSL, fogUniforms } from "./Towers";
+import { city } from "./light";
 import { C, GRID, SPIRE, world } from "./world";
 
 const disposeAll = (...x: { dispose: () => void }[]) => x.forEach((i) => i.dispose());
-
-/* Sky: deep indigo, violet haze at the horizon, a huge pale moon behind downtown, faint stars. */
-export function Sky() {
-  const mat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        side: THREE.BackSide,
-        depthWrite: false,
-        uniforms: {
-          uTop: { value: C.night },
-          uMid: { value: C.indigo },
-          uHorizon: { value: C.hazeLow },
-          uMagenta: { value: C.magenta },
-          uMoon: { value: C.moon },
-          uMoonDir: { value: new THREE.Vector3(-0.16, 0.17, -1).normalize() },
-          uCascade: { value: 0 },
-          uCyan: { value: C.cyan },
-        },
-        vertexShader: /* glsl */ `
-          varying vec3 vDir;
-          void main() { vDir = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }
-        `,
-        fragmentShader: /* glsl */ `
-          uniform vec3 uTop; uniform vec3 uMid; uniform vec3 uHorizon; uniform vec3 uMagenta; uniform vec3 uMoon; uniform vec3 uMoonDir;
-          uniform float uCascade; uniform vec3 uCyan;
-          varying vec3 vDir;
-          ${glslHash}
-          void main() {
-            vec3 d = normalize(vDir);
-            float h = d.y;
-            vec3 col = mix(uHorizon, uMid, smoothstep(-0.02, 0.22, h));
-            col = mix(col, uTop, smoothstep(0.2, 0.75, h));
-            col += uMagenta * exp(-abs(h - 0.01) * 26.0) * 0.08;
-            // The moon: a soft disc with a faint lunar texture and a wide halo.
-            float md = acos(clamp(dot(d, uMoonDir), -1.0, 1.0));
-            float disc = 1.0 - smoothstep(0.074, 0.078, md);
-            vec2 mp = vec2(dot(d, normalize(cross(uMoonDir, vec3(0.0, 1.0, 0.0)))), d.y - uMoonDir.y) * 40.0;
-            float tex = 0.86 + 0.14 * noise2(mp * 1.3) - 0.08 * smoothstep(0.55, 0.75, noise2(mp * 0.6 + 3.0));
-            col = mix(col, uMoon * tex * 0.82, disc);
-            col += uMoon * exp(-md * 10.0) * 0.12 + uMoon * exp(-md * 34.0) * 0.08;
-            // Stars above the haze.
-            vec2 sp = vec2(atan(d.z, d.x) * 180.0, h * 260.0);
-            float sh = hash12(floor(sp));
-            float sd = length(fract(sp) - 0.5 - (vec2(hash12(floor(sp) + 7.0), sh) - 0.5) * 0.5);
-            float star = step(0.993, sh) * smoothstep(0.22, 0.04, sd) * smoothstep(0.08, 0.35, h) * (1.0 - disc);
-            col += vec3(0.8, 0.88, 1.0) * star * (0.35 + 0.5 * fract(sh * 91.0));
-            col += uCyan * uCascade * exp(-abs(h) * 12.0) * 0.06;
-            gl_FragColor = vec4(col, 1.0);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `,
-      }),
-    [],
-  );
-  useLayoutEffect(() => () => mat.dispose(), [mat]);
-  useFrame(() => {
-    mat.uniforms.uCascade.value = world.cascade;
-  });
-  return (
-    <mesh material={mat} renderOrder={-2} frustumCulled={false}>
-      <sphereGeometry args={[6000, 48, 24]} />
-    </mesh>
-  );
-}
-
-/* Ground: dark streets with faint lines of light along the grid. */
-export function Ground({ fogDensity }: { fogDensity: number }) {
-  const mat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        uniforms: { uStep: { value: GRID.step }, uCyan: { value: C.cyan }, uViolet: { value: C.violet }, uCascade: { value: 0 }, uCenter: { value: SPIRE.center }, ...fogUniforms(fogDensity) },
-        vertexShader: /* glsl */ `
-          varying vec3 vWP;
-          void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vWP = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }
-        `,
-        fragmentShader: /* glsl */ `
-          uniform float uStep; uniform vec3 uCyan; uniform vec3 uViolet; uniform float uCascade; uniform vec3 uCenter;
-          varying vec3 vWP;
-          ${FOG_GLSL}
-          void main() {
-            vec2 g = vWP.xz / uStep;
-            vec2 a = abs(fract(g) - 0.5) / fwidth(g);
-            float line = 1.0 - min(min(a.x, a.y) / 2.0, 1.0);
-            vec3 col = vec3(0.012, 0.014, 0.04);
-            col += mix(uCyan, uViolet, 0.5) * line * 0.22;
-            float dC = length(vWP.xz - uCenter.xz);
-            float r = uCascade * 3400.0;
-            col += uCyan * exp(-abs(dC - r) * 0.02) * step(0.0001, uCascade) * (1.0 - smoothstep(0.92, 1.0, uCascade)) * 2.0;
-            col = applyFog(col, vWP);
-            gl_FragColor = vec4(col, 1.0);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `,
-      }),
-    [fogDensity],
-  );
-  useLayoutEffect(() => () => mat.dispose(), [mat]);
-  useFrame(() => {
-    mat.uniforms.uCascade.value = world.cascade;
-  });
-  return (
-    <mesh rotation-x={-Math.PI / 2} position={[0, 0, -900]} material={mat}>
-      <planeGeometry args={[9000, 9000]} />
-    </mesh>
-  );
-}
 
 /* Flying traffic in lanes between the towers — animated entirely on the GPU. */
 export function Traffic({ density, fogDensity }: { density: number; fogDensity: number }) {
@@ -150,7 +43,7 @@ export function Traffic({ density, fogDensity }: { density: number; fogDensity: 
     g.setAttribute("aTint", new THREE.InstancedBufferAttribute(tint, 1));
     g.instanceCount = count;
     const m = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uRange: { value: 3600 }, uCyan: { value: C.cyan }, uMagenta: { value: C.magenta }, uIce: { value: C.ice }, ...fogUniforms(fogDensity) },
+      uniforms: { uTime: { value: 0 }, uRange: { value: 3600 }, uCyan: { value: C.cyan }, uMagenta: { value: C.magenta }, uIce: { value: C.ice }, uDayUp: city.uDayUp, ...fogUniforms(fogDensity) },
       vertexShader: /* glsl */ `
         attribute vec3 aStart; attribute float aAxis; attribute float aSpeed; attribute float aOffset; attribute float aTint;
         uniform float uTime; uniform float uRange;
@@ -169,12 +62,12 @@ export function Traffic({ density, fogDensity }: { density: number; fogDensity: 
         }
       `,
       fragmentShader: /* glsl */ `
-        uniform vec3 uCyan; uniform vec3 uMagenta; uniform vec3 uIce;
+        uniform vec3 uCyan; uniform vec3 uMagenta; uniform vec3 uIce; uniform vec3 uDayUp;
         varying float vFront; varying float vTint; varying vec3 vWP;
         ${FOG_GLSL}
         void main() {
           // Headlights ice/cyan, tail lights magenta — warm is reserved for the builder.
-          vec3 body = vec3(0.03, 0.035, 0.09);
+          vec3 body = vec3(0.03, 0.035, 0.09) + uDayUp * mix(vec3(0.5), vec3(0.12, 0.16, 0.24), step(0.45, vTint));
           vec3 head = mix(uIce, uCyan, step(0.6, vTint)) * 3.0;
           vec3 tail = uMagenta * 2.4;
           vec3 col = body;

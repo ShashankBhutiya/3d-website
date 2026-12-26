@@ -2,24 +2,26 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { event } from "../../shared/content/event";
 import { business, phoneHref, policies } from "../../shared/content/policies";
+import { criteriaPage, joinPage, sponsorPage } from "../../shared/content/site";
 import { useScrolled } from "../../shared/hooks";
 import { seeded } from "../../shared/three/random";
 import { goTo, lockScroll } from "../../shared/scroll";
 import { startRegistration } from "../../shared/registration/tally";
 import { watchSpiral } from "../../shared/loader/gate";
+import { WeatherCredit } from "./WeatherCredit";
 
-const NAV = [
+/** `to` = a page of its own; the rest are sections of the home page. */
+const NAV: { id: string; label: string; to?: string }[] = [
   { id: "intro", label: "Event" },
   { id: "tracks", label: "Tracks" },
   { id: "timeline", label: "Timeline" },
   { id: "rewards", label: "Rewards" },
-  { id: "evaluation", label: "Judging" },
   { id: "judges", label: "Judges" },
-  { id: "partners", label: "Sponsors" },
-  { id: "organizers", label: "Organizers" },
-  { id: "sponsor", label: "Sponsor" },
-  { id: "join", label: "Join" },
+  { id: "partners", label: "Partners" },
   { id: "faq", label: "FAQ" },
+  { id: "criteria", label: "Criteria", to: criteriaPage.path },
+  { id: "join", label: "Join", to: joinPage.path },
+  { id: "sponsor", label: "Sponsor", to: sponsorPage.path },
 ];
 
 export function Arrow() {
@@ -69,20 +71,26 @@ export function Nav({ active }: { active: string }) {
         <Wordmark />
       </a>
       <nav className="cy-nav__links" aria-label="Sections">
-        {NAV.map((l) => (
-          <a
-            key={l.id}
-            href={`#${l.id}`}
-            className={active === l.id ? "is-active" : undefined}
-            aria-current={active === l.id ? "true" : undefined}
-            onClick={(e) => {
-              e.preventDefault();
-              go(l.id);
-            }}
-          >
-            {l.label}
-          </a>
-        ))}
+        {NAV.map((l) =>
+          l.to ? (
+            <Link key={l.id} to={l.to}>
+              {l.label}
+            </Link>
+          ) : (
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              className={active === l.id ? "is-active" : undefined}
+              aria-current={active === l.id ? "true" : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                go(l.id);
+              }}
+            >
+              {l.label}
+            </a>
+          ),
+        )}
       </nav>
       <button type="button" className="cy-btn cy-btn--warm cy-nav__cta" onClick={register}>
         Register <Arrow />
@@ -96,15 +104,19 @@ export function Nav({ active }: { active: string }) {
         <ul>
           {NAV.map((l) => (
             <li key={l.id}>
-              <a
-                href={`#${l.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  go(l.id);
-                }}
-              >
-                {l.label}
-              </a>
+              {l.to ? (
+                <Link to={l.to}>{l.label}</Link>
+              ) : (
+                <a
+                  href={`#${l.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    go(l.id);
+                  }}
+                >
+                  {l.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -162,7 +174,7 @@ export function SkylineFallback() {
 
 export function Footer() {
   return (
-    <footer id="footer" className="cy-footer">
+    <footer id="footer" className="cy-footer" data-dim="0">
       <div className="cy-wrap">
         <p className="cy-footer__mark" aria-hidden>
           {event.shortName}
@@ -180,13 +192,15 @@ export function Footer() {
             <p className="cy-footer__collab">
               In collaboration with <strong>Skillful × OSEN</strong>
             </p>
-            {/* Reopens the loader's ζ(½ + it) spiral, full-screen and endless. */}
-            <button type="button" className="cy-footer__zeta" onClick={watchSpiral}>
-              <span className="cy-footer__zeta-glyph" aria-hidden>
-                ζ
+            {/* Opens the next of the loader's spirals, full-screen and endless. */}
+            <button type="button" className="cy-footer__spiral" onClick={watchSpiral}>
+              <span className="cy-footer__spiral-glyph" aria-hidden>
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+                  <path d="M10 10a1.5 1.5 0 0 1 3 0 3 3 0 0 1-6 0 4.5 4.5 0 0 1 9 0 6 6 0 0 1-12 0 7.5 7.5 0 0 1 7.5-7.5" />
+                </svg>
               </span>
               <span>
-                Watch the zeta spiral <span aria-hidden>∞</span>
+                Watch the spirals <span aria-hidden>∞</span>
               </span>
             </button>
           </div>
@@ -199,19 +213,15 @@ export function Footer() {
                 Join the {event.community.label}
               </a>
             )}
-            <a
-              href="#sponsor"
-              onClick={(e) => {
-                e.preventDefault();
-                goTo("sponsor");
-              }}
-            >
-              Become a sponsor
-            </a>
+            <Link to={sponsorPage.path}>Become a sponsor</Link>
+            <Link to={joinPage.path}>Join the team</Link>
           </div>
           <div>
             <span className="cy-label">Before you build</span>
             <ul>
+              <li>
+                <Link to={criteriaPage.path}>Selection &amp; winning criteria</Link>
+              </li>
               <li>
                 <Link to="/guidelines">Guidelines</Link>
               </li>
@@ -272,6 +282,9 @@ export function Footer() {
             Back to the rooftop ↑
           </a>
         </div>
+        <p className="cy-sky__credit">
+          The sky in this city is the one over Indore. <WeatherCredit />
+        </p>
       </div>
     </footer>
   );

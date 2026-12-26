@@ -8,7 +8,8 @@ import { goTo } from "../shared/scroll";
 import { seeded } from "../shared/three/random";
 import { startRegistration } from "../shared/registration/tally";
 import { Arrow, Footer, SkylineFallback, Wordmark } from "../city/sections/Chrome";
-import { CrewApply } from "../city/sections/Crew";
+import { CrewForm } from "../city/sections/Crew";
+import { Organizers } from "../city/sections/People";
 import "../city/city.css";
 import "../rules/rules.css";
 import "../travel/travel.css";
@@ -17,7 +18,7 @@ import "./join.css";
 /*
  * /join — volunteer or join the core team. The two paths in full (what it takes, what you get,
  * the teams), a side-by-side comparison, how applying works, the application and the FAQ.
- * Copy: src/shared/content/crew.ts. The home page's Join section is the short version.
+ * Copy: src/shared/content/crew.ts. The home page only links here.
  */
 
 const FONTS =
@@ -244,10 +245,12 @@ export default function JoinPage() {
               </ol>
             </div>
             <div className="cy-panel cy-join-apply__panel">
-              <CrewApply />
+              <CrewForm />
             </div>
           </div>
         </section>
+
+        <Organizers />
 
         <section id="faq" className="cy-travel-know" aria-labelledby="cy-join-faq-title">
           <div className="cy-wrap">

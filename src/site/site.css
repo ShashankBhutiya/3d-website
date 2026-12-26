@@ -2424,6 +2424,7 @@ html.lenis body {
   left: 50%;
   z-index: 3;
   transform: translateX(-50%);
+  width: max-content;
 }
 .mx .collab-brand {
   display: flex;
@@ -2435,8 +2436,7 @@ html.lenis body {
 }
 .mx .collab-brand__label { color: var(--signal); font: 11px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
 .mx .collab-brand__logos { display: inline-flex; align-items: center; gap: 18px; font: 26px var(--f-display); }
-.mx .collab-brand__logos img { width: 52px; height: 52px; object-fit: cover; border-radius: 11px; }
-.mx .collab-brand__logos img:last-child { width: 150px; height: 52px; object-fit: cover; }
+.mx .collab-brand__logos img { width: auto; height: 50px; }
 .mx-footer__collab { grid-column: 1 / -1; color: var(--signal); font: 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
 .mx-footer__collab strong { color: var(--bone); font-weight: 500; }
 
@@ -2444,6 +2444,5 @@ html.lenis body {
   .mx-hero__collab { top: 80px; }
   .mx .collab-brand__label { font-size: 9px; }
   .mx .collab-brand__logos { gap: 12px; }
-  .mx .collab-brand__logos img { width: 42px; height: 42px; }
-  .mx .collab-brand__logos img:last-child { width: 120px; height: 44px; }
+  .mx .collab-brand__logos img { height: 40px; }
 }
