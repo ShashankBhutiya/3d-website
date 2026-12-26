@@ -641,7 +641,7 @@ export function joinPrerenderHtml() {
             <section id="apply">
               <h2>How to apply</h2>
               <ol>${crew.steps.map((s) => `<li><strong>${esc(s.title)}:</strong> ${esc(s.body)}</li>`).join("")}</ol>
-              <p>Apply through the <a href="${esc(crew.applyUrl)}">Google Form</a>, or write to <a href="mailto:${esc(event.contactEmail)}?subject=${encodeURIComponent(`Join the team · ${event.name}`)}">${esc(event.contactEmail)}</a> with your name, city, college or company, whether you want the core team or volunteering, and which teams interest you.</p>
+              <p>Apply through the <a href="${esc(crew.applyUrl)}">join-team form on this page</a>, or write to <a href="mailto:${esc(event.contactEmail)}?subject=${encodeURIComponent(`Join the team · ${event.name}`)}">${esc(event.contactEmail)}</a> with your name, city, college or company, whether you want the core team or volunteering, and which teams interest you.</p>
             </section>
             <section id="faq">
               <h2>FAQ</h2>
@@ -970,7 +970,7 @@ export function joinMd() {
     "",
     ...crew.steps.map((st, i) => `${i + 1}. ${st.title}: ${st.body}`),
     "",
-    `Apply with the Google Form at ${crew.applyUrl}, or write to ${event.contactEmail} with your name, city, college or company, whether you want the core team or volunteering, and which teams interest you.`,
+    `Apply with the join-team form on this page (${crew.applyUrl}), or write to ${event.contactEmail} with your name, city, college or company, whether you want the core team or volunteering, and which teams interest you.`,
     "",
     "## FAQ",
     "",

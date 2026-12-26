@@ -32,13 +32,13 @@ async function sheetRows() {
   const response = await fetch(sheetUrl(), {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ form: "PartnerReport", key: process.env.SHEET_REPORT_KEY }),
+    body: JSON.stringify({ form: "PartnerReport", key: process.env.SHARED_REPORT_KEY }),
     signal: AbortSignal.timeout(30_000),
   });
   const result = await response.json().catch(() => ({}));
   if (result.ok === true && Array.isArray(result.rows)) return result.rows;
   if (result.message === "Unknown form.") throw new Error("The Google Sheet still runs an older script. Paste in scripts/google-sheets-apps-script.gs and publish a new version.");
-  if (result.message === "Not allowed.") throw new Error("The Google Sheet refused the key. REPORT_KEY in the sheet's Script properties must equal SHEET_REPORT_KEY in Vercel.");
+  if (result.message === "Not allowed.") throw new Error("The Google Sheet refused the key. REPORT_KEY in the sheet's Script properties must equal SHARED_REPORT_KEY in Vercel.");
   throw new Error("The Google Sheet did not answer. Try again in a minute.");
 }
 

@@ -34,11 +34,14 @@ export function peopleOn(row) {
   return people.map((keys) => keys.filter((key) => all.indexOf(key) === all.lastIndexOf(key)));
 }
 
-/** An organiser's yes or no in the sheet's isTest column decides; otherwise the name or address gives a test away. */
+/**
+ * An organiser's yes or no in the sheet's isTest column decides; otherwise the name or address gives a test
+ * away. The website itself writes true or false there, and its false only means "not from a preview".
+ */
 export function isTestEntry(row) {
   const said = String(row.isTest ?? "").trim().toLowerCase();
   if (["yes", "true", "1"].includes(said)) return true;
-  if (["no", "false", "0"].includes(said)) return false;
+  if (said === "no") return false;
   return /\btest\b/i.test(row.fullName ?? "") || /(^test|@(example|test)\.)/i.test(String(row.email ?? "").trim());
 }
 

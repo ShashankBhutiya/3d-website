@@ -57,7 +57,7 @@ function phoneNumber(value) {
 }
 
 /** The same web app the forms use (scripts/google-sheets-apps-script.gs). */
-export const sheetUrl = () => (process.env.VITE_GOOGLE_SHEETS_ENDPOINT || "").trim();
+export const sheetUrl = () => (process.env.GOOGLE_SHEETS_ENDPOINT || process.env.VITE_GOOGLE_SHEETS_ENDPOINT || "").trim();
 
 async function saveToSheet(form, data) {
   if (!sheetUrl()) throw new Error("The Google Sheets endpoint is not configured on the server.");
@@ -110,7 +110,7 @@ async function createOrder(req, res) {
     ...pick(body, PARTICIPANT_FIELDS),
     teamMembers: memberCount > 1 ? teamMembers.map((member) => pick(member, MEMBER_FIELDS)) : [],
     partner_ref: partnerRef,
-    ...(isTest && { isTest: "yes" }),
+    isTest,
     cashfreeOrderId: orderId,
     paymentStatus: "NOT PAID YET",
     paymentAmount: totalAmount,
@@ -156,7 +156,27 @@ async function getStatus(req, res) {
   if (!orderId || !ORDER_ID.test(orderId)) return send(res, 400, { message: "A valid order_id is required." });
   const { response, result } = await fetchOrder(orderId);
   if (!response.ok) return send(res, 502, { message: result.message || "Could not verify the Cashfree order." });
+  // Marked paid here too, so it doesn't depend on the visitor's browser. The page saves it again if this fails.
+  if (result.order_status === "PAID") await savePaid(orderId, result).catch((error) => console.error("[cashfree:save-on-return]", orderId, error));
   return send(res, 200, { orderId, orderStatus: result.order_status || "UNKNOWN", orderAmount: Number(result.order_amount || 0), orderCurrency: result.order_currency || "INR", partnerRef: result.order_tags?.partner_ref });
+}
+
+/** An order Cashfree says is paid, written to the sheet with what Cashfree knows about it. */
+function savePaid(orderId, order) {
+  const amount = Number(order.order_amount || 0);
+  const partnerRef = order.order_tags?.partner_ref;
+  return saveToSheet("PaymentUpdate", {
+    fullName: order.customer_details?.customer_name || "",
+    email: order.customer_details?.customer_email || "",
+    phone: order.customer_details?.customer_phone || "",
+    ...(partnerRef && { partner_ref: partnerRef }),
+    isTest: order.order_tags?.is_test === "yes",
+    cashfreeOrderId: orderId,
+    paymentStatus: "PAID",
+    paymentAmount: amount,
+    pricePerMember: PRICE_PER_MEMBER,
+    paidMemberCount: Math.round(amount / PRICE_PER_MEMBER),
+  });
 }
 
 /**
@@ -170,19 +190,7 @@ async function recordPayment(req, res) {
   const { response, result } = await fetchOrder(orderId);
   if (response.status >= 500 || response.status === 429) throw new Error(`Cashfree answered ${response.status}.`);
   if (!response.ok || result.order_status !== "PAID") return send(res, 200, { paid: false, sheet: Boolean(sheetUrl()) });
-  const amount = Number(result.order_amount || 0);
-  const partnerRef = result.order_tags?.partner_ref;
-  await saveToSheet("PaymentUpdate", {
-    fullName: result.customer_details?.customer_name || "",
-    email: result.customer_details?.customer_email || "",
-    phone: result.customer_details?.customer_phone || "",
-    ...(partnerRef && { partner_ref: partnerRef }),
-    cashfreeOrderId: orderId,
-    paymentStatus: "PAID",
-    paymentAmount: amount,
-    pricePerMember: PRICE_PER_MEMBER,
-    paidMemberCount: Math.round(amount / PRICE_PER_MEMBER),
-  });
+  await savePaid(orderId, result);
   return send(res, 200, { paid: true });
 }
 

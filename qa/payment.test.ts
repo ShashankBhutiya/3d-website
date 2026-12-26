@@ -203,7 +203,7 @@ test("a registration on a preview deployment is marked as a test, one on the liv
   process.env.VERCEL_ENV = "preview";
   const preview = await start();
   assert.deepEqual([orders[live.orderId], orders[preview.orderId]].map((o) => o.order_tags.is_test), [undefined, "yes"]);
-  assert.deepEqual(list("Participant").map((p) => p.isTest), ["", "yes"]);
+  assert.deepEqual(list("Participant").map((p) => p.isTest), ["false", "true"]);
 });
 
 test("the sheet gives its rows to the report only for the right key", async () => {
@@ -214,4 +214,14 @@ test("the sheet gives its rows to the report only for the right key", async () =
   assert.equal(rows.length, 1);
   assert.equal(rows[0].partner_ref, "pydata");
   assert.ok(!("city" in rows[0]) && !("idea" in rows[0]), "only what the report needs");
+});
+
+test("coming back marks the row paid from the server, and a sheet that is down doesn't hide the result", async () => {
+  const order = await start({ ...PERSON, partnerRef: "pydata" });
+  orders[order.orderId].order_status = "PAID";
+  sheetUp = false;
+  assert.equal((await call("GET", `/api/cashfree?order_id=${order.orderId}`)).body.orderStatus, "PAID");
+  sheetUp = true;
+  await call("GET", `/api/cashfree?order_id=${order.orderId}`);
+  assert.deepEqual(list("Participant").map((p) => [p.fullName, p.city, p.paymentStatus, p.partner_ref]), [["Asha Test", "Indore", "PAID", "pydata"]]);
 });

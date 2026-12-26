@@ -154,7 +154,7 @@ CASHFREE_ENVIRONMENT=production
 CASHFREE_RETURN_URL=https://your-domain.example/?cashfree_order_id={order_id}
 VITE_GOOGLE_SHEETS_ENDPOINT=https://script.google.com/macros/s/your-deployment/exec
 PARTNER_REPORT_PASSWORD=at-least-12-characters
-SHEET_REPORT_KEY=same-value-as-REPORT_KEY-in-the-sheet-script
+SHARED_REPORT_KEY=same-value-as-REPORT_KEY-in-the-sheet-script
 ```
 
 This integration is production-only. Use production Cashfree credentials and

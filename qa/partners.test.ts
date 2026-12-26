@@ -99,7 +99,7 @@ test("people are recognised from what they typed", () => {
 });
 
 test("tests are spotted, and the organisers have the last word", () => {
-  for (const row of [{ fullName: "TEST ORDER please ignore" }, { email: "test1@gmail.com" }, { email: "a@example.com" }, { fullName: "Asha", isTest: "Yes" }]) assert.equal(isTestEntry(row), true, JSON.stringify(row));
+  for (const row of [{ fullName: "TEST ORDER please ignore" }, { email: "test1@gmail.com" }, { email: "a@example.com" }, { fullName: "Asha", isTest: "Yes" }, { fullName: "Asha", isTest: "true" }, { fullName: "TEST ORDER please ignore", isTest: "false" }]) assert.equal(isTestEntry(row), true, JSON.stringify(row));
   for (const row of [{ fullName: "Asha Testa", email: "asha@gmail.com" }, { fullName: "Mike Test", isTest: "no" }, { fullName: "Contest Rao" }]) assert.equal(isTestEntry(row), false, JSON.stringify(row));
 });
 
@@ -116,7 +116,7 @@ beforeEach(() => {
   cashfree = {};
   rows = [];
   slow = 0;
-  Object.assign(process.env, { CASHFREE_CLIENT_ID: "x", CASHFREE_CLIENT_SECRET: "x", VITE_GOOGLE_SHEETS_ENDPOINT: "https://sheet.test/exec", PARTNER_REPORT_PASSWORD: "local-test-value", SHEET_REPORT_KEY: "sheet-key" });
+  Object.assign(process.env, { CASHFREE_CLIENT_ID: "x", CASHFREE_CLIENT_SECRET: "x", VITE_GOOGLE_SHEETS_ENDPOINT: "https://sheet.test/exec", PARTNER_REPORT_PASSWORD: "local-test-value", SHARED_REPORT_KEY: "sheet-key" });
   console.error = () => {};
   globalThis.setTimeout = ((f: () => void) => setImmediate(f)) as never; // no real waiting between calls
   globalThis.fetch = (async (url: string, init: RequestInit = {}) => {
@@ -195,7 +195,7 @@ test("it waits when Cashfree says slow down, and gives no totals if a check fail
   assert.equal(file.status, 503);
   assert.ok(!file.body.includes("PyData"));
   assert.match((await open()).body, /No totals: Cashfree answered 500/);
-  process.env.SHEET_REPORT_KEY = "wrong";
+  process.env.SHARED_REPORT_KEY = "wrong";
   assert.match((await open()).body, /refused the key/);
 });
 
