@@ -31,27 +31,6 @@ function doPost(e) {
   }
 }
 
-/**
- * Public, read-only registration-light endpoint.
- * Returns only the number of paid participant registrations.
- * Example: .../exec?lights=1
- */
-function doGet(e) {
-  if (!e || !e.parameter || e.parameter.lights !== "1") {
-    return json({ ok: false, message: "Nothing here." }, 404);
-  }
-
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Participant");
-  if (!sheet || sheet.getLastRow() < 2) return json({ ok: true, lights: 0 });
-
-  const rows = sheet.getDataRange().getValues();
-  const statusColumn = rows[0].indexOf("paymentStatus");
-  if (statusColumn < 0) return json({ ok: true, lights: 0 });
-
-  const paid = rows.slice(1).filter((row) => String(row[statusColumn]).toUpperCase() === "PAID").length;
-  return json({ ok: true, lights: paid });
-}
-
 function saveParticipant(spreadsheet, data, receivedAt) {
   const participantId = nextId("P");
   const teamId = nextId("T");
@@ -110,10 +89,12 @@ function json(payload, status) {
  * After pasting a new version of this script: Deploy > Manage deployments > Edit > New version.
  */
 function doGet(e) {
-  if (!e || !e.parameter || e.parameter.count !== "lights") return json({ ok: false, message: "Nothing here." }, 404);
+  const parameters = e && e.parameter ? e.parameter : {};
+  const requested = parameters.count === "lights" || parameters.lights === "1";
+  if (!requested) return json({ ok: false, message: "Nothing here." }, 404);
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Participant");
   if (!sheet || sheet.getLastRow() < 2) return json({ ok: true, lights: 0 });
   const rows = sheet.getDataRange().getValues();
   const status = rows[0].indexOf("paymentStatus");
-  return json({ ok: true, lights: rows.slice(1).filter(function(row) { return status >= 0 && row[status] === "PAID"; }).length });
+  return json({ ok: true, lights: rows.slice(1).filter(function(row) { return status >= 0 && String(row[status]).toUpperCase() === "PAID"; }).length });
 }

@@ -20,9 +20,9 @@ function loadCashfreeSdk() {
     }
     script.addEventListener("load", () => {
       if ((window as CashfreeWindow).Cashfree) resolve((window as CashfreeWindow).Cashfree!);
-      else reject(new Error("Cashfree checkout could not be loaded."));
+      else reject(new Error("Secure payment could not be loaded."));
     }, { once: true });
-    script.addEventListener("error", () => reject(new Error("Cashfree checkout could not be loaded.")), { once: true });
+    script.addEventListener("error", () => reject(new Error("Secure payment could not be loaded.")), { once: true });
   });
 }
 
@@ -33,19 +33,19 @@ export async function createCashfreeOrder(values: { fullName: string; email: str
     body: JSON.stringify(values),
   });
   const result = await response.json().catch(() => ({}));
-  if (!response.ok || !result.orderId || !result.paymentSessionId) throw new Error(result.message || "Could not start Cashfree checkout.");
+  if (!response.ok || !result.orderId || !result.paymentSessionId) throw new Error("Could not start secure payment.");
   return result;
 }
 
 export async function openCashfreeCheckout(paymentSessionId: string, environment: CashfreeOrder["environment"], returnUrl: string) {
   const cashfree = await loadCashfreeSdk();
   const result = await cashfree({ mode: environment }).checkout({ paymentSessionId, returnUrl, redirectTarget: "_self" });
-  if (result?.error) throw new Error(result.error.message || "Cashfree checkout could not be opened.");
+  if (result?.error) throw new Error("Secure payment could not be opened.");
 }
 
 export async function getCashfreeOrderStatus(orderId: string) {
   const response = await fetch(`/api/cashfree?order_id=${encodeURIComponent(orderId)}`, { cache: "no-store" });
   const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result.message || "Could not verify payment status.");
+  if (!response.ok) throw new Error("Could not verify payment status.");
   return result as { orderId: string; orderStatus: string; orderAmount: number; orderCurrency: string };
 }

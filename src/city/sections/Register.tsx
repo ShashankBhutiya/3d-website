@@ -267,7 +267,7 @@ function ParticipantForm() {
     setErrors(missing);
     return missing.length === 0;
   };
-  const next = async () => { if (isSubmitting || paymentPending) return; if (unsettled && returned) return finish(returned); if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); setIsSubmitting(true); try { const order = await createCashfreeOrder(values); localStorage.setItem(PENDING_KEY, JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember, savedAt: Date.now() } satisfies PendingPayment)); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { clearPending(); setSubmitError(error instanceof Error ? error.message : "Could not start Cashfree checkout."); setIsSubmitting(false); } } };
+  const next = async () => { if (isSubmitting || paymentPending) return; if (unsettled && returned) return finish(returned); if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); setIsSubmitting(true); try { const order = await createCashfreeOrder(values); localStorage.setItem(PENDING_KEY, JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember, savedAt: Date.now() } satisfies PendingPayment)); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { clearPending(); setSubmitError(error instanceof Error ? error.message : "Could not start secure payment."); setIsSubmitting(false); } } };
   const hasError = (name: string) => errors.includes(name);
   const members = values.teamStatus === "I have a team" ? values.teamMembers.length + 1 : 1;
   const total = 119 * members;
@@ -321,7 +321,7 @@ function ParticipantForm() {
                   <span>Price per member</span><strong>₹119</strong>
                   <span className="cy-payment-summary__total-label">Total payable</span><strong className="cy-payment-summary__total">₹{total}</strong>
                 </div>
-                <p className="cy-field__hint">One combined Cashfree payment is collected for the whole team. Every member is charged equally at ₹119 per person.</p>
+                <p className="cy-field__hint">One combined secure payment is collected for the whole team. Every member is charged equally at ₹119 per person.</p>
               </div>
               <div className="cy-field cy-field--full cy-checks"><label className="cy-check"><input type="checkbox" checked={values.terms} onChange={(e) => update("terms", e.target.checked)} aria-invalid={hasError("terms")} /><span>I agree to the buildathon <Link to="/code-of-conduct">code of conduct</Link> and event guidelines.</span></label></div>
             </>}

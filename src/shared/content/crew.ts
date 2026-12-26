@@ -2,7 +2,7 @@
  * Join the team: core team and volunteers. Read by the home section, a future /join page,
  * llms.txt and JSON-LD.
  *
- * Rewritten 8 Dec 2026 from the organisers' brief: both paths apply through one Google Form (applyUrl).
+ * Both paths use the join-team form on the Yugma website and are saved to the organiser's Google Sheet.
  * The stipend is performance-based and only for selected core roles. Never promise it to everyone.
  *
  * Confirmed by the organisers (29 Nov 2026): two separate ways in. Core team members are paid
@@ -28,8 +28,8 @@ export interface CrewPath {
 
 export const crew = {
   path: "/join",
-  /** Both paths apply here. TODO(organisers): swap if the form moves. */
-  applyUrl: "https://forms.gle/9XgATWW5dTXa9jGH6",
+  /** Both paths apply through the form on this page. */
+  applyUrl: "/join#apply",
   updated: { iso: "2026-12-08", label: "8 December 2026" },
   kicker: "Build Yugma with us",
   /** The /join page headline, two lines (the second is outlined). */
@@ -97,7 +97,7 @@ export const crew = {
   faqs: [
     {
       q: "How do I join the Yugma core committee or volunteer?",
-      a: `Apply through the Google Form at ${"forms.gle/9XgATWW5dTXa9jGH6"}: pick the core committee or volunteering, and tell us which teams interest you. You can also write to ${event.contactEmail}.`,
+      a: `Use the join-team form on this page: pick the core committee or volunteering, and tell us which teams interest you. You can also write to ${event.contactEmail}.`,
     },
     {
       q: "Is the Yugma core committee paid?",
