@@ -178,7 +178,8 @@ with `/?at=2027-01-14T17:20` (Indore time). Details:
 ### Community partners
 
 Partners who send people to register are listed in `src/shared/content/communityPartners.js`, and
-only there: add an entry and deploy. `/pydata` opens `/?ref=pydata#register`. A valid `ref` is
+only there: add an entry and deploy. `/pydata-indore` opens
+`/?ref=pydata-indore#register`; a slug listed under `formerly` (`/pydata`) does the same. A valid `ref` is
 kept in the `yugma_ref` cookie for 30 days (the latest link wins), shown above the form, checked
 again by `/api/cashfree`, and saved as `partner_ref` in the sheet and as a tag on the Cashfree order.
 
@@ -188,8 +189,8 @@ due, with dates and CSV files that hold totals only. Sign in with any name and
 one, so the sheet alone can't earn a payout. The counting rules are in `server/partnerReport.js`.
 
 Set up once: paste `scripts/google-sheets-apps-script.gs` into the sheet's script and publish a new
-version; in the script's Project Settings add the Script property `REPORT_KEY`; set the two
-variables above in Vercel and redeploy. The `partner_ref` column adds itself. Tests:
+version; in the script's Project Settings add the Script property `REPORT_KEY`; set
+`SHARED_REPORT_KEY` (the same value) and `PARTNER_REPORT_PASSWORD` in Vercel and redeploy. The `partner_ref` column adds itself. Tests:
 `node --test qa/partners.test.ts`.
 
 ## Performance notes

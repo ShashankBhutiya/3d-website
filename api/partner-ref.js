@@ -1,6 +1,6 @@
 import { partnerFor, REF_COOKIE, REF_SECONDS } from "../src/shared/content/communityPartners.js";
 
-/** POST /api/partner-ref?ref=pydata: remembers a community partner's link for 30 days (src/shared/partnerRef.ts). */
+/** POST /api/partner-ref?ref=pydata-indore: remembers a community partner's link for 30 days (src/shared/partnerRef.ts). */
 export default function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {

@@ -162,18 +162,18 @@ test("Cashfree is told where to report the payment, over https only", async () =
 });
 
 test("a partner's link is written on the registration and on the payment order", async () => {
-  const order = await start({ ...PERSON, partnerRef: "pydata" });
-  assert.equal(list("Participant")[0].partner_ref, "pydata");
-  assert.equal(orders[order.orderId].order_tags.partner_ref, "pydata");
+  const order = await start({ ...PERSON, partnerRef: "pydata-indore" });
+  assert.equal(list("Participant")[0].partner_ref, "pydata-indore");
+  assert.equal(orders[order.orderId].order_tags.partner_ref, "pydata-indore");
   orders[order.orderId].order_status = "PAID";
   await notify(order.orderId);
   back(order);
-  assert.deepEqual(list("Participant").map((p) => [p.paymentStatus, p.partner_ref]), [["PAID", "pydata"]]);
-  assert.equal((await call("GET", `/api/cashfree?order_id=${order.orderId}`)).body.partnerRef, "pydata");
+  assert.deepEqual(list("Participant").map((p) => [p.paymentStatus, p.partner_ref]), [["PAID", "pydata-indore"]]);
+  assert.equal((await call("GET", `/api/cashfree?order_id=${order.orderId}`)).body.partnerRef, "pydata-indore");
 });
 
 test("a wrong partner is dropped and the registration goes through as usual", async () => {
-  for (const partnerRef of [undefined, "", "nobody", "pydata' OR 1=1", "=HYPERLINK(1)", 7, null, { slug: "pydata" }, ["pydata"], "x".repeat(5000)]) {
+  for (const partnerRef of [undefined, "", "nobody", "pydata-indore' OR 1=1", "=HYPERLINK(1)", 7, null, { slug: "pydata-indore" }, ["pydata-indore"], "x".repeat(5000)]) {
     tabs = {};
     const order = await start({ ...PERSON, partnerRef });
     assert.equal(order.paymentSessionId, "session", String(partnerRef));
@@ -184,17 +184,17 @@ test("a wrong partner is dropped and the registration goes through as usual", as
 
 test("the partner is not lost when the sheet was down while they registered", async () => {
   sheetUp = false;
-  const order = await start({ ...PERSON, partnerRef: "PyData" });
+  const order = await start({ ...PERSON, partnerRef: "PyData Indore" });
   sheetUp = true;
   orders[order.orderId].order_status = "PAID";
   await notify(order.orderId);
-  assert.equal(list("Participant")[0].partner_ref, "pydata");
+  assert.equal(list("Participant")[0].partner_ref, "pydata-indore");
 });
 
 test("an existing sheet gets the new column by itself and keeps its rows", async () => {
   tabs.Participant = [["receivedAt", "fullName", "cashfreeOrderId", "paymentStatus"], ["2026-12-20", "Before", "yugma_0_old", "PAID"]];
-  await start({ ...PERSON, partnerRef: "pydata" });
-  assert.deepEqual(list("Participant").map((p) => [p.fullName, p.paymentStatus, p.partner_ref]), [["Before", "PAID", ""], ["Asha Test", "NOT PAID YET", "pydata"]]);
+  await start({ ...PERSON, partnerRef: "pydata-indore" });
+  assert.deepEqual(list("Participant").map((p) => [p.fullName, p.paymentStatus, p.partner_ref]), [["Before", "PAID", ""], ["Asha Test", "NOT PAID YET", "pydata-indore"]]);
 });
 
 test("a registration on a preview deployment is marked as a test, one on the live site is not", async () => {
@@ -207,21 +207,21 @@ test("a registration on a preview deployment is marked as a test, one on the liv
 });
 
 test("the sheet gives its rows to the report only for the right key", async () => {
-  await start({ ...PERSON, partnerRef: "pydata" });
+  await start({ ...PERSON, partnerRef: "pydata-indore" });
   const read = (key?: string) => JSON.parse(doPost({ postData: { contents: JSON.stringify({ form: "PartnerReport", key }) } }));
   for (const key of [undefined, "", "null", "wrong"]) assert.deepEqual(read(key), { ok: false, message: "Not allowed." });
   const { rows } = read("sheet-key");
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].partner_ref, "pydata");
+  assert.equal(rows[0].partner_ref, "pydata-indore");
   assert.ok(!("city" in rows[0]) && !("idea" in rows[0]), "only what the report needs");
 });
 
 test("coming back marks the row paid from the server, and a sheet that is down doesn't hide the result", async () => {
-  const order = await start({ ...PERSON, partnerRef: "pydata" });
+  const order = await start({ ...PERSON, partnerRef: "pydata-indore" });
   orders[order.orderId].order_status = "PAID";
   sheetUp = false;
   assert.equal((await call("GET", `/api/cashfree?order_id=${order.orderId}`)).body.orderStatus, "PAID");
   sheetUp = true;
   await call("GET", `/api/cashfree?order_id=${order.orderId}`);
-  assert.deepEqual(list("Participant").map((p) => [p.fullName, p.city, p.paymentStatus, p.partner_ref]), [["Asha Test", "Indore", "PAID", "pydata"]]);
+  assert.deepEqual(list("Participant").map((p) => [p.fullName, p.city, p.paymentStatus, p.partner_ref]), [["Asha Test", "Indore", "PAID", "pydata-indore"]]);
 });

@@ -102,7 +102,7 @@ function NotFound() {
   );
 }
 
-/** /pydata and the other community partners' short links; any other unknown name is the normal 404. */
+/** /pydata-indore and the other community partners' short links; any other unknown name is the normal 404. */
 function PartnerLink() {
   const partner = partnerFor(useParams().slug);
   return partner ? <Navigate to={`/?ref=${partner.slug}#register`} replace /> : <NotFound />;

@@ -8,7 +8,7 @@
  */
 import { createHash, timingSafeEqual } from "node:crypto";
 import { cashfreeConfig, headers, ORDER_ID, PRICE_PER_MEMBER, sheetUrl } from "./cashfree.js";
-import { PAYOUT_PER_PERSON } from "../src/shared/content/communityPartners.js";
+import { currentSlug, PAYOUT_PER_PERSON } from "../src/shared/content/communityPartners.js";
 import { isTestEntry, peopleOn, tally, toCsv } from "../server/partnerReport.js";
 
 /** Vercel stops a function after 5 minutes. */
@@ -93,8 +93,8 @@ async function registrationsFor({ from, to }, until) {
     const known = paidOrders.get(id);
     const order = known ?? (await ask(`/orders/${encodeURIComponent(id)}`, until));
     if (order?.order_status === "PAID") paidOrders.set(id, order);
-    const partner = order?.order_tags?.partner_ref ?? "";
-    if (row.partner_ref && partner !== row.partner_ref) unmatched.push(id);
+    const partner = currentSlug(order?.order_tags?.partner_ref ?? "");
+    if (row.partner_ref && partner !== currentSlug(row.partner_ref)) unmatched.push(id);
     if (order) {
       found.push({
         orderId: id,
