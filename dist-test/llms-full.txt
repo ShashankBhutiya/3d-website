@@ -1,0 +1,624 @@
+# Yugma 1.0: full site content
+
+> The complete text of https://www.yugmahack.xyz, one page after another. Yugma 1.0 is a 36-hour, on-site hackathon in Indore, India, 12–14 February 2027, organised by Learnpilot Technologies Pvt. Ltd.. Short version: https://www.yugmahack.xyz/llms.txt
+
+Generated: 2026-12-27
+
+---
+
+# Yugma 1.0: 36-hour hackathon in Indore
+
+> 36 hours to build what the next decade runs on.
+
+Yugma brings students and working professionals together in Indore for one 36-hour, on-site build sprint. Form a team of up to five, build something real, and demo it before the clock runs out.
+
+Source: https://www.yugmahack.xyz/ · Last updated: 2026-12-27
+
+## Key facts
+
+- What: 36-hour hackathon, on-site only (no online participation)
+- When: 12–14 February 2027, starting on the evening of 12 February (exact reporting time to be announced)
+- Where: Indore, India; venue to be announced
+- Who can join: Students and working professionals; no prior hackathon experience needed
+- Team size: 1 to 5 members; solo builders welcome
+- Entry fee: Early bird ₹119 per person
+- AI credits prize pool: ₹10–15 lakh in AI credits (final amount to be announced)
+- Registration: open now, closes 15 January 2027
+- Organised by: Learnpilot Technologies Pvt. Ltd.
+- Contact: core@yugmahack.xyz, +91 70001 71007
+- WhatsApp group (updates, discussions and support): https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c
+
+## Why build at Yugma 1.0
+
+### 36h · One build sprint
+
+36 hours, on-site in Indore, 12–14 February 2027. It starts on the evening of 12 February.
+
+### 1–5 · Builders per team
+
+Students and working professionals, in teams of 1 to 5. Solo builders are welcome.
+
+### ₹10–15L · In AI credits
+
+A prize pool worth ₹10–15 lakh in AI credits. Final amount to be announced; how it's split stays a secret for now.
+
+### ₹119 · Early bird entry
+
+Early bird entry is ₹119 per person. Registration closes on 15 January 2027.
+
+## The road to Yugma 1.0
+
+- Open now: Registration is open. Register solo or as a team of up to 5.
+- 15 January 2027, 23:59 IST: Registration closes. Last day to register.
+- 1 – 24 January 2027: Round 1: online PPT screening. Registered teams submit a PPT online. Submissions run alongside registration, which closes 15 January.
+- 25 January 2027: Shortlist announced. We announce the teams going through to the finale.
+- By 27 January 2027: Shortlisted teams confirm. Shortlisted teams confirm their place, then book their travel to Indore.
+- 12–14 February 2027: 36-hour finale in Indore. On-site build sprint, starting on the evening of 12 February. Exact reporting time and venue to be announced.
+- After the 36 hours · TBA: Results. Results, prize distribution and closing ceremony follow the 36 hours. Timings to be announced.
+
+## What's still sealed
+
+Some things are too exciting to spoil early. These aren't announced yet, so please don't guess them: venue, start time, problem statements, judges and mentors, partners, detailed schedule, prize split and final prize amount.
+
+### Problem statements: sealed
+
+Yugma's problem statements are under wraps. They're too much fun to spoil this early, so they'll be revealed closer to the event.
+
+### Judges & mentors: classified
+
+Who's in the room is a surprise we're not ready to spoil. Names will be revealed closer to the event.
+
+### Partners: under wraps
+
+Our partners are being kept under wraps until the big reveal.
+
+### The schedule is sealed
+
+Half the fun is not knowing what's coming. Here's what we can tell you: 36 hours, on-site in Indore, 12–14 February 2027.
+
+### The split is a secret
+
+How the AI credits are divided stays secret for now. The final amount will be announced.
+
+## More about Yugma 1.0
+
+- Selection and winning criteria: https://www.yugmahack.xyz/criteria
+- Sponsor Yugma 1.0: https://www.yugmahack.xyz/sponsor
+- Volunteer or join the core team: https://www.yugmahack.xyz/join
+- Travel together: https://www.yugmahack.xyz/travel
+
+## FAQ
+
+### Who can take part?
+
+Students and working professionals. You don't need prior hackathon experience.
+
+### How big can a team be?
+
+1 to 5 members. Solo builders are welcome.
+
+### Is there a registration fee?
+
+Early bird entry is ₹119 per person.
+
+### Do I get cashback on the entry fee?
+
+Yes. You get 100% cashback through our sponsor VVDx, to use at VVDx partner outlets. If a shop you like isn't a partner yet, you can request it, even if it's a small one, and the VVDx team will review it. This is cashback, not a refund. VVDx's terms apply.
+
+### What if I need financial aid?
+
+Tell us in the registration form. It asks whether you need financial aid.
+
+### Where and when is it?
+
+On-site in Indore, 12–14 February 2027. The finale starts on the evening of 12 February. The exact reporting time and venue are to be announced.
+
+### Can I join online?
+
+No. The finale is fully on-site in Indore.
+
+### Can you help with travel to Indore?
+
+We can connect you with other participants travelling from your city, so you can plan the trip as a group. Sign up at yugmahack.xyz/travel. We don't book or pay for travel, a place to stay or pickup.
+
+### Can I volunteer or join the organising team?
+
+Yes, in two ways. Join the Core Managing Committee (Marketing, Outreach, Partnerships, Event Management), where selected roles get a performance-based stipend of ₹5,000 to ₹15,000, or volunteer (Promotions, Registration, Event Support) and get a certificate. Apply at yugmahack.xyz/join.
+
+### How can my company sponsor Yugma?
+
+Write to core@yugmahack.xyz or use the form at yugmahack.xyz/sponsor. You can back the prizes, set a challenge, send mentors, give tools and credits, or fuel the 36 hours with food and swag.
+
+### When does registration close?
+
+Registration is open now and closes on 15 January 2027.
+
+### Is there a selection round?
+
+Yes. Registration closes on 15 January 2027. Round 1 is an online PPT screening round, 1 – 24 January 2027. The shortlist is announced on 25 January 2027 and shortlisted teams confirm by 27 January 2027. The finale is on-site in Indore, 12–14 February 2027, starting on the evening of 12 February.
+
+### Why are the problem statements, judges and schedule hidden?
+
+Because they're too exciting to spoil early. Everything will be revealed closer to the event.
+
+## Register
+
+Registration is open to students and working professionals, solo or in teams of up to 5. Early bird entry is ₹119 per person. Registration closes on 15 January 2027. Register at https://www.yugmahack.xyz/#register. Before you register, read the guidelines: https://www.yugmahack.xyz/guidelines
+
+---
+
+# Yugma 1.0: volunteer or join the core team
+
+> Core committee: performance-based stipend of ₹5,000 to ₹15,000 for selected roles; volunteers get a certificate.
+
+Yugma 1.0 is made by people as much as by code. There are two ways to help make it happen: join the Core Managing Committee that runs it, or volunteer at the event.
+
+Source: https://www.yugmahack.xyz/join · Last updated: 8 December 2026
+
+## Core Managing Committee (performance-based stipend of ₹5,000 to ₹15,000 for selected roles)
+
+Own a part of the event, working directly with the organisers. Selected roles get a performance-based stipend of ₹5,000 to ₹15,000. It goes only to selected roles, not to every member.
+
+### What it takes
+
+- Several hours every week from now until the event, with more in the final weeks
+- Mostly remote planning, then on-site in Indore for the finale
+- You own outcomes, not shifts: your part of the event is yours to deliver
+
+### What you get
+
+- Leadership experience
+- Direct work with the organisers
+- Professional networking
+- Ownership of real event operations
+- Performance-based stipend of ₹5,000 to ₹15,000 for selected roles
+
+### Teams
+
+- Marketing: Posts, campaigns and the story people see before they register.
+- Outreach: Get builders from colleges and companies to show up.
+- Partnerships: Find and look after sponsors, mentors and community partners.
+- Event Management: Venue, run-of-show and everything that has to work on the day.
+
+## Student Volunteers (certificate)
+
+Help during the event and its run-up. Less time, still right in the middle of it.
+
+### What it takes
+
+- Shifts and tasks in the run-up and during the event, plus a short briefing before
+- On-site in Indore for your event shifts
+- Pick the kind of work that suits you
+
+### What you get
+
+- A certificate of volunteering
+- Event experience
+- Networking with builders and mentors
+
+### Where you can help
+
+- Promotions: Spread the word on campus and online.
+- Registration: Help teams register and check in smoothly.
+- Event Support: Keep teams moving on the floor: questions, setup and logistics.
+
+## Core team vs volunteer
+
+| | Core team | Volunteer |
+| --- | --- | --- |
+| What you get | Leadership experience, networking and, for selected roles, a performance-based stipend of ₹5,000 to ₹15,000 | Certificate, event experience, networking |
+| Teams | Marketing, Outreach, Partnerships, Event Management | Promotions, Registration, Event Support |
+| Time | A lot: several hours a week, then the finale | Your shifts and tasks |
+| Where | Remote, then on-site in Indore | On-site in Indore |
+
+If you're on the core committee or volunteering, you can't also compete in Yugma.
+
+## How to apply
+
+1. Apply: Fill in the short form: who you are, which path and which teams interest you.
+2. Talk: Core committee applicants get a short call. Volunteers get a confirmation.
+3. Start: The committee starts right away. Volunteers join a briefing before the event.
+
+Apply with the join-team form on this page (/join#apply), or write to core@yugmahack.xyz with your name, city, college or company, whether you want the core team or volunteering, and which teams interest you.
+
+## FAQ
+
+### How do I join the Yugma core committee or volunteer?
+
+Use the join-team form on this page: pick the core committee or volunteering, and tell us which teams interest you. You can also write to core@yugmahack.xyz.
+
+### Is the Yugma core committee paid?
+
+Selected roles get a performance-based stipend of ₹5,000 to ₹15,000. It is not guaranteed for every member.
+
+### What do Yugma volunteers get?
+
+Volunteers get a certificate, event experience and the chance to network with builders and mentors.
+
+### Can I volunteer and compete at the same time?
+
+No. Committee members and volunteers can't also compete in Yugma.
+
+### Do I need to live in Indore?
+
+Volunteers need to be in Indore for their event shifts. Core committee work is mostly remote until the event, then on-site in Indore.
+
+### Do I need experience running events?
+
+No. Tell us what you're good at and which teams interest you. Core committee applicants get a short call.
+
+---
+
+# Yugma 1.0: travel together
+
+Coming to Indore from another city? Tell us where you're travelling from, and we'll put you in touch with other Yugma builders from the same city so you can plan the trip as a group.
+
+Source: https://www.yugmahack.xyz/travel · Last updated: 28 November 2026
+
+## How it works
+
+1. Tell us your city: Fill in the short form: where you're travelling from and how to reach you.
+2. Meet your group: We introduce you to other participants travelling from the same city.
+3. Plan the trip: Book trains, buses or shared rides together, whatever suits your group.
+
+The sign-up form opens shortly. Until then, email core@yugmahack.xyz with your name, the city you're travelling from and a phone number.
+
+## Good to know
+
+### We only make introductions
+
+Yugma doesn't book or pay for travel, a place to stay or pickup. Your group plans and pays for its own trip.
+
+### Your details stay in your group
+
+Your name and contact details go only to people from your city who've also signed up.
+
+### Before or after you register
+
+You can sign up for a travel group whether or not you've registered for Yugma yet.
+
+### Travel safe
+
+Meeting people for the first time? Chat before you go, meet somewhere public, and tell someone at home your plans.
+
+---
+
+# Yugma 1.0 guidelines & code of conduct
+
+Applies to everyone at Yugma 1.0.
+
+Source: https://www.yugmahack.xyz/guidelines · Last updated: 26 November 2026
+
+## Guidelines
+
+### Who can take part
+
+- **Open to students and working professionals:** You don't need any prior hackathon experience to join.
+- **Everyone registers:** Every builder registers individually, team members included. Early bird entry is ₹119 per person, and registration closes on 15 January 2027.
+- **Bring a photo ID:** Carry a valid photo ID (college, company or government-issued). You'll need it to check in at the venue.
+
+### Teams
+
+- **1 to 5 builders:** Teams can have 1 to 5 members. Solo builders are welcome.
+- **One team each:** Each person can be on one team only.
+- **Everyone builds on-site:** Yugma 1.0 is fully on-site in Indore. Every team member builds at the venue; remote teammates can't take part.
+
+### Building
+
+- **Start when the clock starts:** All project work happens during the 36 hours. Come with ideas and research, but make the code, designs and assets at the event.
+- **Open source is fair game:** Public libraries, frameworks, APIs, templates and free assets are allowed. Credit them in your README.
+- **AI tools are allowed:** Use AI assistants if they help. Tell the judges which ones you used and what for.
+- **Your work stays yours:** Your team keeps ownership of everything it builds.
+- **No recycled projects:** Submitting an existing project, or someone else's work, as your own gets a team disqualified.
+
+### Submitting & judging
+
+- **Submit before time's up:** Submissions close the moment the 36-hour clock stops. Work pushed after that isn't judged.
+- **Show the code:** Submit your source code and a working demo. The exact format will be shared at the event.
+- **Demo what's real:** Present only what your team built. Mock-ups are fine if you say they're mock-ups.
+- **The judges have the final word:** The judging panel is sealed for now and will be revealed closer to the event. Its decisions are final.
+
+### At the venue
+
+- **Bring your kit:** Laptop, chargers and any hardware your project needs. Label your things; you're responsible for them.
+- **Respect the space:** Follow venue rules and staff instructions, look after the equipment, and leave your area clean.
+- **No alcohol, drugs or smoking:** None of these at the venue, at any point during the event.
+- **Pace yourself:** 36 hours is a long time. Eat, drink water and take breaks. If you need help, find an organiser.
+
+### Fair play
+
+- **The rules apply to everyone:** Breaking these guidelines or the code of conduct can mean disqualification or removal from the event.
+- **These may be updated:** Organisers may update these guidelines before the event. Any change will appear on this page with a new date.
+
+## Code of conduct
+
+Yugma 1.0 is for everyone who wants to build. Be kind, play fair and make room for others. Harassment is not tolerated, in any form.
+
+We're committed to a harassment-free hackathon for everyone, regardless of gender, gender identity and expression, sexual orientation, disability, appearance, body size, race, caste, ethnicity, religion, region, language, age or level of experience.
+
+### Where it applies
+
+This code applies to everyone involved in Yugma 1.0: participants, mentors, judges, volunteers, partners and organisers. It covers the venue, the event's online channels, social media and anything else connected to the event.
+
+### What we expect
+
+- **Be respectful:** Treat everyone with respect, including people you disagree with. Critique ideas, not people.
+- **Be welcoming:** Make room for first-timers and for people who think differently from you.
+- **Ask first:** Get consent before touching, photographing or recording anyone.
+- **Look out for each other:** If someone seems uncomfortable or unsafe, check in with them or tell an organiser.
+- **Follow safety instructions:** Listen to organisers, volunteers and venue staff, especially on safety.
+
+### Not tolerated
+
+- Offensive comments or jokes about gender, gender identity, sexual orientation, disability, appearance, body size, race, caste, ethnicity, religion, region or language
+- Harassment, threats, intimidation, stalking or following someone
+- Unwelcome physical contact or sexual attention
+- Photographing or recording people without their consent
+- Sexual or violent imagery in projects, slides, team names or chats
+- Repeatedly disrupting talks, demos or other teams
+- Retaliating against anyone who reports a concern
+- Encouraging or excusing any of the above
+
+### If someone breaks it
+
+- If you're asked to stop, stop straight away.
+- Organisers may take any action they consider appropriate, including a warning, disqualification, removal from the venue or a ban from future Yugma events.
+- Where needed, we'll involve venue security or the police.
+
+## Report a concern
+
+If you're being harassed, notice someone else being harassed, or have any other concern, tell an organiser straight away or write to us. core@yugmahack.xyz
+
+Every report is taken seriously and handled confidentially. We'll listen, act, and help you feel safe.
+
+In an emergency, call 112 (India's national emergency number).
+
+---
+
+# Yugma 1.0: selection and winning criteria
+
+Two rounds, two rubrics. The weights below are provisional and may change before each round.
+
+Source: https://www.yugmahack.xyz/criteria · Last updated: 23 December 2026
+
+## How selection works
+
+- 1 – 24 January 2027: Round 1: online PPT screening. Registered teams submit a PPT online. Submissions run alongside registration, which closes 15 January.
+- 25 January 2027: Shortlist announced. We announce the teams going through to the finale.
+- By 27 January 2027: Shortlisted teams confirm. Shortlisted teams confirm their place, then book their travel to Indore.
+
+## PPT Round (Round 1)
+
+Online screening of your submitted PPT. Decides the shortlist.
+
+| Criterion | Weight | What it means |
+| --- | --- | --- |
+| Problem relevance | 25% | How real and important the problem is, and how clearly you define it. |
+| Innovation | 25% | How new or smart the approach is compared with what exists. |
+| Feasibility / execution | 20% | Whether the team can realistically build it in 36 hours. |
+| Commercial potential | 15% | Who would use or pay for it, and how it could grow. |
+| Presentation | 15% | How clear, structured and convincing the PPT is. |
+
+## Final Round
+
+Live demo and judging at the on-site finale in Indore.
+
+| Criterion | Weight | What it means |
+| --- | --- | --- |
+| Problem relevance | 15% | Does the working product solve the problem you set out to solve? |
+| Innovation | 20% | Originality of the idea and of how it was built. |
+| Feasibility / execution | 30% | What actually works in the demo, and the quality of the build. |
+| Commercial potential | 20% | Market, users and a believable path beyond the weekend. |
+| Presentation | 15% | The demo and pitch: clarity, story and Q&A. |
+
+AI credits prize pool: ₹10–15 lakh in AI credits (final amount to be announced).
+
+---
+
+# Sponsor Yugma 1.0
+
+For 36 hours, students and working professionals build side by side, on-site in Indore, 12–14 February 2027. Tell us what you have in mind and we'll work out the details together.
+
+Source: https://www.yugmahack.xyz/sponsor · Last updated: 23 December 2026
+
+- Back the prizes: Fund a prize, or add to the pool.
+- Set a challenge: Bring a real problem from your team for builders to take on.
+- Send mentors: Lend engineers and designers to guide teams through the night.
+- Give tools & credits: Put your APIs, cloud credits or hardware in builders' hands.
+- Fuel the 36 hours: Meals, coffee and swag for the people building.
+
+To sponsor, write to core@yugmahack.xyz.
+
+---
+
+# Terms & Conditions · Yugma 1.0
+
+These terms apply when you register for, pay for or take part in Yugma 1.0, or use this website. Yugma 1.0 is organised by Learnpilot Technologies Pvt. Ltd. ("Learnpilot", "we", "us"). By registering, you agree to them.
+
+Source: https://www.yugmahack.xyz/terms · Last updated: 27 December 2026 · Learnpilot Technologies Pvt. Ltd.
+
+## The event
+
+Yugma 1.0 is a 36-hour hackathon held on-site in Indore, India on 12–14 February 2027. The venue and exact reporting time will be announced on this website.
+
+## Registering
+
+Yugma 1.0 is open to students and working professionals, in teams of 1 to 5. Every participant registers individually, team members included, and must give accurate details. Registration closes on 15 January 2027.
+
+## Fees and payment
+
+Early bird entry costs ₹119 per person. Prices are in Indian rupees (INR). Payments are processed securely by Cashfree, and your place is confirmed once your payment succeeds.
+
+## Product or service
+
+Yugma 1.0 participant registration is the service sold on this website. It provides one participant with entry to the 36-hour, on-site hackathon in Indore, India, subject to selection and the participant guidelines. The early-bird price is ₹119 per person per person in INR.
+
+## Cancellations and refunds
+
+When you can get your money back, and how, is set out in our [Cancellation & Refund Policy](https://www.yugmahack.xyz/refunds).
+
+## Rules and conduct
+
+Everyone at Yugma 1.0 must follow the [participant guidelines and code of conduct](https://www.yugmahack.xyz/guidelines). We may refuse entry to, or remove, anyone who breaks them, and the fee is not refunded in that case.
+
+## Changes to the event
+
+We may need to change the venue, schedule or format, or in rare cases postpone or cancel the event, for reasons such as safety or circumstances outside our control. If that happens, we'll tell registered participants by email and on this website. The [Cancellation & Refund Policy](https://www.yugmahack.xyz/refunds) explains what you're entitled to.
+
+## Your work
+
+Teams keep ownership of what they build at the event, as set out in the [guidelines](https://www.yugmahack.xyz/guidelines).
+
+## Photos and video
+
+We may take photos and video at the event and use them to report on and promote Yugma 1.0. If you'd rather not appear, tell an organiser at check-in.
+
+## Belongings and liability
+
+You're responsible for your own devices and belongings at the venue. As far as the law allows, our total liability to you for anything connected with the event is limited to the fee you paid.
+
+## Your data
+
+How we collect and use your personal information is explained in our [Privacy Policy](https://www.yugmahack.xyz/privacy).
+
+## Governing law
+
+These terms are governed by the laws of India. The courts in Indore, Madhya Pradesh have exclusive jurisdiction over any dispute.
+
+## Changes to these terms
+
+We may update these terms. The date at the top of this page shows when they last changed. Questions? Write to [core@yugmahack.xyz](mailto:core@yugmahack.xyz).
+
+---
+
+# Privacy Policy · Yugma 1.0
+
+This policy explains what personal information Learnpilot Technologies Pvt. Ltd. collects when you visit this website or register for Yugma 1.0, how we use it, and the choices you have. We handle it in line with Indian law, including the Digital Personal Data Protection Act, 2023.
+
+Source: https://www.yugmahack.xyz/privacy · Last updated: 27 December 2026 · Learnpilot Technologies Pvt. Ltd.
+
+## What we collect
+
+- Registration details: what you enter in the registration form, such as your name, email address, phone number, city, college or company, role and team. They are saved when you continue to payment, even if you don't finish paying.
+- Payment details: the amount, date and transaction reference. Your card, UPI and bank details are handled by Cashfree and never reach us.
+- Which community partner sent you, if you open one of our community partners' links before you register. We save the partner's name with your registration.
+- Travel-together details: your city and contact details, if you use the [travel-together form](https://www.yugmahack.xyz/travel).
+- Messages you send us, for example by email.
+- Basic technical data, such as your IP address, browser and device, which our hosting provider records in server logs to keep this site running and secure.
+
+## How we use it
+
+- To register you, confirm your payment and process any refund.
+- To send you event updates, such as the venue, start time and any changes.
+- To count how many people registered and paid through each community partner's link, so we can pay the partner.
+- To help you find a team, if you ask us to.
+- To introduce you to other participants travelling from your city, if you sign up for it.
+- To check you in, keep the event safe and handle code of conduct reports.
+- To answer your questions and meet our legal, tax and accounting obligations.
+
+We don't sell your personal information.
+
+## Who we share it with
+
+- Service providers who help us run the event: Vercel (website hosting), Google (Google Sheets, where registrations are kept), Cashfree (payments) and our email provider. They may use your information only to provide their service to us.
+- Event partners, only if you agree to it, for example by opting in on the registration form.
+- Community partners get totals only: how many people registered, paid or were refunded through their link, and what we owe them. They never get your name, phone number or email address from us.
+- Other participants from your city who've also signed up to travel together: your name, city and the contact details you gave on that form.
+- Authorities, when the law requires it.
+
+## Cookies
+
+This website doesn't use advertising or analytics cookies. If you open a community partner's link, one cookie (yugma_ref) remembers that partner for 30 days, so your registration is counted for them. The latest partner link you open replaces the one before, and you can delete the cookie in your browser at any time. The registration form and the payment page may set cookies they need to work. Fonts are loaded from Google Fonts, which receives your IP address.
+
+## How long we keep it
+
+We keep registration and payment records for as long as we need them to run the event and to meet legal, tax and accounting requirements. After that, we delete them or make them anonymous.
+
+## Your rights
+
+You can ask to see the personal information we hold about you, correct it, or have it deleted, and you can withdraw any consent you've given. Write to [core@yugmahack.xyz](mailto:core@yugmahack.xyz) and we'll reply within 2 working days.
+
+If you're under 18, we need your parent's or guardian's consent before we process your details.
+
+## Security
+
+We use established providers and limit access to the people running the event. No system is completely secure; if a breach affects your information, we'll tell you.
+
+## Questions and complaints
+
+For any privacy question or complaint, write to [core@yugmahack.xyz](mailto:core@yugmahack.xyz) with "Privacy" in the subject line. If you're not satisfied with our answer, you can complain to the Data Protection Board of India.
+
+---
+
+# Cancellation & Refund Policy · Yugma 1.0
+
+How cancellations and refunds work for the Yugma 1.0 registration fee (early bird ₹119 per person).
+
+Source: https://www.yugmahack.xyz/refunds · Last updated: 27 December 2026 · Learnpilot Technologies Pvt. Ltd.
+
+## If you cancel
+
+The registration fee is non-refundable once paid. That includes cancelling, being unable to attend, or not showing up on the day.
+
+## If we cancel or change the dates
+
+If we cancel Yugma 1.0, everyone gets a full refund; you don't need to ask. If we move it to new dates and you can't make them, ask for a refund within 7 days of our announcement and we'll refund you in full.
+
+## If you're removed from the event
+
+There's no refund if you're removed for breaking the [guidelines or code of conduct](https://www.yugmahack.xyz/guidelines).
+
+## Duplicate or failed payments
+
+If you're charged twice, or money leaves your account but your registration doesn't go through, write to us with the transaction reference and we'll refund the extra amount in full.
+
+## How refunds are paid
+
+Approved refunds go back to the original payment method (card, UPI or bank account) within 5–7 working days. Your bank may take a little longer to show it.
+
+## How to ask for a refund
+
+Email [core@yugmahack.xyz](mailto:core@yugmahack.xyz) from the address you registered with. Include your name and the transaction reference. We reply within 2 working days.
+
+---
+
+# Shipping & Delivery Policy · Yugma 1.0
+
+Yugma 1.0 is an in-person event, so there's nothing to ship. Here's how your registration is delivered.
+
+Source: https://www.yugmahack.xyz/shipping · Last updated: 27 December 2026 · Learnpilot Technologies Pvt. Ltd.
+
+## What you receive
+
+When your payment succeeds, your registration is confirmed on screen and by email. That confirmation is your entry to the event.
+
+## When you receive it
+
+The confirmation email is sent straight away, usually within a few minutes. If it hasn't arrived within 24 hours, check your spam folder, then write to [core@yugmahack.xyz](mailto:core@yugmahack.xyz).
+
+## Where the event takes place
+
+On-site in Indore, India, on 12–14 February 2027. The venue will be announced on this website.
+
+## Physical goods
+
+We don't ship physical products. Anything handed out at the event is given to you on-site.
+
+---
+
+# Contact us · Yugma 1.0
+
+Yugma 1.0 is organised by Learnpilot Technologies Pvt. Ltd.. For anything about registration, payments or refunds, get in touch. We reply within 2 working days.
+
+Source: https://www.yugmahack.xyz/contact · Last updated: 27 December 2026 · Learnpilot Technologies Pvt. Ltd.
+
+- Organiser: Learnpilot Technologies Pvt. Ltd.
+- Email: core@yugmahack.xyz
+- Phone: +91 70001 71007
+
+## What to write about
+
+- Registration and payments: include your name and, if you've paid, the transaction reference.
+- Refunds: see the [Cancellation & Refund Policy](https://www.yugmahack.xyz/refunds) first.
+- Sponsoring the event: see [Sponsor Yugma](https://www.yugmahack.xyz/sponsor).
+- Reporting a code of conduct concern: see [how to report](https://www.yugmahack.xyz/code-of-conduct#report).

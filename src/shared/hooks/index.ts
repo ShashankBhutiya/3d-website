@@ -4,14 +4,29 @@ import { ScrollTrigger } from "../gsap";
 /* ------------------------------------------------------------------ */
 /* Reduced motion                                                      */
 /* ------------------------------------------------------------------ */
+const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
+const PHONE_QUERY = "(max-width: 639.98px)";
+
+/** Only an explicit system reduced-motion preference disables motion. Phone sizing is separate. */
 export function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return typeof window !== "undefined" && window.matchMedia(REDUCED_QUERY).matches;
+}
+
+export function useIsPhone() {
+  const [phone, setPhone] = useState(() => typeof window !== "undefined" && window.matchMedia(PHONE_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY);
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return phone;
 }
 
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(prefersReducedMotion);
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mq = window.matchMedia(REDUCED_QUERY);
     const on = () => setReduced(mq.matches);
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);

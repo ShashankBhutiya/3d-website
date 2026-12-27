@@ -132,13 +132,22 @@ export function useRegistration() {
     "aria-describedby": errors[name] ? `reg-${name}-error` : undefined,
   });
 
+  /** For chip checkboxes: marks the field touched, then stores the flag. */
+  const setChecked = useCallback(
+    (name: "acceptCoc", checked: boolean) => {
+      touched.current[name] = true;
+      setField(name, checked as never);
+    },
+    [setField],
+  );
+
   /** For custom choice chips (radio-like buttons). */
   const choose = (name: RegistrationField, value: string) => {
     touched.current[name] = true;
     setField(name, value as never);
   };
 
-  return { values, errors, status, result, serverError, setField, handleSubmit, reset, field, checkbox, choose, validateFields };
+  return { values, errors, status, result, serverError, setField, handleSubmit, reset, field, checkbox, choose, setChecked, blurField, validateFields };
 }
 
 export type RegistrationController = ReturnType<typeof useRegistration>;

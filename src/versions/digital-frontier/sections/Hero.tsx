@@ -1,8 +1,9 @@
 import { daysUntilStart, event } from "../../../shared/content/event";
 import { pad, useCountdown } from "../../../shared/hooks";
 import { scrollToId } from "../../../shared/components/utils";
-import { startRegistration } from "../../../shared/registration/tally";
+import { startRegistration } from "../../../shared/registration/start";
 import { CollaborationBrand } from "../../../shared/components/CollaborationBrand";
+import { Button } from "../../../shared/ui/Button";
 
 export function DfHero() {
   const c = useCountdown(event.startISO);
@@ -41,9 +42,9 @@ export function DfHero() {
             </div>
           </dl>
           <div className="df-hero__actions" data-df-hero="fade">
-            <button type="button" className="df-btn df-btn--primary df-btn--lg" onClick={() => startRegistration(() => scrollToId("register"))}>
+            <Button variant="primary" onClick={() => startRegistration(() => scrollToId("register"))}>
               Claim your pass
-            </button>
+            </Button>
             <button type="button" className="df-link" onClick={() => scrollToId("about")}>
               Discover the event
               <svg viewBox="0 0 24 12" width="22" height="11" aria-hidden>

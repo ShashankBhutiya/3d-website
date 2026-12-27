@@ -3,17 +3,20 @@ import { Link, useNavigate } from "react-router";
 import { event } from "../shared/content/event";
 import { crew } from "../shared/content/crew";
 import { joinPage } from "../shared/content/site";
-import { useFontStylesheet } from "../shared/hooks";
+import { useFontStylesheet, useIsPhone } from "../shared/hooks";
+import { MobileAccordion } from "../shared/components/MobileAccordion";
 import { goTo } from "../shared/scroll";
 import { seeded } from "../shared/three/random";
-import { startRegistration } from "../shared/registration/tally";
-import { Arrow, Footer, SkylineFallback, Wordmark } from "../city/sections/Chrome";
+import { startRegistration } from "../shared/registration/start";
+import { Footer, SkylineFallback, Wordmark } from "../city/sections/Chrome";
+import { Button } from "../shared/ui/Button";
 import { CrewForm } from "../city/sections/Crew";
 import { Organizers } from "../city/sections/People";
 import "../city/city.css";
 import "../rules/rules.css";
 import "../travel/travel.css";
 import "./join.css";
+import "../mobile.css";
 
 /*
  * /join — volunteer or join the core team. The two paths in full (what it takes, what you get,
@@ -87,6 +90,7 @@ function Tower() {
 
 export default function JoinPage() {
   useFontStylesheet(FONTS);
+  const phone = useIsPhone();
   const navigate = useNavigate();
   const register = () => startRegistration(() => navigate("/#register"));
 
@@ -108,9 +112,18 @@ export default function JoinPage() {
         <Link to="/" className="cy-rules-bar__back">
           <span aria-hidden>←</span> The city
         </Link>
-        <Jump to="apply" className="cy-btn cy-btn--cool cy-rules-bar__cta">
-          Apply <Arrow />
-        </Jump>
+        <Button
+          href="#apply"
+          variant="primary"
+          size="sm"
+          className="cy-rules-bar__cta"
+          onClick={(e) => {
+            e.preventDefault();
+            goTo("apply");
+          }}
+        >
+          Apply
+        </Button>
       </header>
 
       <main>
@@ -137,9 +150,16 @@ export default function JoinPage() {
                 ))}
               </ul>
               <div className="cy-travel-hero__actions">
-                <Jump to="apply" className="cy-btn cy-btn--cool cy-btn--lg">
-                  Apply now <Arrow />
-                </Jump>
+                <Button
+                  href="#apply"
+                  variant="primary"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goTo("apply");
+                  }}
+                >
+                  Apply now
+                </Button>
               </div>
             </div>
             <Tower />
@@ -258,19 +278,23 @@ export default function JoinPage() {
             <h2 id="cy-join-faq-title" className="cy-h2">
               Before you apply
             </h2>
-            <ul className="cy-travel-facts">
-              {crew.faqs.map((f) => (
-                <li key={f.q}>
-                  <h3>{f.q}</h3>
-                  <p>{f.a}</p>
-                </li>
-              ))}
-            </ul>
+            {phone ? (
+              <MobileAccordion items={crew.faqs.map((f) => ({ q: f.q, a: f.a }))} idPrefix="join-faq" />
+            ) : (
+              <ul className="cy-travel-facts">
+                {crew.faqs.map((f) => (
+                  <li key={f.q}>
+                    <h3>{f.q}</h3>
+                    <p>{f.a}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="cy-rules-end">
               <p>Rather build than run it? Registration closes on {event.registrationDeadline}.</p>
-              <button type="button" className="cy-btn cy-btn--warm cy-btn--lg" onClick={register}>
-                Register for {event.name} <Arrow />
-              </button>
+              <Button variant="primary" onClick={register}>
+                Register for {event.name}
+              </Button>
             </div>
           </div>
         </section>

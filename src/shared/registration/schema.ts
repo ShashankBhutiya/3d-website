@@ -65,7 +65,17 @@ export const emptyRegistration: RegistrationInput = {
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const URL_RE = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/\S*)?$/i;
+
+/** GitHub profile or repository URL. The scheme is optional; the host must be github.com. */
+export const GITHUB_URL_RE = /^(https?:\/\/)?(www\.)?github\.com\/[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?(?:\/[A-Za-z0-9._-]+)?\/?$/i;
+/** LinkedIn personal profile URL: linkedin.com/in/<slug>. */
+export const LINKEDIN_URL_RE = /^(https?:\/\/)?(www\.)?linkedin\.com\/in\/[A-Za-z0-9](?:[A-Za-z0-9-]{0,98}[A-Za-z0-9])?\/?$/i;
+/** Any ordinary portfolio link on a real domain (scheme optional). */
+export const PORTFOLIO_URL_RE = /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(?::\d{1,5})?(\/\S*)?$/i;
+
+export const isGitHubUrl = (value: string) => GITHUB_URL_RE.test(value.trim());
+export const isLinkedInUrl = (value: string) => LINKEDIN_URL_RE.test(value.trim());
+export const isPortfolioUrl = (value: string) => isGitHubUrl(value) || PORTFOLIO_URL_RE.test(value.trim());
 
 const oneOf = (options: readonly { value: string }[], v: string) => options.some((o) => o.value === v);
 
@@ -102,7 +112,8 @@ export function validateRegistration(input: RegistrationInput): RegistrationErro
   if (input.teamStatus === "have-team" && input.teamName.length < 2) errors.teamName = "Add your team's name.";
   if (!oneOf(EXPERIENCE_OPTIONS, input.experience)) errors.experience = "Choose your hackathon experience.";
 
-  if (input.portfolio && !URL_RE.test(input.portfolio)) errors.portfolio = "Enter a full link, like github.com/you.";
+  if (!input.portfolio) errors.portfolio = "Enter your GitHub or portfolio URL.";
+  else if (!isPortfolioUrl(input.portfolio)) errors.portfolio = "Enter a valid URL, like github.com/you or yourname.dev.";
 
   if (!input.acceptCoc) errors.acceptCoc = "Accept the code of conduct to register.";
 

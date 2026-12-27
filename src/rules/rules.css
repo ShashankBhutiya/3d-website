@@ -27,12 +27,6 @@
   color: var(--ink);
 }
 
-.cy-rules-bar__cta {
-  height: 40px;
-  padding: 0 18px;
-  font-size: 11px;
-}
-
 /* ---------- Hero ---------------------------------------------------------- */
 .cy-rules-hero {
   position: relative;
@@ -476,10 +470,6 @@
   .cy-rules-bar {
     gap: 16px;
   }
-  .cy-rules-bar__cta {
-    height: 38px;
-    padding: 0 14px;
-  }
   .cy-rules-doors {
     grid-template-columns: 1fr;
   }
@@ -501,3 +491,192 @@
     margin-left: auto;
   }
 }
+
+/* Phones (below 640px) — calm scale, from the --m-* tokens in index.css. */
+@media (max-width: 639.98px) {
+  .cy-rules [id] {
+    scroll-margin-top: calc(var(--m-nav) + 16px);
+  }
+  .cy-rules-bar {
+    height: var(--m-nav);
+    gap: 12px;
+    padding: 0 var(--m-page);
+  }
+  .cy-rules-bar__back {
+    display: none;
+  }
+  .cy-rules-bar__cta {
+    margin-left: auto;
+  }
+  .cy-rules-hero {
+    padding: calc(var(--m-nav) + 24px) 0 24px;
+  }
+  .cy-rules-hero__sky {
+    opacity: 0.22;
+  }
+  .cy-rules-hero__title {
+    margin-top: 12px;
+    padding-bottom: 0;
+    font-size: var(--m-h1);
+    line-height: var(--m-lh-heading);
+    letter-spacing: 0;
+  }
+  .cy-rules-hero__outline {
+    -webkit-text-stroke-width: 1px;
+  }
+  .cy-rules-hero__meta {
+    margin-top: 12px;
+  }
+  .cy-rules-doors {
+    margin-top: 24px;
+  }
+  .cy-rules-door,
+  .cy-rules-door + .cy-rules-door {
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 16px 0;
+    border-left: 0;
+    background: none;
+  }
+  .cy-rules-door::after {
+    display: none;
+  }
+  .cy-rules-door__code {
+    padding-top: 4px;
+    font-size: var(--m-label);
+  }
+  .cy-rules-door__title {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-rules-door__desc {
+    font-size: var(--m-body);
+  }
+  .cy-rules {
+    --gutter: 30px;
+  }
+  .cy-rules-body {
+    gap: 24px;
+    padding-top: 24px;
+  }
+  .cy-rules-doc + .cy-rules-doc {
+    margin-top: 40px;
+  }
+  .cy-rules-doc__head {
+    padding-bottom: 16px;
+  }
+  .cy-rules-doc__code {
+    font-size: 2rem;
+    line-height: 1;
+    -webkit-text-stroke-width: 1px;
+  }
+  .cy-rules-doc__head .cy-h2 {
+    margin-top: 8px;
+  }
+  .cy-rules-group {
+    padding-top: 24px;
+  }
+  .cy-rules-group__title {
+    margin-bottom: 10px;
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-rules-list li,
+  .cy-rules-nots li,
+  .cy-rules-steps li {
+    padding: 12px 0;
+  }
+  .cy-rules-list__num,
+  .cy-rules-steps li::before {
+    padding-top: 2px;
+    font-size: var(--m-label);
+  }
+  .cy-rules-list h4 {
+    font-size: var(--m-body);
+    line-height: 1.4;
+  }
+  .cy-rules-list p {
+    margin-top: 4px;
+    font-size: var(--m-body);
+  }
+  .cy-rules-nots li::before {
+    font-size: 15px;
+  }
+  .cy-rules-prose {
+    padding-left: 0;
+    font-size: var(--m-body);
+  }
+  .cy-rules-pledge {
+    margin-top: 24px;
+    padding-left: 14px;
+  }
+  .cy-rules-pledge p {
+    font-size: var(--m-h3);
+    line-height: 1.35;
+  }
+  .cy-rules-commit {
+    margin-top: 16px;
+    font-size: var(--m-body);
+  }
+  .cy-rules-report {
+    margin-top: 28px;
+  }
+  .cy-rules-report__title {
+    margin-top: 10px;
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-rules-report__body {
+    margin-top: 8px;
+    font-size: var(--m-body);
+  }
+  .cy-rules-report__mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m-tap);
+    margin-top: 8px;
+    font-size: var(--m-h3);
+    line-height: 1.3;
+  }
+  .cy-rules-report__sos {
+    gap: 6px 12px;
+    margin-top: 16px;
+    padding-top: 12px;
+    font-size: var(--m-body);
+  }
+  .cy-rules-end {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+  }
+  .cy-rules-end p {
+    max-width: none;
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  /* Inline prose links get a 44px tap area without changing the line box. */
+  .cy-policy-items a,
+  .cy-policy-prose a,
+  .cy-rules-prose a,
+  .cy-rules-commit a,
+  .cy-rules-list a,
+  .cy-policy-card dd a {
+    display: inline-block;
+    padding: 12px 2px;
+    margin: -12px 0;
+  }
+  .cy-rules-report__sos a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m-tap);
+  }
+  .cy-rules-end .lk {
+    width: 100%;
+  }
+  .cy-rules .cy-footer {
+    padding-top: var(--m-section);
+  }
+}
+

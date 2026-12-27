@@ -3,149 +3,53 @@ import { Link } from "react-router";
 import { gsap } from "../../shared/gsap";
 import { prefersReducedMotion } from "../../shared/hooks";
 import { world } from "../scene/world";
-import { Arrow } from "./Chrome";
+import { Button } from "../../shared/ui/Button";
+import { Checkbox, ChipGroup, FormGroup, FormGroups, FormProgress, TextAreaField, TextField } from "../../shared/ui/Form";
 import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 import { createCashfreeOrder, getCashfreeOrderStatus, openCashfreeCheckout } from "../../shared/forms/cashfree";
 import { useLoaderPhase } from "../../shared/loader/useLoader";
 import { goTo } from "../../shared/scroll";
 import { currentPartner } from "../../shared/partnerRef";
+import { isGitHubUrl, isLinkedInUrl, isPortfolioUrl } from "../../shared/registration/schema";
 import { lightMine } from "../live/mine";
 import { PostcardButton } from "./Postcard";
-
-const WHATSAPP = "https://chat.whatsapp.com/GiAjNyNs6VWDyjLoujw4CK";
-const STEPS = ["Profile", "Contact", "Contribution"] as const;
-const FIELDS = ["Tech", "Management", "Arts & Humanities", "Media & Mass Communication", "Law", "Designing / Graphic", "Other"] as const;
-const TEAMS = ["Core Management Committee", "Student Volunteer Team", "Open to Both"] as const;
-const ROLES = ["Marketing and social media", "Tech Department", "College and community outreach", "Partnerships and sponsorships", "Event management and coordination", "Registration and participant management", "Creative and design", "Public relations and communication", "Operations and logistics", "Other"] as const;
-
-type Values = {
-  fullName: string; age: string; city: string; college: string; field: string; course: string; year: string;
-  contact: string; whatsapp: string; email: string; linkedin: string; team: string; roles: string[]; available: string;
-};
-
-const EMPTY: Values = { fullName: "", age: "", city: "", college: "", field: "", course: "", year: "", contact: "", whatsapp: "", email: "", linkedin: "", team: "", roles: [], available: "" };
-
-function TextField({ label, name, value, onChange, ...rest }: { label: string; name: keyof Values; value: string; onChange: (name: keyof Values, value: string) => void } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "name" | "value">) {
-  return <div className="cy-field"><label className="cy-field__label" htmlFor={`organizer-${name}`}>{label}</label><input id={`organizer-${name}`} className="cy-input" value={value} onChange={(e) => onChange(name, e.target.value)} {...rest} /></div>;
-}
-
-function ChoiceGroup({ label, name, options, value, onChange, multiple = false }: { label: string; name: keyof Values; options: readonly string[]; value: string | string[]; onChange: (name: keyof Values, value: string | string[]) => void; multiple?: boolean }) {
-  return <fieldset className="cy-field cy-field--full"><legend className="cy-field__label">{label}</legend><div className="cy-options">{options.map((option) => {
-    const checked = multiple ? (value as string[]).includes(option) : value === option;
-    return <label className="cy-option" key={option}><input type={multiple ? "checkbox" : "radio"} name={String(name)} checked={checked} onChange={() => { if (!multiple) onChange(name, option); else { const next = checked ? (value as string[]).filter((item) => item !== option) : [...(value as string[]), option]; if (next.length <= 3) onChange(name, next); } }} /><span>{option}</span></label>;
-  })}</div></fieldset>;
-}
-
-export function OrganizerForm({ initialTeam = "" }: { initialTeam?: string }) {
-  const [values, setValues] = useState<Values>(() => ({ ...EMPTY, team: initialTeam }));
-  const [step, setStep] = useState(0);
-  const [errors, setErrors] = useState<string[]>([]);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [sameWhatsapp, setSameWhatsapp] = useState(true);
-  const panel = useRef<HTMLDivElement>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    if (initialTeam) setValues((current) => ({ ...current, team: initialTeam }));
-  }, [initialTeam]);
-
-  useEffect(() => {
-    if (!submitted) return;
-    panel.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (world.cascade < 1) gsap.to(world, { cascade: 1, duration: prefersReducedMotion() ? 0 : 4.2, ease: "power1.out" });
-  }, [submitted]);
-
-  const update = (name: keyof Values, value: string | string[]) => {
-    setValues((current) => ({ ...current, [name]: value, ...(name === "contact" && sameWhatsapp ? { whatsapp: String(value) } : {}) }));
-    setErrors((current) => current.filter((item) => item !== name));
-  };
-
-  const validate = () => {
-    const missing: string[] = [];
-    if (step === 0) ["fullName", "age", "city", "college", "field", "course", "year"].forEach((key) => { if (!values[key as keyof Values]) missing.push(key); });
-    if (step === 1) {
-      ["contact", "whatsapp", "email", "linkedin"].forEach((key) => { if (!values[key as keyof Values]) missing.push(key); });
-      if (values.email && !/^\S+@\S+\.\S+$/.test(values.email)) missing.push("email");
-      if (values.linkedin && !/^https?:\/\//i.test(values.linkedin)) missing.push("linkedin");
-    }
-    if (step === 2) { if (!values.team) missing.push("team"); if (!values.roles.length) missing.push("roles"); if (!values.available) missing.push("available"); }
-    setErrors(missing);
-    return missing.length === 0;
-  };
-
-  const next = async () => {
-    if (isSubmitting) return;
-    if (!validate()) return;
-    if (step < STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); }
-    else {
-      setSubmitError("");
-      setIsSubmitting(true);
-      try {
-        await submitToGoogleSheet("CommitteeVolunteer", values);
-        setSubmitted(true);
-      } catch (error) {
-        setSubmitError(error instanceof Error ? error.message : "Could not save your application.");
-        setIsSubmitting(false);
-      }
-    }
-  };
-
-  const hasError = (name: string) => errors.includes(name);
-
-  return <section id="register" className="cy-section cy-register" data-dim="0" aria-labelledby="cy-register-title">
-    <div className="cy-wrap cy-register__grid">
-      <div className="cy-register__intro">
-        <p className="cy-label cy-plate" data-reveal="l">Start a conversation</p>
-        <h2 id="cy-register-title" className="cy-register__title" data-chars>Become a volunteer.</h2>
-        <p className="cy-lead" data-reveal="l">Join the Yugma Hackathon organizing team. Tell us what you bring, where you want to contribute, and how we can build an extraordinary hackathon together.</p>
-        <p className="cy-register__fine" data-reveal="l">Applications are reviewed by Team Yugma. By applying, you agree to the <Link to="/guidelines">guidelines</Link> and <Link to="/code-of-conduct">code of conduct</Link>.</p>
-      </div>
-      <div className="cy-panel cy-form-panel" ref={panel} data-reveal="r">
-        {submitted ? <div className="cy-done" role="status" aria-live="polite">
-          <p className="cy-label cy-plate">Signal received</p>
-          <h3 className="cy-done__title">You’re on the line.</h3>
-          <p className="cy-tally__body">Thank you for expressing your interest in joining the Yugma Hackathon organizing team. Our team will review your response and connect with shortlisted students regarding the next steps.</p>
-          <p className="cy-tally__body">Join the WhatsApp community for updates: <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">Tap here to connect</a>.</p>
-        </div> : <form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
-          <div className="cy-steps" aria-label="Form progress">{STEPS.map((title, index) => <span key={title} className={index === step ? "is-current" : index < step ? "is-done" : undefined}>{String(index + 1).padStart(2, "0")} {title}</span>)}</div>
-          <h3 className="cy-form__heading" tabIndex={-1} ref={heading}>{STEPS[step]}</h3>
-          <div className="cy-form__grid" key={step}>
-            {step === 0 && <>
-              <TextField label="Full name *" name="fullName" value={values.fullName} onChange={update} placeholder="Ada Lovelace" aria-invalid={hasError("fullName")} />
-              <TextField label="Age *" name="age" value={values.age} onChange={update} type="number" min="13" max="99" placeholder="21" aria-invalid={hasError("age")} />
-              <TextField label="City *" name="city" value={values.city} onChange={update} placeholder="Indore" aria-invalid={hasError("city")} />
-              <TextField label="College / university name *" name="college" value={values.college} onChange={update} placeholder="Your college or university" aria-invalid={hasError("college")} />
-              <ChoiceGroup label="Field of study *" name="field" options={FIELDS} value={values.field} onChange={update} />
-              <TextField label="Course / degree *" name="course" value={values.course} onChange={update} placeholder="B.Tech, BBA..." aria-invalid={hasError("course")} />
-              <ChoiceGroup label="Year of study *" name="year" options={["1", "2", "3", "4"]} value={values.year} onChange={update} />
-            </>}
-            {step === 1 && <>
-              <TextField label="Contact number *" name="contact" value={values.contact} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("contact")} />
-              <label className="cy-check cy-field--full"><input type="checkbox" checked={sameWhatsapp} onChange={(e) => { setSameWhatsapp(e.target.checked); if (e.target.checked) update("whatsapp", values.contact); }} /><span>WhatsApp number is the same as contact number</span></label>
-              <TextField label="WhatsApp number *" name="whatsapp" value={values.whatsapp} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("whatsapp")} disabled={sameWhatsapp} />
-              <TextField label="E-mail address *" name="email" value={values.email} onChange={update} type="email" placeholder="you@domain.com" aria-invalid={hasError("email")} />
-              <TextField label="LinkedIn profile URL *" name="linkedin" value={values.linkedin} onChange={update} type="url" placeholder="https://linkedin.com/in/you" aria-invalid={hasError("linkedin")} />
-            </>}
-            {step === 2 && <>
-              <ChoiceGroup label="Which team would you like to join? *" name="team" options={TEAMS} value={values.team} onChange={update} />
-              <ChoiceGroup label="Which department or role interests you the most? Pick any 3 *" name="roles" options={ROLES} value={values.roles} onChange={update} multiple />
-              <ChoiceGroup label="Can you actively contribute before the event? *" name="available" options={["Yes", "No"]} value={values.available} onChange={update} />
-            </>}
-          </div>
-          {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
-          {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
-          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" disabled={isSubmitting} onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={isSubmitting}>{isSubmitting ? "Submitting…" : step < STEPS.length - 1 ? "Continue" : "Send application"}<Arrow /></button></div>
-        </form>}
-      </div>
-    </div>
-  </section>;
-}
 
 const PARTICIPANT_STEPS = ["Your build", "Your team", "Your plan", "Confirm"] as const;
 type TeamMember = { name: string; github: string; linkedin: string };
 type ParticipantValues = { fullName: string; role: string; teamStatus: string; teamName: string; phone: string; whatsapp: string; email: string; city: string; experience: string; heard: string; teamMembers: TeamMember[]; portfolio: string; linkedin: string; travel: string; idea: string; aid: string; terms: boolean };
 const EMPTY_PARTICIPANT: ParticipantValues = { fullName: "", role: "", teamStatus: "", teamName: "", phone: "", whatsapp: "", email: "", city: "", experience: "", heard: "", teamMembers: [], portfolio: "", linkedin: "", travel: "", idea: "", aid: "", terms: false };
+
+const EMAIL_RE = /^\S+@\S+\.\S+$/;
+
+/** Short, actionable message for one field. The rules are the same as before the redesign. */
+function fieldMessage(key: string, v: ParticipantValues, sameWhatsapp: boolean): string {
+  if (key.startsWith("member:")) {
+    const [, index, part] = key.split(":");
+    const member = v.teamMembers[Number(index)];
+    if (!member) return "";
+    if (part === "name") return member.name.trim() ? "" : "Enter your teammate's name.";
+    if (part === "github") return !member.github.trim() ? "Enter their GitHub URL." : isGitHubUrl(member.github) ? "" : "Enter a valid GitHub URL, like github.com/username.";
+    return !member.linkedin.trim() ? "Enter their LinkedIn URL." : isLinkedInUrl(member.linkedin) ? "" : "Enter a valid LinkedIn URL, like linkedin.com/in/username.";
+  }
+  switch (key) {
+    case "fullName": return v.fullName.trim() ? "" : "Enter your full name.";
+    case "email": return !v.email.trim() ? "Enter your email address." : EMAIL_RE.test(v.email.trim()) ? "" : "Enter a valid email, like name@domain.com.";
+    case "phone": return v.phone.trim() ? "" : "Enter your phone number.";
+    case "whatsapp": return sameWhatsapp || v.whatsapp.trim() ? "" : "Enter your WhatsApp number, or tick the box above.";
+    case "city": return v.city.trim() ? "" : "Enter your city.";
+    case "role": return v.role ? "" : "Pick your primary role.";
+    case "experience": return v.experience ? "" : "Pick your hackathon experience.";
+    case "heard": return v.heard ? "" : "Tell us how you heard about Yugma.";
+    case "teamStatus": return v.teamStatus ? "" : "Pick your team status.";
+    case "teamName": return v.teamStatus === "I have a team" && !v.teamName.trim() ? "Enter your team name." : "";
+    case "teamMembers": return v.teamStatus === "I have a team" && !v.teamMembers.length ? "Add at least one teammate, or pick another team status." : "";
+    case "portfolio": return !v.portfolio.trim() ? "Enter your GitHub or portfolio URL." : isPortfolioUrl(v.portfolio) ? "" : "Enter a valid URL, like github.com/you or yourname.dev.";
+    case "linkedin": return !v.linkedin.trim() ? "Enter your LinkedIn profile URL." : isLinkedInUrl(v.linkedin) ? "" : "Enter a valid LinkedIn URL, like linkedin.com/in/you.";
+    case "travel": return v.travel ? "" : "Choose if you can travel to Indore.";
+    case "terms": return v.terms ? "" : "Tick this box to continue.";
+    default: return "";
+  }
+}
 
 /** A registration waiting for its payment: kept in this browser until the sheet has it, for a day at most. */
 type PendingPayment = { orderId: string; values: ParticipantValues; memberCount: number; totalAmount: number; pricePerMember: number; savedAt: number };
@@ -172,24 +76,17 @@ function readPending(): PendingPayment | null {
 /** Orders being checked right now, so a remount never saves the same registration twice. */
 const checking = new Set<string>();
 
-function ParticipantText({ label, name, value, onChange, ...rest }: { label: string; name: keyof ParticipantValues; value: string; onChange: (name: keyof ParticipantValues, value: string) => void } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "name" | "value">) {
-  return <div className="cy-field"><label className="cy-field__label" htmlFor={`participant-${name}`}>{label}</label><input id={`participant-${name}`} className="cy-input" value={value} onChange={(e) => onChange(name, e.target.value)} {...rest} /></div>;
-}
-
-function ParticipantChoice({ label, name, options, value, onChange }: { label: string; name: keyof ParticipantValues; options: readonly string[]; value: string; onChange: (name: keyof ParticipantValues, value: string) => void }) {
-  return <fieldset className="cy-field cy-field--full"><legend className="cy-field__label">{label}</legend><div className="cy-options">{options.map((option) => <label className="cy-option" key={option}><input type="radio" name={String(name)} checked={value === option} onChange={() => onChange(name, option)} /><span>{option}</span></label>)}</div></fieldset>;
-}
-
 function ParticipantForm() {
   const [values, setValues] = useState<ParticipantValues>(EMPTY_PARTICIPANT);
   const [step, setStep] = useState(0);
-  const [errors, setErrors] = useState<string[]>([]);
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [paymentPending, setPaymentPending] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [sameWhatsapp, setSameWhatsapp] = useState(true);
   const heading = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   // Back from Cashfree: this order's registration, and whether it still has to be checked or saved.
   const [returned] = useState<PendingPayment | null>(() => {
     const params = new URLSearchParams(window.location.search);
@@ -255,24 +152,123 @@ function ParticipantForm() {
     world.cheer++;
     if (world.cascade < 1) gsap.to(world, { cascade: 1, duration: 4.2, ease: "power1.out" });
   }, [submitted]);
-  const update = (name: keyof ParticipantValues, value: string | boolean) => { setValues((current) => { const next = { ...current, [name]: value } as ParticipantValues; if (name === "phone" && sameWhatsapp) next.whatsapp = String(value); return next; }); setErrors((current) => current.filter((item) => item !== name)); };
-  const setTeamStatus = (status: string) => { setValues((current) => ({ ...current, teamStatus: status, teamName: status === "I have a team" ? current.teamName : "", teamMembers: status === "I have a team" && current.teamMembers.length === 0 ? [{ name: "", github: "", linkedin: "" }] : status === "I have a team" ? current.teamMembers : [] })); setErrors((current) => current.filter((item) => item !== "teamStatus")); };
-  const updateMember = (index: number, key: keyof TeamMember, value: string) => setValues((current) => ({ ...current, teamMembers: current.teamMembers.map((member, memberIndex) => memberIndex === index ? { ...member, [key]: value } : member) }));
-  const addMember = () => setValues((current) => current.teamMembers.length < 4 ? { ...current, teamMembers: [...current.teamMembers, { name: "", github: "", linkedin: "" }] } : current);
-  const removeMember = (index: number) => setValues((current) => ({ ...current, teamMembers: current.teamMembers.filter((_, memberIndex) => memberIndex !== index) }));
-  const validate = () => {
-    const missing: string[] = [];
-    if (step === 0) ["fullName", "role", "phone", "whatsapp", "email", "city", "experience", "heard"].forEach((key) => { if (!values[key as keyof ParticipantValues]) missing.push(key); });
-    if (step === 1) { if (!values.teamStatus) missing.push("teamStatus"); if (values.teamStatus === "I have a team" && !values.teamName.trim()) missing.push("teamName"); if (values.teamStatus === "I have a team" && !values.teamMembers.length) missing.push("teamMembers"); values.teamMembers.forEach((member, index) => { if (!member.name || !/^https?:\/\//i.test(member.github) || !/^https?:\/\//i.test(member.linkedin)) missing.push(`teamMember-${index}`); }); }
-    if (step === 2) { if (!values.travel) missing.push("travel"); if (values.email && !/^\S+@\S+\.\S+$/.test(values.email)) missing.push("email"); }
-    if (step === 3 && !values.terms) missing.push("terms");
-    setErrors(missing);
-    return missing.length === 0;
+
+  const dropErrors = (keys: string[]) =>
+    setErrors((current) => {
+      if (!keys.some((key) => key in current)) return current;
+      const next = { ...current };
+      keys.forEach((key) => delete next[key]);
+      return next;
+    });
+
+  const checkField = (key: string) =>
+    setErrors((current) => {
+      const message = fieldMessage(key, values, sameWhatsapp);
+      if (!message) {
+        if (!(key in current)) return current;
+        const next = { ...current };
+        delete next[key];
+        return next;
+      }
+      return current[key] === message ? current : { ...current, [key]: message };
+    });
+
+  const update = (name: keyof ParticipantValues, value: string | boolean) => {
+    setValues((current) => {
+      const next = { ...current, [name]: value } as ParticipantValues;
+      if (name === "phone" && sameWhatsapp) next.whatsapp = String(value);
+      return next;
+    });
+    dropErrors(name === "phone" && sameWhatsapp ? ["phone", "whatsapp"] : [String(name)]);
   };
-  const next = async () => { if (isSubmitting || paymentPending) return; if (unsettled && returned) return finish(returned); if (!validate()) return; if (step < PARTICIPANT_STEPS.length - 1) { setStep((current) => current + 1); requestAnimationFrame(() => heading.current?.focus()); } else { setSubmitError(""); setIsSubmitting(true); try { const order = await createCashfreeOrder(values, partner?.slug); localStorage.setItem(PENDING_KEY, JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember, savedAt: Date.now() } satisfies PendingPayment)); await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl); } catch (error) { clearPending(); setSubmitError(error instanceof Error ? error.message : "Could not start secure payment."); setIsSubmitting(false); } } };
-  const hasError = (name: string) => errors.includes(name);
+
+  const toggleSameWhatsapp = (checked: boolean) => {
+    setSameWhatsapp(checked);
+    if (checked) setValues((current) => ({ ...current, whatsapp: current.phone }));
+    dropErrors(["whatsapp"]);
+  };
+
+  const setTeamStatus = (status: string) => {
+    setValues((current) => ({ ...current, teamStatus: status, teamName: status === "I have a team" ? current.teamName : "", teamMembers: status === "I have a team" && current.teamMembers.length === 0 ? [{ name: "", github: "", linkedin: "" }] : status === "I have a team" ? current.teamMembers : [] }));
+    dropErrors(Object.keys(errors).filter((key) => key === "teamStatus" || key === "teamName" || key === "teamMembers" || key.startsWith("member:")));
+  };
+
+  const updateMember = (index: number, key: keyof TeamMember, value: string) => {
+    setValues((current) => ({ ...current, teamMembers: current.teamMembers.map((member, memberIndex) => memberIndex === index ? { ...member, [key]: value } : member) }));
+    dropErrors([`member:${index}:${key}`]);
+  };
+
+  const addMember = () => {
+    setValues((current) => current.teamMembers.length < 4 ? { ...current, teamMembers: [...current.teamMembers, { name: "", github: "", linkedin: "" }] } : current);
+    dropErrors(["teamMembers"]);
+  };
+
+  const removeMember = (index: number) => {
+    setValues((current) => ({ ...current, teamMembers: current.teamMembers.filter((_, memberIndex) => memberIndex !== index) }));
+    dropErrors(Object.keys(errors).filter((key) => key.startsWith("member:")));
+  };
+
+  const validateStep = () => {
+    let keys: string[] = [];
+    if (step === 0) keys = ["fullName", "email", "phone", ...(sameWhatsapp ? [] : ["whatsapp"]), "city", "role", "experience", "heard"];
+    if (step === 1) {
+      keys = ["teamStatus"];
+      if (values.teamStatus === "I have a team") {
+        keys.push("teamName");
+        if (!values.teamMembers.length) keys.push("teamMembers");
+        values.teamMembers.forEach((_, index) => keys.push(`member:${index}:name`, `member:${index}:github`, `member:${index}:linkedin`));
+      }
+    }
+    if (step === 2) keys = ["portfolio", "linkedin", "travel"];
+    if (step === 3) keys = ["terms"];
+    const found: Record<string, string> = {};
+    keys.forEach((key) => {
+      const message = fieldMessage(key, values, sameWhatsapp);
+      if (message) found[key] = message;
+    });
+    setErrors(found);
+    if (Object.keys(found).length) {
+      requestAnimationFrame(() => {
+        const first = formRef.current?.querySelector<HTMLElement>('input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"], .fm-field.is-invalid button');
+        first?.focus();
+      });
+      return false;
+    }
+    return true;
+  };
+
+  const next = async () => {
+    if (isSubmitting || paymentPending) return;
+    if (unsettled && returned) return finish(returned);
+    if (!validateStep()) return;
+    if (step < PARTICIPANT_STEPS.length - 1) {
+      setErrors({});
+      setStep((current) => current + 1);
+      requestAnimationFrame(() => heading.current?.focus());
+    } else {
+      setSubmitError("");
+      setIsSubmitting(true);
+      try {
+        const order = await createCashfreeOrder(values, partner?.slug);
+        localStorage.setItem(PENDING_KEY, JSON.stringify({ orderId: order.orderId, values, memberCount: order.memberCount, totalAmount: order.totalAmount, pricePerMember: order.pricePerMember, savedAt: Date.now() } satisfies PendingPayment));
+        await openCashfreeCheckout(order.paymentSessionId, order.environment, order.returnUrl);
+      } catch (error) {
+        clearPending();
+        setSubmitError(error instanceof Error ? error.message : "Could not start secure payment.");
+        setIsSubmitting(false);
+      }
+    }
+  };
+
+  const back = () => {
+    setErrors({});
+    setStep((current) => Math.max(0, current - 1));
+    requestAnimationFrame(() => heading.current?.focus());
+  };
+
   const members = values.teamStatus === "I have a team" ? values.teamMembers.length + 1 : 1;
   const total = 119 * members;
+  const errorCount = Object.keys(errors).length;
 
   return <section id="register" className="cy-section cy-register cy-participant" data-dim="0" aria-labelledby="cy-participant-title">
     <div className="cy-wrap cy-register__grid">
@@ -289,48 +285,74 @@ function ParticipantForm() {
           <p className="cy-tally__body">We received your participant registration. The team will review it and contact you with the next steps.</p>
           <p className="cy-tally__body">One more orange window is lit in the skyline: yours. <PostcardButton registered className="cy-link">Get your postcard</PostcardButton></p>
           <p className="cy-tally__body">For updates, join the <a href="https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c" target="_blank" rel="noopener noreferrer">WhatsApp group</a>.</p>
-        </div> : <>{partner && <p className="cy-partner-ref">Registering via <strong>{partner.name}</strong></p>}<form className="cy-form" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
-          <div className="cy-steps" aria-label="Participant registration progress">{PARTICIPANT_STEPS.map((title, index) => <span key={title} className={index === step ? "is-current" : index < step ? "is-done" : undefined}>{String(index + 1).padStart(2, "0")} {title}</span>)}</div>
-          <h3 className="cy-form__heading" tabIndex={-1} ref={heading}>{PARTICIPANT_STEPS[step]}</h3>
-          <div className="cy-form__grid" key={step}>
+        </div> : <>{partner && <p className="cy-partner-ref">Registering via <strong>{partner.name}</strong></p>}<form className="fm-form cy-form" ref={formRef} noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
+          <FormProgress steps={PARTICIPANT_STEPS} current={step} label="Participant registration progress" headingRef={heading} />
+          <FormGroups>
             {step === 0 && <>
-              <ParticipantText label="Full name *" name="fullName" value={values.fullName} onChange={update} placeholder="Ada Lovelace" aria-invalid={hasError("fullName")} />
-              <ParticipantChoice label="Primary role *" name="role" options={["Developer", "Designer", "Data / AI", "Product", "Student", "Other"]} value={values.role} onChange={update} />
-              <ParticipantText label="Phone number *" name="phone" value={values.phone} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("phone")} />
-              <label className="cy-check cy-field--full"><input type="checkbox" checked={sameWhatsapp} onChange={(e) => { setSameWhatsapp(e.target.checked); if (e.target.checked) update("whatsapp", values.phone); }} /><span>WhatsApp number is the same as contact number</span></label>
-              <ParticipantText label="WhatsApp number *" name="whatsapp" value={values.whatsapp} onChange={update} type="tel" placeholder="+91 00000 00000" aria-invalid={hasError("whatsapp")} disabled={sameWhatsapp} />
-              <ParticipantText label="Email address *" name="email" value={values.email} onChange={update} type="email" placeholder="you@domain.com" aria-invalid={hasError("email")} />
-              <ParticipantText label="City *" name="city" value={values.city} onChange={update} placeholder="Indore" aria-invalid={hasError("city")} />
-              <ParticipantChoice label="Hackathon experience *" name="experience" options={["First hackathon", "1–3 hackathons", "4 or more"]} value={values.experience} onChange={update} />
-              <ParticipantChoice label="How did you hear about us? *" name="heard" options={["Social Media", "University", "Friend / Referral", "Other"]} value={values.heard} onChange={update} />
+              <FormGroup title="About you">
+                <TextField id="participant-fullName" name="fullName" label="Full name *" value={values.fullName} onChange={(e) => update("fullName", e.target.value)} onBlur={() => checkField("fullName")} placeholder="Ada Lovelace" autoComplete="name" enterKeyHint="next" error={errors.fullName} />
+                <TextField id="participant-email" name="email" label="Email address *" type="email" inputMode="email" autoComplete="email" value={values.email} onChange={(e) => update("email", e.target.value)} onBlur={() => checkField("email")} placeholder="you@domain.com" enterKeyHint="next" error={errors.email} />
+              </FormGroup>
+              <FormGroup title="Contact">
+                <TextField id="participant-phone" name="phone" label="Phone number *" type="tel" inputMode="tel" autoComplete="tel" value={values.phone} onChange={(e) => update("phone", e.target.value)} onBlur={() => checkField("phone")} placeholder="+91 00000 00000" enterKeyHint="next" error={errors.phone} />
+                <TextField id="participant-city" name="city" label="City *" autoComplete="address-level2" value={values.city} onChange={(e) => update("city", e.target.value)} onBlur={() => checkField("city")} placeholder="Indore" enterKeyHint="next" error={errors.city} />
+                <Checkbox id="participant-sameWhatsapp" name="sameWhatsapp" full checked={sameWhatsapp} onChange={toggleSameWhatsapp}>WhatsApp number is the same as contact number</Checkbox>
+                {!sameWhatsapp && <TextField full id="participant-whatsapp" name="whatsapp" label="WhatsApp number *" type="tel" inputMode="tel" autoComplete="tel" value={values.whatsapp} onChange={(e) => update("whatsapp", e.target.value)} onBlur={() => checkField("whatsapp")} placeholder="+91 00000 00000" enterKeyHint="next" error={errors.whatsapp} />}
+              </FormGroup>
+              <FormGroup title="Experience">
+                <ChipGroup id="participant-role" name="role" label="Primary role *" options={["Developer", "Designer", "Data / AI", "Product", "Student", "Other"]} value={values.role} onChange={(next) => update("role", String(next))} onBlur={() => checkField("role")} error={errors.role} />
+                <ChipGroup id="participant-experience" name="experience" label="Hackathon experience *" options={["First hackathon", "1–3 hackathons", "4 or more"]} value={values.experience} onChange={(next) => update("experience", String(next))} onBlur={() => checkField("experience")} error={errors.experience} />
+                <ChipGroup id="participant-heard" name="heard" label="How did you hear about us? *" options={["Social Media", "University", "Friend / Referral", "Other"]} value={values.heard} onChange={(next) => update("heard", String(next))} onBlur={() => checkField("heard")} error={errors.heard} />
+              </FormGroup>
             </>}
             {step === 1 && <>
-              <ParticipantChoice label="Team status *" name="teamStatus" options={["I have a team", "Find me a team", "Going solo"]} value={values.teamStatus} onChange={(_, value) => setTeamStatus(value)} />
-              {values.teamStatus === "I have a team" && <div className="cy-field cy-field--full"><ParticipantText label="Team name *" name="teamName" value={values.teamName} onChange={update} placeholder="Team name" /><p className="cy-field__label">Teammates — maximum 5 people total</p><p className="cy-field__hint">Add up to 4 teammates besides yourself. Every teammate needs GitHub and LinkedIn.</p>{values.teamMembers.map((member, index) => <div className="cy-team-member" key={index}><p className="cy-label">Member {index + 2}</p><input className="cy-input" value={member.name} onChange={(e) => updateMember(index, "name", e.target.value)} placeholder="Teammate name" /><input className="cy-input" value={member.github} onChange={(e) => updateMember(index, "github", e.target.value)} placeholder="GitHub URL" /><input className="cy-input" value={member.linkedin} onChange={(e) => updateMember(index, "linkedin", e.target.value)} placeholder="LinkedIn URL" /><button type="button" className="cy-link" onClick={() => removeMember(index)}>Remove teammate</button></div>)}{values.teamMembers.length < 4 && <button type="button" className="cy-link" onClick={addMember}>+ Add teammate</button>}</div>}
+              <FormGroup title="Your team">
+                <ChipGroup id="participant-teamStatus" name="teamStatus" label="Team status *" options={["I have a team", "Find me a team", "Going solo"]} value={values.teamStatus} onChange={(next) => setTeamStatus(String(next))} onBlur={() => checkField("teamStatus")} error={errors.teamStatus} />
+                {values.teamStatus === "I have a team" && <TextField full id="participant-teamName" name="teamName" label="Team name *" value={values.teamName} onChange={(e) => update("teamName", e.target.value)} onBlur={() => checkField("teamName")} placeholder="Team name" autoComplete="organization" enterKeyHint="next" error={errors.teamName} />}
+                {values.teamStatus === "I have a team" && <div className={`fm-field fm-field--full fm-subgroup cy-teammates${errors.teamMembers ? " is-invalid" : ""}`}>
+                  <p className="fm-subgroup__title">Teammates — maximum 5 people total</p>
+                  <p className="fm-hint">Add up to 4 teammates besides yourself. Every teammate needs GitHub and LinkedIn.</p>
+                  {values.teamMembers.map((member, index) => <div className="cy-team-member" key={index}>
+                    <p className="cy-team-member__title">Member {index + 2}</p>
+                    <div className="fm-grid">
+                      <TextField full id={`participant-member-${index}-name`} label="Name *" value={member.name} onChange={(e) => updateMember(index, "name", e.target.value)} onBlur={() => checkField(`member:${index}:name`)} placeholder="Teammate name" autoComplete="off" enterKeyHint="next" error={errors[`member:${index}:name`]} />
+                      <TextField id={`participant-member-${index}-github`} label="GitHub URL *" type="url" inputMode="url" autoComplete="url" value={member.github} onChange={(e) => updateMember(index, "github", e.target.value)} onBlur={() => checkField(`member:${index}:github`)} placeholder="https://github.com/you" enterKeyHint="next" error={errors[`member:${index}:github`]} />
+                      <TextField id={`participant-member-${index}-linkedin`} label="LinkedIn URL *" type="url" inputMode="url" autoComplete="url" value={member.linkedin} onChange={(e) => updateMember(index, "linkedin", e.target.value)} onBlur={() => checkField(`member:${index}:linkedin`)} placeholder="https://linkedin.com/in/you" enterKeyHint="next" error={errors[`member:${index}:linkedin`]} />
+                    </div>
+                    <button type="button" className="fm-back" onClick={() => removeMember(index)}>Remove teammate</button>
+                  </div>)}
+                  {errors.teamMembers && <p className="fm-error" id="participant-teamMembers-error">{errors.teamMembers}</p>}
+                  {values.teamMembers.length < 4 && <button type="button" className="fm-back cy-teammates__add" onClick={addMember}>+ Add teammate</button>}
+                </div>}
+              </FormGroup>
             </>}
             {step === 2 && <>
-              <ParticipantText label="GitHub or portfolio URL — optional" name="portfolio" value={values.portfolio} onChange={update} placeholder="github.com/you" />
-              <ParticipantText label="LinkedIn profile — optional" name="linkedin" value={values.linkedin} onChange={update} placeholder="linkedin.com/in/you" />
-              <ParticipantChoice label="Can you travel to Indore? *" name="travel" options={["I can travel to Indore", "I really need an online option"]} value={values.travel} onChange={update} />
-              <div className="cy-field cy-field--full"><label className="cy-field__label" htmlFor="participant-idea">Project idea — optional</label><textarea id="participant-idea" className="cy-input cy-textarea" value={values.idea} onChange={(e) => update("idea", e.target.value)} placeholder="What would you like to build?" /></div>
-              <ParticipantChoice label="Do you need financial aid? — optional" name="aid" options={["Yes", "No"]} value={values.aid} onChange={update} />
+              <FormGroup title="Experience">
+                <TextField id="participant-portfolio" name="portfolio" label="GitHub or portfolio URL *" type="url" inputMode="url" autoComplete="url" value={values.portfolio} onChange={(e) => update("portfolio", e.target.value)} onBlur={() => checkField("portfolio")} placeholder="https://github.com/you" enterKeyHint="next" error={errors.portfolio} />
+                <TextField id="participant-linkedin" name="linkedin" label="LinkedIn profile *" type="url" inputMode="url" autoComplete="url" value={values.linkedin} onChange={(e) => update("linkedin", e.target.value)} onBlur={() => checkField("linkedin")} placeholder="https://linkedin.com/in/you" enterKeyHint="next" error={errors.linkedin} />
+              </FormGroup>
+              <FormGroup title="Your plan">
+                <ChipGroup id="participant-travel" name="travel" label="Can you travel to Indore? *" options={["I can travel to Indore", "I really need an online option"]} value={values.travel} onChange={(next) => update("travel", String(next))} onBlur={() => checkField("travel")} error={errors.travel} />
+                <TextAreaField full id="participant-idea" name="idea" label="Project idea — optional" rows={4} value={values.idea} onChange={(e) => update("idea", e.target.value)} placeholder="What would you like to build?" autoComplete="off" />
+                <ChipGroup id="participant-aid" name="aid" label="Do you need financial aid? — optional" options={["Yes", "No"]} value={values.aid} onChange={(next) => update("aid", String(next))} />
+              </FormGroup>
             </>}
-            {step === 3 && <>
-              <div className="cy-field cy-field--full cy-payment-summary">
-                <p className="cy-field__label">Payment summary</p>
+            {step === 3 && <FormGroup title="Confirm">
+              <div className="cy-payment-summary fm-field--full">
+                <p className="fm-label">Payment summary</p>
                 <div className="cy-payment-summary__rows">
                   <span>Registered members</span><strong>{members}</strong>
                   <span>Price per member</span><strong>₹119</strong>
                   <span className="cy-payment-summary__total-label">Total payable</span><strong className="cy-payment-summary__total">₹{total}</strong>
                 </div>
-                <p className="cy-field__hint">One combined secure payment is collected for the whole team. Every member is charged equally at ₹119 per person. Your details are saved when you continue to payment.</p>
+                <p className="fm-hint">One combined secure payment is collected for the whole team. Every member is charged equally at ₹119 per person. Your details are saved when you continue to payment.</p>
               </div>
-              <div className="cy-field cy-field--full cy-checks"><label className="cy-check"><input type="checkbox" checked={values.terms} onChange={(e) => update("terms", e.target.checked)} aria-invalid={hasError("terms")} /><span>I agree to the buildathon <Link to="/code-of-conduct">code of conduct</Link> and event guidelines.</span></label></div>
-            </>}
-          </div>
-          {errors.length > 0 && <p className="cy-form__alert" role="alert">Please complete the required fields before continuing.</p>}
-          {submitError && <p className="cy-form__alert" role="alert">{submitError}</p>}
-          <div className="cy-form__nav">{step > 0 ? <button type="button" className="cy-link" disabled={isSubmitting || paymentPending || unsettled} onClick={() => setStep((current) => current - 1)}>← Back</button> : <span />}<button type="submit" className="cy-btn cy-btn--warm cy-btn--lg" disabled={isSubmitting || paymentPending}>{isSubmitting ? "Submitting…" : paymentPending ? "Checking payment" : unsettled ? "Try again" : step < PARTICIPANT_STEPS.length - 1 ? "Continue" : `Pay ₹${total} & submit`}<Arrow /></button></div>
+              <Checkbox id="participant-terms" name="terms" full checked={values.terms} onChange={(checked) => update("terms", checked)} onBlur={() => checkField("terms")} error={errors.terms}>I agree to the buildathon <Link to="/code-of-conduct">code of conduct</Link> and event guidelines.</Checkbox>
+            </FormGroup>}
+          </FormGroups>
+          {errorCount > 0 && <p className="fm-alert" role="alert">Please fix the highlighted fields before continuing.</p>}
+          {submitError && <p className="fm-alert" role="alert">{submitError}</p>}
+          <div className="fm-nav">{step > 0 ? <button type="button" className="fm-back" disabled={isSubmitting || paymentPending || unsettled} onClick={back}>← Back</button> : <span />}<Button type="submit" variant="primary" loading={isSubmitting || paymentPending} disabled={isSubmitting || paymentPending}>{isSubmitting ? "Submitting…" : paymentPending ? "Checking payment" : unsettled ? "Try again" : step < PARTICIPANT_STEPS.length - 1 ? "Continue" : `Pay ₹${total} & submit`}</Button></div>
         </form></>}
       </div>
     </div>

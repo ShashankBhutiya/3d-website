@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { site } from "../shared/content/site";
 import { SceneCanvas } from "../shared/three/SceneCanvas";
 import { detectQuality, isIntegratedGPU, type Quality } from "../shared/three/quality";
-import { useActiveSection, useFontStylesheet, useLayoutRefresh, useReducedMotion } from "../shared/hooks";
+import { useActiveSection, useFontStylesheet, useIsPhone, useLayoutRefresh, useReducedMotion } from "../shared/hooks";
 import { gsap, ScrollTrigger } from "../shared/gsap";
 import { useLenis, useScrollWorld } from "../shared/scroll";
 import { CityScene } from "./scene/CityScene";
@@ -18,7 +18,7 @@ import { useLoaderReveal } from "../shared/loader/useLoader";
 import { Hero } from "./sections/Hero";
 import { Intro, Why } from "./sections/Story";
 import { Rewards, Timeline, Tracks } from "./sections/Program";
-import { Judges, Partners } from "./sections/People";
+import { Judges, Organizers, Partners } from "./sections/People";
 import { More } from "./sections/More";
 import { Faq } from "./sections/Info";
 import { Register } from "./sections/Register";
@@ -26,10 +26,11 @@ import { Register } from "./sections/Register";
 import { lockScroll } from "../shared/scroll";
 import { useSpiralWatching } from "../shared/loader/useLoader";
 import "./city.css";
+import "../mobile.css";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap";
-const SECTIONS = ["top", "intro", "why", "tracks", "timeline", "rewards", "judges", "partners", "more", "register", "faq"];
+const SECTIONS = ["top", "intro", "why", "tracks", "timeline", "rewards", "judges", "partners", "organizers", "more", "register", "faq"];
 
 /** The film pipeline balances speed and sharpness by itself (`pace` in Film.tsx). */
 const cityLadder = (q: Quality) => q;
@@ -37,6 +38,7 @@ const cityLadder = (q: Quality) => q;
 export default function CityPage() {
   useFontStylesheet(FONTS);
   const reduced = useReducedMotion();
+  const phone = useIsPhone();
   const root = useRef<HTMLDivElement>(null);
   // The scene can be shown (first picture drawn, or the 9 s safety cap: the city then fades in when it
   // is done; its shaders are built in the background on a first visit); `ready` additionally waits
@@ -101,7 +103,7 @@ export default function CityPage() {
   useScrollWorld(DIRECTOR_ANCHORS, world);
   useLayoutRefresh(root);
   const onSceneActive = useCallback((on: boolean) => setSceneActive((p) => (p === on ? p : on)), []);
-  useCityMotion(root, { ready, reduced, onSceneActive });
+  useCityMotion(root, { ready, reduced, phone, onSceneActive });
 
   return (
     <div className="cy" ref={root}>
@@ -130,6 +132,7 @@ export default function CityPage() {
         <Rewards />
         <Judges />
         <Partners />
+        <Organizers />
         <More />
         <Register />
         <Faq />

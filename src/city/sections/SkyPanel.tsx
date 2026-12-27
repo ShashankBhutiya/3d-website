@@ -9,6 +9,7 @@ import { monthOf } from "../live/words";
 import { useReducedMotion } from "../../shared/hooks";
 import { lockScroll } from "../../shared/scroll";
 import { PostcardButton } from "./Postcard";
+import { Button } from "../../shared/ui/Button";
 import { WeatherCredit } from "./WeatherCredit";
 
 const HOUR = 3600000;
@@ -240,9 +241,9 @@ function LookUp({ onClose }: { onClose: () => void }) {
           <strong>Above Indore, {timeOf(ms)}</strong>
           <span>{day ? "The stars are up there by day too, behind the light. Drag to look around." : "Drag to look around."}</span>
         </p>
-        <button type="button" className="cy-btn cy-btn--warm" onClick={onClose}>
+        <Button variant="primary" onClick={onClose}>
           Back to the city
-        </button>
+        </Button>
       </div>
     </div>,
     document.body,

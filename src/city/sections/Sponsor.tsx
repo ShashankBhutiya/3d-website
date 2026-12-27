@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { sponsorship } from "../../shared/content/event";
 import { sponsorPitch } from "../../shared/content/derived";
-import { Arrow } from "./Chrome";
+import { Button } from "../../shared/ui/Button";
+import { ChipGroup, FormGroup, FormGroups, TextAreaField, TextField } from "../../shared/ui/Form";
 import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 
 /* The /sponsor page: the pitch beside the enquiry form. */
@@ -9,6 +10,7 @@ import { submitToGoogleSheet } from "../../shared/forms/googleSheets";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // same rule as registration
 const OTHER = { id: "other", title: "Something else" };
 const CHOICES = [...sponsorship.ways, OTHER];
+const WAY_OPTIONS = CHOICES.map((c) => ({ value: c.id, label: c.title }));
 
 type Field = "name" | "email" | "company";
 type Values = Record<Field, string> & { ways: string[]; message: string };
@@ -20,6 +22,10 @@ function validate(v: Values) {
   if (!EMAIL_RE.test(v.email.trim())) errors.email = "Enter a valid email, like name@company.com.";
   if (!v.company.trim()) errors.company = "Which company or organisation is this for?";
   return errors;
+}
+
+function fieldError(name: Field, v: Values) {
+  return validate(v)[name];
 }
 
 export function Sponsor() {
@@ -35,7 +41,20 @@ export function Sponsor() {
     setV((p) => ({ ...p, [name]: value }));
     if (name !== "message" && errors[name]) setErrors((e) => ({ ...e, [name]: undefined }));
   };
-  const toggle = (id: string) => setV((p) => ({ ...p, ways: p.ways.includes(id) ? p.ways.filter((w) => w !== id) : [...p.ways, id] }));
+
+  const check = (name: Field) =>
+    setErrors((current) => {
+      const message = fieldError(name, v);
+      if (!message) {
+        if (!(name in current)) return current;
+        const next = { ...current };
+        delete next[name];
+        return next;
+      }
+      return current[name] === message ? current : { ...current, [name]: message };
+    });
+
+  const setWays = (next: string | string[]) => setV((p) => ({ ...p, ways: [...(next as string[])] }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,28 +77,6 @@ export function Sponsor() {
       setIsSubmitting(false);
     }
   };
-
-  const text = (name: Field, label: string, props: React.InputHTMLAttributes<HTMLInputElement>) => (
-    <div className="cy-field">
-      <label className="cy-field__label" htmlFor={`sp-${name}`}>
-        {label}
-      </label>
-      <input
-        id={`sp-${name}`}
-        className="cy-input"
-        value={v[name]}
-        onChange={(e) => set(name, e.target.value)}
-        aria-invalid={errors[name] ? true : undefined}
-        aria-describedby={errors[name] ? `sp-${name}-error` : undefined}
-        {...props}
-      />
-      {errors[name] && (
-        <p className="cy-field__err" id={`sp-${name}-error`}>
-          {errors[name]}
-        </p>
-      )}
-    </div>
-  );
 
   return (
     <section id="sponsor" className="cy-section cy-sponsor" data-dim="0.6" aria-labelledby="cy-sponsor-title">
@@ -120,46 +117,26 @@ export function Sponsor() {
               <p className="cy-sponsor__fine">Your enquiry has been saved. The Yugma team will contact you with the next steps.</p>
             </div>
           ) : (
-            <form className="cy-form" noValidate onSubmit={submit} ref={form}>
+            <form className="fm-form cy-form" noValidate onSubmit={submit} ref={form}>
               <p className="cy-label cy-sponsor__kicker">Start a conversation</p>
-              <h2 className="cy-form__heading">Become a sponsor</h2>
-              <div className="cy-form__grid">
-                {text("name", "Your name", { autoComplete: "name", placeholder: "Ada Lovelace" })}
-                {text("email", "Work email", { type: "email", inputMode: "email", autoComplete: "email", placeholder: "you@company.com" })}
-                <div className="cy-field--full">{text("company", "Company or organisation", { autoComplete: "organization", placeholder: "Analytical Engines Ltd" })}</div>
-                <fieldset className="cy-field cy-field--full">
-                  <legend className="cy-field__label">
-                    How you'd like to help <span className="cy-dim">— pick any</span>
-                  </legend>
-                  <div className="cy-options">
-                    {CHOICES.map((c) => (
-                      <label key={c.id} className="cy-option">
-                        <input type="checkbox" name="ways" value={c.id} checked={v.ways.includes(c.id)} onChange={() => toggle(c.id)} />
-                        <span>{c.title}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                <div className="cy-field cy-field--full">
-                  <label className="cy-field__label" htmlFor="sp-message">
-                    Anything else <span className="cy-dim">— optional</span>
-                  </label>
-                  <textarea
-                    id="sp-message"
-                    className="cy-input cy-textarea"
-                    rows={3}
-                    value={v.message}
-                    onChange={(e) => set("message", e.target.value)}
-                    placeholder="What you have in mind, timelines, questions"
-                  />
-                </div>
-              </div>
+              <h2 className="fm-heading">Become a sponsor</h2>
+              <FormGroups>
+                <FormGroup title="About you">
+                  <TextField id="sp-name" name="name" label="Your name" value={v.name} onChange={(e) => set("name", e.target.value)} onBlur={() => check("name")} autoComplete="name" enterKeyHint="next" placeholder="Ada Lovelace" error={errors.name} />
+                  <TextField id="sp-email" name="email" label="Work email" type="email" inputMode="email" autoComplete="email" value={v.email} onChange={(e) => set("email", e.target.value)} onBlur={() => check("email")} placeholder="you@company.com" enterKeyHint="next" error={errors.email} />
+                  <TextField full id="sp-company" name="company" label="Company or organisation" autoComplete="organization" value={v.company} onChange={(e) => set("company", e.target.value)} onBlur={() => check("company")} placeholder="Analytical Engines Ltd" enterKeyHint="next" error={errors.company} />
+                </FormGroup>
+                <FormGroup title="How you'd like to help">
+                  <ChipGroup id="sp-ways" name="ways" label="How you'd like to help — pick any" options={WAY_OPTIONS} multiple value={v.ways} onChange={setWays} />
+                  <TextAreaField full id="sp-message" name="message" label="Anything else — optional" rows={3} value={v.message} onChange={(e) => set("message", e.target.value)} placeholder="What you have in mind, timelines, questions" autoComplete="off" />
+                </FormGroup>
+              </FormGroups>
               <div className="cy-sponsor__submit">
-                <button type="submit" className="cy-btn cy-btn--cool cy-btn--lg" disabled={isSubmitting}>
-                  {isSubmitting ? "Submitting…" : "Send enquiry"} <Arrow />
-                </button>
+                <Button type="submit" variant="primary" loading={isSubmitting} disabled={isSubmitting}>
+                  {isSubmitting ? "Submitting…" : "Send enquiry"}
+                </Button>
                 <p className="cy-sponsor__fine">{sponsorship.note}</p>
-                {submitError && <p className="cy-field__err" role="alert">{submitError}</p>}
+                {submitError && <p className="fm-alert" role="alert">{submitError}</p>}
               </div>
             </form>
           )}

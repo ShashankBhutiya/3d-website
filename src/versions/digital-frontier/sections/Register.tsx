@@ -6,46 +6,10 @@ import {
   ROLE_OPTIONS,
   TEAM_OPTIONS,
   TRACK_OPTIONS,
-  type RegistrationField,
 } from "../../../shared/registration/schema";
 import { useRegistration, type RegistrationController } from "../../../shared/registration/useRegistration";
-import { registrationMode, TallyPanel } from "../../../shared/registration/tally";
-
-function Err({ reg, name }: { reg: RegistrationController; name: RegistrationField }) {
-  const m = reg.errors[name];
-  return m ? (
-    <p className="df-field__error" id={`reg-${name}-error`}>
-      {m}
-    </p>
-  ) : null;
-}
-
-function Options({
-  reg,
-  name,
-  legend,
-  options,
-}: {
-  reg: RegistrationController;
-  name: RegistrationField;
-  legend: string;
-  options: readonly { value: string; label: string }[];
-}) {
-  return (
-    <fieldset className="df-field df-field--full" aria-describedby={reg.errors[name] ? `reg-${name}-error` : undefined}>
-      <legend className="df-field__label">{legend}</legend>
-      <div className="df-pills">
-        {options.map((o) => (
-          <label key={o.value} className="df-pill">
-            <input type="radio" name={name} value={o.value} checked={reg.values[name] === o.value} onChange={() => reg.choose(name, o.value)} />
-            <span>{o.label}</span>
-          </label>
-        ))}
-      </div>
-      <Err reg={reg} name={name} />
-    </fieldset>
-  );
-}
+import { Button } from "../../../shared/ui/Button";
+import { Checkbox, ChipGroup, FormGroup, FormGroups, SelectField, TextField } from "../../../shared/ui/Form";
 
 function AccessPass({ reg }: { reg: RegistrationController }) {
   const v = reg.values;
@@ -133,91 +97,51 @@ export function DfRegister() {
         </div>
 
         <div className="df-plate" data-df-reveal ref={plateRef}>
-          {registrationMode !== "built-in" ? (
-            <TallyPanel p="df" buttonClass="df-btn df-btn--primary df-btn--lg" linkClass="df-link" doneTitle="Your pass is claimed." />
-          ) : reg.status === "success" && reg.result ? (
+          {reg.status === "success" && reg.result ? (
             <AccessPass reg={reg} />
           ) : (
-            <form className="df-form" noValidate onSubmit={reg.handleSubmit}>
-              <div className="df-field">
-                <label className="df-field__label" htmlFor="reg-fullName">
-                  Full name
-                </label>
-                <input className="df-input" autoComplete="name" placeholder="Ada Lovelace" {...reg.field("fullName")} />
-                <Err reg={reg} name="fullName" />
-              </div>
-              <div className="df-field">
-                <label className="df-field__label" htmlFor="reg-email">
-                  Email
-                </label>
-                <input className="df-input" type="email" inputMode="email" autoComplete="email" placeholder="you@domain.com" {...reg.field("email")} />
-                <Err reg={reg} name="email" />
-              </div>
-              <div className="df-field">
-                <label className="df-field__label" htmlFor="reg-city">
-                  City
-                </label>
-                <input className="df-input" autoComplete="address-level2" placeholder="Indore" {...reg.field("city")} />
-                <Err reg={reg} name="city" />
-              </div>
-              {ASK_TRACK && (
-              <div className="df-field">
-                <label className="df-field__label" htmlFor="reg-track">
-                  Track
-                </label>
-                <select className="df-input df-select" {...reg.field("track")}>
-                  <option value="">Select a track</option>
-                  {TRACK_OPTIONS.map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
-                <Err reg={reg} name="track" />
-              </div>
-              )}
+            <form className="fm-form df-form" noValidate onSubmit={reg.handleSubmit}>
+              <FormGroups>
+                <FormGroup title="About you">
+                  <TextField label="Full name" error={reg.errors.fullName} {...reg.field("fullName")} autoComplete="name" enterKeyHint="next" placeholder="Ada Lovelace" />
+                  <TextField label="Email" error={reg.errors.email} {...reg.field("email")} type="email" inputMode="email" autoComplete="email" enterKeyHint="next" placeholder="you@domain.com" />
+                  <TextField label="City" error={reg.errors.city} {...reg.field("city")} autoComplete="address-level2" enterKeyHint="next" placeholder="Indore" />
+                  {ASK_TRACK && (
+                    <SelectField full label="Track" error={reg.errors.track} {...reg.field("track")} autoComplete="off">
+                      <option value="">Select a track</option>
+                      {TRACK_OPTIONS.map((t) => (
+                        <option key={t.value} value={t.value}>
+                          {t.label}
+                        </option>
+                      ))}
+                    </SelectField>
+                  )}
+                  <ChipGroup id="reg-role" name="role" label="Your role" options={ROLE_OPTIONS} value={reg.values.role} onChange={(next) => reg.choose("role", String(next))} onBlur={() => reg.blurField("role")} error={reg.errors.role} />
+                </FormGroup>
+                <FormGroup title="Experience">
+                  <ChipGroup id="reg-teamStatus" name="teamStatus" label="Team" options={TEAM_OPTIONS} value={reg.values.teamStatus} onChange={(next) => reg.choose("teamStatus", String(next))} onBlur={() => reg.blurField("teamStatus")} error={reg.errors.teamStatus} />
+                  {reg.values.teamStatus === "have-team" && (
+                    <TextField full label="Team name" error={reg.errors.teamName} {...reg.field("teamName")} placeholder="Null Pointers" autoComplete="organization" enterKeyHint="next" />
+                  )}
+                  <ChipGroup id="reg-experience" name="experience" label="Hackathon experience" options={EXPERIENCE_OPTIONS} value={reg.values.experience} onChange={(next) => reg.choose("experience", String(next))} onBlur={() => reg.blurField("experience")} error={reg.errors.experience} />
+                  <TextField full label="GitHub or portfolio URL *" error={reg.errors.portfolio} {...reg.field("portfolio")} type="url" inputMode="url" autoComplete="url" enterKeyHint="done" placeholder="https://github.com/you" />
+                </FormGroup>
+              </FormGroups>
 
-              <Options reg={reg} name="role" legend="Your role" options={ROLE_OPTIONS} />
-              <Options reg={reg} name="teamStatus" legend="Team" options={TEAM_OPTIONS} />
-              {reg.values.teamStatus === "have-team" && (
-                <div className="df-field df-field--full">
-                  <label className="df-field__label" htmlFor="reg-teamName">
-                    Team name
-                  </label>
-                  <input className="df-input" placeholder="Null Pointers" {...reg.field("teamName")} />
-                  <Err reg={reg} name="teamName" />
-                </div>
-              )}
-              <Options reg={reg} name="experience" legend="Hackathon experience" options={EXPERIENCE_OPTIONS} />
-
-              <div className="df-field df-field--full">
-                <label className="df-field__label" htmlFor="reg-portfolio">
-                  GitHub or portfolio <span className="df-optional">Optional</span>
-                </label>
-                <input className="df-input" inputMode="url" placeholder="github.com/you" {...reg.field("portfolio")} />
-                <Err reg={reg} name="portfolio" />
-              </div>
-
-              <div className="df-field df-field--full df-checks">
-                <label className="df-check">
-                  <input {...reg.checkbox("acceptCoc")} />
-                  <span>
-                    I agree to the <a href="#faq">code of conduct</a> and event rules.
-                  </span>
-                </label>
-                <Err reg={reg} name="acceptCoc" />
-              </div>
+              <Checkbox id="reg-acceptCoc" name="acceptCoc" full checked={reg.values.acceptCoc} onChange={(checked) => reg.setChecked("acceptCoc", checked)} onBlur={() => reg.blurField("acceptCoc")} error={reg.errors.acceptCoc}>
+                I agree to the <a href="#faq">code of conduct</a> and event rules.
+              </Checkbox>
 
               {reg.serverError && (
-                <p className="df-form__alert" role="alert">
+                <p className="fm-alert" role="alert">
                   {reg.serverError}
                 </p>
               )}
 
-              <div className="df-field--full">
-                <button type="submit" className="df-btn df-btn--primary df-btn--lg df-btn--block" disabled={reg.status === "submitting"}>
+              <div>
+                <Button type="submit" variant="primary" block loading={reg.status === "submitting"} disabled={reg.status === "submitting"}>
                   {reg.status === "submitting" ? "Registering…" : `Register for ${event.name}`}
-                </button>
+                </Button>
               </div>
             </form>
           )}

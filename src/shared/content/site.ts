@@ -49,7 +49,7 @@ export const joinPage = {
   path: "/join",
   file: "join.html",
   title: `Volunteer or join the core team · ${event.name}`,
-  description: `Help run ${event.name}, the ${kind} in ${event.location.city}. Join the core team (paid stipend, a serious time commitment) or volunteer at the event (certificate). Teams, timeline and how to apply.`,
+  description: `Help run ${event.name}, the ${kind} in ${event.location.city}. Join the core team (performance-based stipend of ₹5,000 to ₹15,000 for selected roles, a serious time commitment) or volunteer at the event (certificate). Teams, timeline and how to apply.`,
 } as const;
 
 export const criteriaPage = {
@@ -74,7 +74,6 @@ export const MOVED_SECTIONS: Record<string, string> = {
   "#schedule": `${criteriaPage.path}#schedule`,
   "#sponsor": sponsorPage.path,
   "#join": joinPage.path,
-  "#organizers": `${joinPage.path}#organizers`,
 };
 
 /** Earlier design explorations: kept online, kept out of search results. */

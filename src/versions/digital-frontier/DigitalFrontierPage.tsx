@@ -19,6 +19,7 @@ import { DfAbout, DfFaq, DfJudges, DfManifesto, DfPartners, DfPrizes, DfSchedule
 import { DfRegister } from "./sections/Register";
 import { useFrontierMotion } from "./useFrontierMotion";
 import "./digital-frontier.css";
+import "../../mobile.css";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..800&family=Instrument+Serif:ital@0;1&display=swap";

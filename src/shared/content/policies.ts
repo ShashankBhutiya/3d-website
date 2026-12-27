@@ -19,13 +19,14 @@ import { event } from "./event";
  * organisers on 29 Nov 2026.
  *
  * Community-partner lines (collect / share / cookies) added at the organisers' request, 25 Dec 2026.
+ * Tally removed from the providers list, 27 Dec 2026: all registrations use the site's own forms.
  *
  * Inline links use [label](/path) or [label](mailto:…); both the pages and the static HTML render them.
  */
 
 export const policiesApproved = true;
 
-export const policiesUpdated = { label: "25 December 2026", iso: "2026-12-25" };
+export const policiesUpdated = { label: "27 December 2026", iso: "2026-12-27" };
 
 /** Facts only the organisers can supply. */
 export const business = {
@@ -207,7 +208,7 @@ export const privacy: Policy = {
       id: "share",
       title: "Who we share it with",
       items: [
-        `Service providers who help us run the event: Vercel (website hosting), Google (Google Sheets, where registrations are kept), Tally (registration and travel forms), ${business.gateway ? `${business.gateway} (payments)` : "our payment partner"} and our email provider. They may use your information only to provide their service to us.`,
+        `Service providers who help us run the event: Vercel (website hosting), Google (Google Sheets, where registrations are kept), ${business.gateway ? `${business.gateway} (payments)` : "our payment partner"} and our email provider. They may use your information only to provide their service to us.`,
         `Event partners, only if you agree to it, for example by opting in on the registration form.`,
         "Community partners get totals only: how many people registered, paid or were refunded through their link, and what we owe them. They never get your name, phone number or email address from us.",
         "Other participants from your city who've also signed up to travel together: your name, city and the contact details you gave on that form.",

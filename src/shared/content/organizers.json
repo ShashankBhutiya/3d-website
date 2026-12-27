@@ -1,4 +1,26 @@
 {
-  "_help": "Meet the organizers. Add one object per person to \"people\". Leave empty to show \"Announcing soon\". Fields: name, title (role on the team), linkedin (full URL), photo (optional: image path like /people/asha.jpg, put the file in public/people/; without it a monogram card is shown).",
-  "people": []
+  "_help": "Meet the organizers. Each card opens an in-theme profile dialog. Fields: name, title, bio, linkedin (full URL), photo (path under public/).",
+  "people": [
+    {
+      "name": "Shashank Bhutiya",
+      "title": "Founder and organizer",
+      "bio": "Shashank likes turning real problems into working products. He has worked on BetterCar, an IoT fuel monitoring system that helps businesses track fuel use and prevent theft. At Yugma, he wants builders to leave with something that works, not just a pitch.",
+      "linkedin": "https://www.linkedin.com/in/shashankbhutiya/",
+      "photo": "/people/shashank-bhutiya.png"
+    },
+    {
+      "name": "Vanshika Raghuvanshi",
+      "title": "Community and partnerships",
+      "bio": "Vanshika leads community and partnerships at Yugma 1.0, bringing experience in digital marketing and community conversations. Vanshika has participated in the AI Impact Summit 2026 and wants every participant to make meaningful connections at the event.",
+      "linkedin": "https://www.linkedin.com/in/vanshika-raghuvanshi-481340232/",
+      "photo": "/people/vanshika-raghuvanshi.jpg"
+    },
+    {
+      "name": "Dhruv Kumar Pandit",
+      "title": "Technology and community",
+      "bio": "Dhruv looks after technology and community at Yugma 1.0. With a background in computer science and AI, Dhruv is currently developing his own startup, Akshal. At the hackathon, come to Dhruv for technical and community help.",
+      "linkedin": "https://www.linkedin.com/in/dhruvkp2007/",
+      "photo": "/people/dhruv-kumar-pandit.jpg"
+    }
+  ]
 }

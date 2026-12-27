@@ -265,10 +265,6 @@
   margin-top: 10px;
 }
 
-.cy-join .cy-rules-bar__cta {
-  text-decoration: none;
-}
-
 /* ---------- Responsive ---------------------------------------------------- */
 @media (max-width: 920px) {
   .cy-join-tower {
@@ -315,3 +311,113 @@
     font-size: 10px;
   }
 }
+
+/* Phones (below 640px) — calm scale, from the --m-* tokens in index.css. */
+@media (max-width: 639.98px) {
+  .cy-join-rewards {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+  }
+  .cy-join-rewards li,
+  .cy-join-rewards li + li {
+    gap: 2px;
+    padding: 8px 0 0;
+    border-left: 0;
+  }
+  .cy-join-rewards li + li {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .cy-join-rewards strong {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-join-tower {
+    max-width: 110px;
+    margin: 16px auto 8px;
+    opacity: 0.7;
+  }
+  .cy-join-tower__mast,
+  .cy-join-tower__win.is-vol,
+  .cy-join-tower__win.is-core {
+    filter: none;
+  }
+  .cy-join-tower__win.is-vol,
+  .cy-join-tower__win.is-core {
+    animation: none !important;
+    opacity: 1;
+  }
+  .cy-join-tower__key {
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: var(--m-label);
+  }
+  .cy-join-paths {
+    padding-top: var(--m-section);
+  }
+  .cy-join-paths__grid {
+    margin-top: 16px;
+  }
+  .cy-join-path,
+  .cy-join-path + .cy-join-path {
+    padding: 20px 0;
+  }
+  .cy-join-path__reward {
+    margin-top: 8px;
+    font-size: var(--m-h2);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-join-path__summary {
+    margin-top: 10px;
+    font-size: var(--m-body);
+  }
+  .cy-join-path__cols {
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .cy-join-path__teams-label {
+    margin-top: 20px !important;
+    padding-bottom: 8px;
+  }
+  .cy-join-teams li {
+    gap: 2px 10px;
+    padding: 10px 0;
+  }
+  .cy-join-teams strong {
+    font-size: var(--m-body);
+  }
+  .cy-join-teams span {
+    font-size: 14px;
+  }
+  .cy-join-compare {
+    margin-top: var(--m-section);
+  }
+  .cy-join-compare table {
+    margin-top: 12px;
+  }
+  .cy-join-compare th,
+  .cy-join-compare td {
+    padding: 10px 8px 10px 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .cy-join-compare thead th {
+    font-size: var(--m-body);
+    line-height: 1.3;
+  }
+  .cy-join-compare tbody th {
+    padding-top: 12px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .cy-join-rule {
+    margin-top: 16px;
+    padding: 12px;
+    font-size: var(--m-body);
+  }
+  .cy-join .m-accordion {
+    margin-top: 16px;
+  }
+}
+

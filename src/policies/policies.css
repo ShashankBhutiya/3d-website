@@ -108,3 +108,45 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phones (below 640px) — calm scale, from the --m-* tokens in index.css. */
+@media (max-width: 639.98px) {
+  .cy-policy-hero {
+    padding-bottom: 20px;
+  }
+  .cy-policy-hero__title {
+    margin-top: 12px;
+    max-width: none;
+    font-size: var(--m-h1);
+    line-height: var(--m-lh-heading);
+    letter-spacing: 0;
+  }
+  .cy-policy .cy-rules-hero__meta {
+    gap: 8px 12px;
+  }
+  .cy-policy-draft {
+    padding: 2px 8px;
+  }
+  .cy-policy-items li {
+    padding: 10px 0 10px 24px;
+  }
+  .cy-policy-items li::before {
+    top: 1.35em;
+    width: 10px;
+  }
+  .cy-policy-card dl {
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .cy-policy-card dd {
+    margin-top: 4px;
+    font-size: var(--m-body);
+  }
+  .cy-policy-card dd.is-missing {
+    font-size: var(--m-label);
+  }
+  .cy-policy-end p {
+    max-width: none;
+  }
+}
+

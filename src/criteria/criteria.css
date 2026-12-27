@@ -42,3 +42,27 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Phones (below 640px) — calm scale, from the --m-* tokens in index.css. */
+@media (max-width: 639.98px) {
+  .cy-criteria__round {
+    padding-top: var(--m-section);
+  }
+  .cy-criteria__grid {
+    gap: 24px;
+  }
+  .cy-criteria__prize-label {
+    margin-top: 20px;
+  }
+  .cy-criteria__fine {
+    margin-top: 10px;
+    font-size: var(--m-body);
+  }
+  .cy-criteria .cy-schedule {
+    padding: var(--m-section) 0 0;
+  }
+  .cy-criteria__end {
+    margin-top: var(--m-section);
+  }
+}
+

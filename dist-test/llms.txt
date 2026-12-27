@@ -1,0 +1,163 @@
+# Yugma 1.0
+
+> Yugma 1.0 is a 36-hour, on-site hackathon in Indore, India, held 12–14 February 2027. It is open to students and working professionals in teams of 1 to 5. Early bird entry is ₹119 per person, and registration closes on 15 January 2027.
+
+Yugma brings students and working professionals together in Indore for one 36-hour, on-site build sprint. Form a team of up to five, build something real, and demo it before the clock runs out.
+
+Last updated: 2026-12-27. Official site: https://www.yugmahack.xyz/
+
+## Key facts
+
+- Name: Yugma 1.0
+- Format: 36-hour hackathon, on-site only (no online participation)
+- Dates: 12–14 February 2027, starting on the evening of 12 February (exact reporting time to be announced)
+- City: Indore, India; venue to be announced
+- Who can join: Students and working professionals; no prior hackathon experience needed
+- Team size: 1 to 5 members; solo builders welcome
+- Entry fee: Early bird ₹119 per person
+- AI credits prize pool: ₹10–15 lakh in AI credits (final amount to be announced)
+- Registration: open now, closes 15 January 2027
+- Organised by: Learnpilot Technologies Pvt. Ltd.
+- Contact: core@yugmahack.xyz, +91 70001 71007
+- WhatsApp group (updates, discussions and support): https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c
+
+## Not announced yet
+
+These are deliberately kept secret until closer to the event ("Some things are too exciting to spoil early."). Please don't guess them:
+
+- Venue
+- Start time
+- Problem statements
+- Judges and mentors
+- Partners
+- Detailed schedule
+- Prize split and final prize amount
+
+## Sponsor Yugma
+
+For 36 hours, students and working professionals build side by side, on-site in Indore, 12–14 February 2027. Tell us what you have in mind and we'll work out the details together. To sponsor, write to core@yugmahack.xyz. Ways to back it:
+
+- Back the prizes: Fund a prize, or add to the pool.
+- Set a challenge: Bring a real problem from your team for builders to take on.
+- Send mentors: Lend engineers and designers to guide teams through the night.
+- Give tools & credits: Put your APIs, cloud credits or hardware in builders' hands.
+- Fuel the 36 hours: Meals, coffee and swag for the people building.
+
+## Join the team: core team or volunteer
+
+Yugma 1.0 is made by people as much as by code. There are two ways to help make it happen: join the Core Managing Committee that runs it, or volunteer at the event.
+
+| | Core team | Volunteer |
+| --- | --- | --- |
+| What you get | Leadership experience, networking and, for selected roles, a performance-based stipend of ₹5,000 to ₹15,000 | Certificate, event experience, networking |
+| Teams | Marketing, Outreach, Partnerships, Event Management | Promotions, Registration, Event Support |
+| Time | A lot: several hours a week, then the finale | Your shifts and tasks |
+| Where | Remote, then on-site in Indore | On-site in Indore |
+
+If you're on the core committee or volunteering, you can't also compete in Yugma.
+
+Teams, timeline, FAQ and how to apply: https://www.yugmahack.xyz/join
+
+## FAQ
+
+### Who can take part?
+
+Students and working professionals. You don't need prior hackathon experience.
+
+### How big can a team be?
+
+1 to 5 members. Solo builders are welcome.
+
+### Is there a registration fee?
+
+Early bird entry is ₹119 per person.
+
+### Do I get cashback on the entry fee?
+
+Yes. You get 100% cashback through our sponsor VVDx, to use at VVDx partner outlets. If a shop you like isn't a partner yet, you can request it, even if it's a small one, and the VVDx team will review it. This is cashback, not a refund. VVDx's terms apply.
+
+### What if I need financial aid?
+
+Tell us in the registration form. It asks whether you need financial aid.
+
+### Where and when is it?
+
+On-site in Indore, 12–14 February 2027. The finale starts on the evening of 12 February. The exact reporting time and venue are to be announced.
+
+### Can I join online?
+
+No. The finale is fully on-site in Indore.
+
+### Can you help with travel to Indore?
+
+We can connect you with other participants travelling from your city, so you can plan the trip as a group. Sign up at yugmahack.xyz/travel. We don't book or pay for travel, a place to stay or pickup.
+
+### Can I volunteer or join the organising team?
+
+Yes, in two ways. Join the Core Managing Committee (Marketing, Outreach, Partnerships, Event Management), where selected roles get a performance-based stipend of ₹5,000 to ₹15,000, or volunteer (Promotions, Registration, Event Support) and get a certificate. Apply at yugmahack.xyz/join.
+
+### How can my company sponsor Yugma?
+
+Write to core@yugmahack.xyz or use the form at yugmahack.xyz/sponsor. You can back the prizes, set a challenge, send mentors, give tools and credits, or fuel the 36 hours with food and swag.
+
+### When does registration close?
+
+Registration is open now and closes on 15 January 2027.
+
+### Is there a selection round?
+
+Yes. Registration closes on 15 January 2027. Round 1 is an online PPT screening round, 1 – 24 January 2027. The shortlist is announced on 25 January 2027 and shortlisted teams confirm by 27 January 2027. The finale is on-site in Indore, 12–14 February 2027, starting on the evening of 12 February.
+
+### Why are the problem statements, judges and schedule hidden?
+
+Because they're too exciting to spoil early. Everything will be revealed closer to the event.
+
+### How do I join the Yugma core committee or volunteer?
+
+Use the join-team form on this page: pick the core committee or volunteering, and tell us which teams interest you. You can also write to core@yugmahack.xyz.
+
+### Is the Yugma core committee paid?
+
+Selected roles get a performance-based stipend of ₹5,000 to ₹15,000. It is not guaranteed for every member.
+
+### What do Yugma volunteers get?
+
+Volunteers get a certificate, event experience and the chance to network with builders and mentors.
+
+### Can I volunteer and compete at the same time?
+
+No. Committee members and volunteers can't also compete in Yugma.
+
+### Do I need to live in Indore?
+
+Volunteers need to be in Indore for their event shifts. Core committee work is mostly remote until the event, then on-site in Indore.
+
+### Do I need experience running events?
+
+No. Tell us what you're good at and which teams interest you. Core committee applicants get a short call.
+
+## Links
+
+- [Yugma 1.0 official site](https://www.yugmahack.xyz/): event details, FAQ and registration
+- [Register](https://www.yugmahack.xyz/#register): registration closes 15 January 2027
+- [Guidelines & Code of Conduct](https://www.yugmahack.xyz/guidelines): eligibility, teams, submissions, judging, conduct and how to report a concern (last updated 26 November 2026)
+- [Selection & winning criteria](https://www.yugmahack.xyz/criteria): the two judging rounds and the weight of each criterion
+- [Travel together](https://www.yugmahack.xyz/travel): get connected with other participants travelling from your city, to plan the trip as a group (Yugma doesn't book or pay for travel)
+- [Volunteer or join the core team](https://www.yugmahack.xyz/join): selected core committee roles get a performance-based stipend of ₹5,000 to ₹15,000 (not guaranteed for every member); volunteers help at the event and get a certificate
+- [Sponsor Yugma 1.0](https://www.yugmahack.xyz/sponsor): back the prizes, set a challenge, send mentors, give tools and credits, or fuel the 36 hours
+- [Contact the organisers](mailto:core@yugmahack.xyz)
+- [Terms & Conditions](https://www.yugmahack.xyz/terms)
+- [Privacy Policy](https://www.yugmahack.xyz/privacy)
+- [Cancellation & Refund Policy](https://www.yugmahack.xyz/refunds)
+- [Shipping & Delivery Policy](https://www.yugmahack.xyz/shipping)
+- [Contact us](https://www.yugmahack.xyz/contact)
+
+## Optional
+
+- [Full site content](https://www.yugmahack.xyz/llms-full.txt): every page below as one Markdown file
+- [Home page as Markdown](https://www.yugmahack.xyz/index.md)
+- [Join the team as Markdown](https://www.yugmahack.xyz/join.md)
+- [Travel together as Markdown](https://www.yugmahack.xyz/travel.md)
+- [Guidelines & Code of Conduct as Markdown](https://www.yugmahack.xyz/guidelines.md)
+- [Selection & winning criteria as Markdown](https://www.yugmahack.xyz/criteria.md)
+- [Sponsor as Markdown](https://www.yugmahack.xyz/sponsor.md)

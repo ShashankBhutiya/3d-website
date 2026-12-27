@@ -7,6 +7,12 @@ export const ORDER_ID = /^yugma_[a-z0-9_]+$/i;
 const PARTICIPANT_FIELDS = ["fullName", "role", "teamStatus", "teamName", "phone", "whatsapp", "email", "city", "experience", "heard", "teamMembers", "portfolio", "linkedin", "travel", "idea", "aid", "terms"];
 const MEMBER_FIELDS = ["name", "github", "linkedin"];
 
+/** Same URL patterns as src/shared/registration/schema.ts. */
+const GITHUB_URL_RE = /^(https?:\/\/)?(www\.)?github\.com\/[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?(?:\/[A-Za-z0-9._-]+)?\/?$/i;
+const LINKEDIN_URL_RE = /^(https?:\/\/)?(www\.)?linkedin\.com\/in\/[A-Za-z0-9](?:[A-Za-z0-9-]{0,98}[A-Za-z0-9])?\/?$/i;
+const PORTFOLIO_URL_RE = /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(?::\d{1,5})?(\/\S*)?$/i;
+const validPortfolio = (value) => GITHUB_URL_RE.test(value) || PORTFOLIO_URL_RE.test(value);
+
 function send(res, status, body) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json");
@@ -92,6 +98,16 @@ async function createOrder(req, res) {
     return send(res, 400, { message: "A valid name, email and 10-digit phone number are required." });
   }
   if (memberCount < 1 || memberCount > 5) return send(res, 400, { message: "A team must contain between 1 and 5 members." });
+  const portfolio = String(body.portfolio || "").trim();
+  const linkedin = String(body.linkedin || "").trim();
+  const teamProfilesOk = body.teamStatus !== "I have a team" || teamMembers.every((member) => {
+    const github = String(member?.github || "").trim();
+    const memberLinkedin = String(member?.linkedin || "").trim();
+    return GITHUB_URL_RE.test(github) && LINKEDIN_URL_RE.test(memberLinkedin);
+  });
+  if (!validPortfolio(portfolio) || !LINKEDIN_URL_RE.test(linkedin) || !teamProfilesOk) {
+    return send(res, 400, { message: "Add a valid GitHub or portfolio URL and a valid LinkedIn profile URL." });
+  }
 
   // Which community partner sent them. Unknown or switched-off ones are dropped, never refused. It is kept
   // on the Cashfree order too: the sheet can be written to by anyone, so payouts are counted from there.

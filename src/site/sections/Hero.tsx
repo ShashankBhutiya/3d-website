@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 import { daysUntilStart, event } from "../../shared/content/event";
 import { pad, useCountdown } from "../../shared/hooks";
 import { goTo } from "../scroll";
-import { startRegistration } from "../../shared/registration/tally";
+import { startRegistration } from "../../shared/registration/start";
 import { world } from "../scene/world";
-import { Arrow } from "./Chrome";
+import { Button } from "../../shared/ui/Button";
 import { CollaborationBrand } from "../../shared/components/CollaborationBrand";
 
 /**
@@ -120,10 +120,9 @@ export function Hero() {
           {event.coordinates}
         </p>
         <div className="mx-hero__actions" data-hero="fade">
-          <button type="button" className="mx-btn mx-btn--signal mx-btn--lg" onClick={() => startRegistration(() => goTo("register"))}>
+          <Button variant="primary" onClick={() => startRegistration(() => goTo("register"))}>
             Register now
-            <Arrow />
-          </button>
+          </Button>
           <button type="button" className="mx-link" onClick={() => goTo("intro")}>
             Explore the event
           </button>

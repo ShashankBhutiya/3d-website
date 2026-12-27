@@ -332,7 +332,14 @@ class FilmPipeline {
 
   render(scene: THREE.Scene, camera: THREE.PerspectiveCamera, dt: number, reduced: boolean) {
     const { gl, m, o } = this;
-    if (!this.scene) return;
+    // A mobile canvas can report a zero drawing size for a frame while its
+    // WebGL surface is being attached or resized. Do not enter the post-FX
+    // passes until the render targets exist; otherwise an empty bloom level
+    // causes the mobile renderer to throw and leaves the page visually stale.
+    if (!this.scene || !this.levels.length) {
+      this.watch.stop();
+      return;
+    }
     this.frame++;
     const tone = gl.toneMapping;
     gl.toneMapping = THREE.NoToneMapping;

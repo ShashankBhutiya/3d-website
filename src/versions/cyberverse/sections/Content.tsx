@@ -2,6 +2,8 @@ import { useId, useState } from "react";
 import { event, faqs, judges, partners, schedule, sealed, stats, tracks } from "../../../shared/content/event";
 import { initials } from "../../../shared/components/utils";
 import { Cipher, Redacted, SealStamp } from "../../../shared/components/Sealed";
+import { Button } from "../../../shared/ui/Button";
+import { useIsPhone } from "../../../shared/hooks";
 
 /** An encrypted holo-panel for anything the organisers are keeping secret. */
 function CvSealed({ label, body, bars = [88, 64, 76] }: { label: string; body?: string; bars?: number[] }) {
@@ -290,9 +292,9 @@ export function CvPartners() {
         </div>
         <div className="cv-container">
           <SectionHead id="cv-partners-title" label="Partners" title="Under wraps" intro={sealed.partners.body} />
-          <a className="cv-btn cv-btn--ghost" href={`mailto:${event.contactEmail}?subject=${encodeURIComponent(`Partnering with ${event.name}`)}`}>
+          <Button href={`mailto:${event.contactEmail}?subject=${encodeURIComponent(`Partnering with ${event.name}`)}`} variant="secondary">
             {sealed.partners.cta}
-          </a>
+          </Button>
           <SealStamp p="cv" />
         </div>
       </section>
@@ -332,7 +334,8 @@ export function CvPartners() {
 }
 
 export function CvFaq() {
-  const [open, setOpen] = useState<number | null>(0);
+  const phone = useIsPhone();
+  const [open, setOpen] = useState<number | null>(phone ? null : 0);
   return (
     <section id="faq" className="cv-section" data-scrim="0.66" aria-labelledby="cv-faq-title">
       <div className="cv-container cv-faq-wrap">

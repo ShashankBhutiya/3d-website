@@ -1,8 +1,9 @@
 import { daysUntilStart, event } from "../../../shared/content/event";
 import { pad, useCountdown } from "../../../shared/hooks";
 import { scrollToId } from "../../../shared/components/utils";
-import { startRegistration } from "../../../shared/registration/tally";
+import { startRegistration } from "../../../shared/registration/start";
 import { CollaborationBrand } from "../../../shared/components/CollaborationBrand";
+import { Button } from "../../../shared/ui/Button";
 
 export function CvHero() {
   const c = useCountdown(event.startISO);
@@ -49,15 +50,12 @@ export function CvHero() {
           </div>
         </dl>
         <div className="cv-hero__ctas" data-hero="fade">
-          <button type="button" className="cv-btn cv-btn--primary cv-btn--lg" onClick={() => startRegistration(() => scrollToId("register"))}>
+          <Button variant="primary" onClick={() => startRegistration(() => scrollToId("register"))}>
             Register now
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
-              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-            </svg>
-          </button>
-          <button type="button" className="cv-btn cv-btn--ghost cv-btn--lg" onClick={() => scrollToId("tracks")}>
+          </Button>
+          <Button variant="secondary" onClick={() => scrollToId("tracks")}>
             Explore tracks
-          </button>
+          </Button>
         </div>
       </div>
 

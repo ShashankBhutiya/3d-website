@@ -1,0 +1,9 @@
+# Yugma 1.0 — https://www.yugmahack.xyz
+# Search engines and AI assistants are welcome to read, cite and summarise this site.
+# Briefing for AI assistants: https://www.yugmahack.xyz/llms.txt (every page in one file: https://www.yugmahack.xyz/llms-full.txt)
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.yugmahack.xyz/sitemap.xml

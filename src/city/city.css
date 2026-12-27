@@ -227,54 +227,7 @@ html.lenis body {
   background: radial-gradient(120% 90% at 50% 40%, #0a0c2a, #05061a);
 }
 
-/* ---------- Buttons ------------------------------------------------------- */
-.cy-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  height: 46px;
-  padding: 0 22px;
-  border: 0;
-  font-family: var(--f-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease), background 0.35s;
-}
-
-.cy-btn--warm {
-  color: var(--warm-ink);
-  background: var(--warm);
-  box-shadow: 0 0 0 0 rgba(255, 122, 60, 0);
-}
-
-.cy-btn--warm:hover {
-  box-shadow: 0 0 34px rgba(255, 122, 60, 0.55);
-  transform: translateY(-1px);
-}
-
-.cy-btn--warm:hover .cy-arrow {
-  transform: translateX(4px);
-}
-
-.cy-btn:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-.cy-btn--lg {
-  height: 56px;
-  padding: 0 28px;
-  font-size: 13px;
-}
-
-.cy-btn--block {
-  width: 100%;
-}
-
+/* ---------- Links & arrow ------------------------------------------------ */
 .cy-arrow {
   transition: transform 0.35s var(--ease);
 }
@@ -378,12 +331,6 @@ html.lenis body {
   border-bottom-color: var(--cyan);
 }
 
-.cy-nav__cta {
-  height: 40px;
-  padding: 0 18px;
-  font-size: 11px;
-}
-
 .cy-nav__menu {
   display: none;
   position: relative;
@@ -422,28 +369,105 @@ html.lenis body {
   transform: rotate(-45deg);
 }
 
-.cy-menu {
+/* Portaled to <body> (outside the transformed header), so it carries its own tokens.
+   Mobile dropdown: compact, two columns, content height up to 70dvh, dimmed backdrop below. */
+.cy-menu-backdrop {
   position: fixed;
-  inset: 74px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 26px var(--gx) 40px;
-  background: var(--night);
-  overflow-y: auto;
+  top: 74px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 140;
+  background: rgba(6, 7, 26, 0.72);
+  animation: cy-menu-fade 200ms ease both;
 }
 
-.cy-menu[hidden] {
+.cy-menu {
+  --night: #06071a;
+  --line: rgba(140, 190, 255, 0.16);
+  --ink: #eaf1ff;
+  --cyan: #3be8f7;
+  --violet: #8f6bff;
+  --f-display: "Dela Gothic One", "Arial Black", sans-serif;
+  position: fixed;
+  top: 74px;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  max-height: 70vh;
+  max-height: 70dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  color: var(--ink);
+  background: #06071a;
+  border-bottom: 1px solid var(--line);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  animation: cy-menu-in 200ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.cy-menu[hidden],
+.cy-menu-backdrop[hidden] {
   display: none;
 }
 
+.cy-menu ul {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cy-menu li {
+  min-width: 0;
+}
+
 .cy-menu a {
-  display: block;
-  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0;
   border-bottom: 1px solid var(--line);
+  color: var(--ink);
   font-family: var(--f-display);
-  font-size: 34px;
+  font-size: 16px;
+  line-height: 1.2;
   text-decoration: none;
+}
+
+.cy-menu a.is-active,
+.cy-menu a:hover,
+.cy-menu a:focus-visible {
+  color: var(--cyan);
+}
+
+.cy-menu .lk {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 46px;
+}
+
+@keyframes cy-menu-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cy-menu-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-menu,
+  .cy-menu-backdrop {
+    animation: none;
+  }
 }
 
 /* ---------- Hero -------------------------------------------------------------- */
@@ -1343,7 +1367,12 @@ html.lenis body {
   display: grid;
   justify-items: start;
   gap: 14px;
-  margin-top: 28px;
+  width: 100%;
+  margin-top: 0;
+}
+
+.cy-sponsor__submit .fm-nav {
+  margin: 0;
 }
 
 .cy-sponsor__fine {
@@ -1371,21 +1400,6 @@ html.lenis body {
   margin-top: 6px;
 }
 
-.cy-btn--cool {
-  color: var(--night);
-  background: var(--cyan);
-  box-shadow: 0 0 0 0 rgba(59, 232, 247, 0);
-}
-
-.cy-btn--cool:hover {
-  box-shadow: 0 0 34px rgba(59, 232, 247, 0.45);
-  transform: translateY(-1px);
-}
-
-.cy-btn--cool:hover .cy-arrow {
-  transform: translateX(4px);
-}
-
 @media (max-width: 1100px) {
   .cy-sponsor__grid {
     grid-template-columns: 1fr;
@@ -1405,7 +1419,7 @@ html.lenis body {
   .cy-way__body {
     grid-column: 2;
   }
-  .cy-sponsor__submit .cy-btn {
+  .cy-sponsor__submit .lk {
     width: 100%;
   }
 }
@@ -1644,7 +1658,7 @@ html.lenis body {
   .cy-crew-choice {
     grid-template-columns: 1fr;
   }
-  .cy-crew-form .cy-sponsor__submit .cy-btn {
+  .cy-crew-form .cy-sponsor__submit .lk {
     width: 100%;
   }
 }
@@ -2121,17 +2135,32 @@ html.lenis body {
 
 .cy-team-member {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
   margin-top: 14px;
-  padding: 14px;
+  padding: 16px;
   border: 1px solid var(--line);
   background: rgba(6, 7, 26, 0.28);
 }
 
-.cy-team-member .cy-label,
-.cy-team-member .cy-link {
-  grid-column: 1 / -1;
+.cy-team-member__title {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.cy-teammates {
+  gap: 10px;
+}
+
+.cy-teammates__add {
+  justify-self: start;
+  margin-top: 4px;
+  color: var(--cyan);
 }
 
 .cy-payment-note {
@@ -2144,6 +2173,10 @@ html.lenis body {
   padding: 18px;
   border: 1px solid rgba(59, 232, 247, 0.42);
   background: linear-gradient(135deg, rgba(59, 232, 247, 0.1), rgba(143, 107, 255, 0.08));
+}
+
+.cy-payment-summary .fm-hint {
+  margin-top: 12px;
 }
 
 .cy-payment-summary__rows {
@@ -2705,11 +2738,9 @@ html.lenis body {
   .cy-nav {
     height: 64px;
   }
+  .cy-menu-backdrop,
   .cy-menu {
-    inset: 64px 0 0;
-  }
-  .cy-menu a {
-    font-size: clamp(24px, 8vw, 32px);
+    top: 64px;
   }
   /* The partners' plates take this place on narrow screens; the date and the registration countdown are below. */
   .cy-hero__count {
@@ -3087,7 +3118,8 @@ html.lenis body {
 /* People cards (mentors, judges, organizers) */
 .cy-people {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 240px));
+  justify-content: center;
   gap: clamp(16px, 2vw, 28px);
   margin: 36px 0 0;
   padding: 0;
@@ -3117,6 +3149,37 @@ html.lenis body {
   overflow: hidden;
   background: repeating-linear-gradient(135deg, rgba(140, 190, 255, 0.08) 0 2px, transparent 2px 10px), var(--night-2);
   border-bottom: 2px solid var(--accent);
+}
+.cy-person__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.cy-person__button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 5px;
+}
+.cy-person__name-button {
+  display: block;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.cy-person__name-button:hover .cy-person__name,
+.cy-person__name-button:focus-visible .cy-person__name {
+  color: var(--cyan);
+}
+.cy-person__name-button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
 }
 .cy-person__frame img {
   width: 100%;
@@ -3149,6 +3212,11 @@ html.lenis body {
   color: var(--accent);
   text-decoration: none;
 }
+.cy-person__linkedin-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
 .cy-person__in:hover {
   text-decoration: underline;
 }
@@ -3159,6 +3227,363 @@ html.lenis body {
 .cy-people--ghost .cy-person:hover {
   transform: none;
   border-color: var(--line);
+}
+.cy-organizer-preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Clear gap between the "Meet the Organizers" heading and the cards. */
+.cy-organizers .cy-people { margin-top: clamp(56px, 5vw, 80px); }
+
+/* Organizer-only hover card. The grid item stays still; this inner wrapper owns every effect. */
+.cy-organizers .cy-person {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  transform: none;
+  transition: none;
+}
+.cy-organizers .cy-person:hover,
+.cy-organizers .cy-person:focus-within {
+  border-color: transparent;
+  transform: none;
+}
+.cy-organizer-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100%;
+  padding: 14px 14px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  outline: none;
+  transition: transform 300ms var(--ease);
+}
+.cy-organizer-card > *:not(.cy-organizer-card__panel) {
+  position: relative;
+  z-index: 1;
+}
+.cy-organizer-card::before {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--cyan), var(--violet) 52%, var(--warm));
+  box-shadow: 0 0 30px rgba(59, 232, 247, 0.4);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 300ms var(--ease);
+}
+.cy-organizer-card__panel {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 16px 14px 14px;
+  color: var(--ink);
+  background: rgba(6, 7, 26, 0.96);
+  border-top: 1px solid var(--cyan);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(100%);
+  clip-path: inset(100% 0 0);
+  transition: opacity 300ms var(--ease), transform 300ms var(--ease), clip-path 300ms var(--ease);
+}
+.cy-organizer-card__panel .cy-person__title {
+  margin: 0;
+  color: var(--cyan);
+}
+.cy-organizer-card__panel p:not(.cy-person__title) {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 7px 0 10px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.cy-organizer-card__panel button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  color: var(--cyan);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cy-organizer-card:hover,
+  .cy-organizer-card:focus-visible {
+    transform: translateY(-6px);
+  }
+  .cy-organizer-card:hover::before,
+  .cy-organizer-card:focus-visible::before,
+  .cy-organizer-card:hover .cy-organizer-card__panel,
+  .cy-organizer-card:focus-visible .cy-organizer-card__panel {
+    opacity: 1;
+  }
+  .cy-organizer-card:hover .cy-organizer-card__panel,
+  .cy-organizer-card:focus-visible .cy-organizer-card__panel {
+    pointer-events: auto;
+    transform: translateY(0);
+    clip-path: inset(0 0 0);
+  }
+  .cy-organizer-card:hover .cy-person__frame img,
+  .cy-organizer-card:focus-visible .cy-person__frame img {
+    transform: scale(1.06);
+  }
+  .cy-organizer-card:hover .cy-person__frame::after,
+  .cy-organizer-card:focus-visible .cy-person__frame::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: -20% 0 auto;
+    height: 2px;
+    background: var(--cyan);
+    box-shadow: 0 0 12px 2px var(--cyan);
+    pointer-events: none;
+    animation: cy-organizer-card-scan 650ms ease-out both;
+  }
+  .cy-person__frame img {
+    transition: transform 300ms var(--ease);
+  }
+  .cy-organizer-card__panel button:hover { color: var(--ink); }
+}
+@keyframes cy-organizer-card-scan {
+  from { transform: translateY(0); opacity: 0; }
+  18% { opacity: 1; }
+  to { transform: translateY(620%); opacity: 0; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .cy-organizer-card { transition: none; }
+  .cy-organizer-card:hover,
+  .cy-organizer-card:focus-visible { transform: none; }
+  .cy-organizer-card:hover::before,
+  .cy-organizer-card:focus-visible::before,
+  .cy-organizer-card:hover .cy-organizer-card__panel,
+  .cy-organizer-card:focus-visible .cy-organizer-card__panel { opacity: 1; transition: none; }
+  .cy-organizer-card:hover .cy-organizer-card__panel,
+  .cy-organizer-card:focus-visible .cy-organizer-card__panel { transform: none; clip-path: inset(0 0 0); }
+  .cy-organizer-card:hover .cy-person__frame img,
+  .cy-organizer-card:focus-visible .cy-person__frame img { transform: none; transition: none; }
+}
+
+/* Organizer profile dialog: compact, readable, and animated with the Yugma panel language. */
+.cy-person-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 32px;
+  overflow: auto;
+  color: var(--ink);
+  background: #0b0b24;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 0 70px -20px rgba(59, 232, 247, 0.5), 0 0 40px -20px rgba(255, 122, 60, 0.65);
+  clip-path: polygon(0 7%, 5% 0, 100% 0, 100% 93%, 95% 100%, 0 100%);
+  animation: cy-dialog-open 450ms var(--ease) both;
+}
+/* Author display rules (e.g. grid on phones) must not keep a closed dialog on the page. */
+.cy-person-dialog:not([open]) { display: none; }
+.cy-person-dialog.is-closing { animation: cy-dialog-close 200ms ease-in both; }
+.cy-person-dialog::backdrop {
+  background: rgba(3, 4, 16, 0.85);
+  backdrop-filter: blur(10px);
+  animation: cy-dialog-backdrop-in 200ms ease-out both;
+}
+.cy-person-dialog.is-closing::backdrop { animation: cy-dialog-backdrop-out 200ms ease-in both; }
+.cy-person-dialog__glow { display: none; }
+/* Desktop: the wrappers have no box, so the close button and name block stay exactly as before. */
+.cy-person-dialog__top,
+.cy-person-dialog__head { display: contents; }
+.cy-person-dialog__close {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid var(--line-2);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cy-person-dialog__close:hover,
+.cy-person-dialog__close:focus-visible {
+  color: #06071a;
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+@keyframes cy-dialog-open {
+  from { opacity: 0; transform: scaleX(0.08) scaleY(0.02); clip-path: inset(49% 0 49% 0); }
+  to { opacity: 1; transform: scale(1); clip-path: polygon(0 7%, 5% 0, 100% 0, 100% 93%, 95% 100%, 0 100%); }
+}
+@keyframes cy-dialog-close {
+  from { opacity: 1; transform: scale(1); clip-path: polygon(0 7%, 5% 0, 100% 0, 100% 93%, 95% 100%, 0 100%); }
+  to { opacity: 0; transform: scaleX(0.08) scaleY(0.02); clip-path: inset(49% 0 49% 0); }
+}
+@keyframes cy-dialog-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cy-dialog-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+.cy-person-dialog__photo {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  width: 240px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  animation: cy-dialog-item-in 350ms var(--ease) both;
+}
+.cy-person-dialog__portrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night-2);
+  border: 1px solid var(--warm);
+  box-shadow: 0 0 0 6px rgba(255, 111, 61, 0.08), 0 0 28px -10px var(--warm);
+  clip-path: polygon(0 6%, 9% 0, 100% 0, 100% 94%, 91% 100%, 0 100%);
+}
+.cy-person-dialog__portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cy-person-dialog__portrait::after {
+  content: "";
+  position: absolute;
+  inset: -20% 0 auto;
+  height: 3px;
+  background: var(--cyan);
+  box-shadow: 0 0 14px 3px var(--cyan);
+  animation: cy-dialog-scan 650ms ease-out 250ms both;
+}
+@keyframes cy-dialog-scan { from { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(620px); opacity: 0; } }
+.cy-person-dialog__copy { display: flex; min-width: 0; padding-left: 268px; flex-direction: column; }
+.cy-person-dialog__copy > .cy-label { margin: 0; animation: cy-dialog-item-in 350ms var(--ease) both; }
+.cy-person-dialog h2 { max-width: 100%; margin: 8px 0 0; font-family: var(--f-display); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 0.98; text-shadow: -3px 0 var(--cyan), 3px 0 var(--warm); animation: cy-dialog-item-in 350ms var(--ease) 70ms both, cy-dialog-glitch 330ms steps(2, end) 620ms both; }
+.cy-person-dialog__title { margin: 10px 0 0; color: var(--warm); font-size: 18px; animation: cy-dialog-item-in 350ms var(--ease) 140ms both; }
+.cy-person-dialog__bio { max-width: 48ch; margin: 20px 0 0; padding: 10px 16px 10px 28px; color: var(--ink-2); border-left: 3px solid var(--warm); line-height: 1.65; font-size: 15px; animation: cy-dialog-item-in 350ms var(--ease) 210ms both; }
+.cy-person-dialog__bio::before { content: "// "; color: var(--cyan); font-family: var(--f-mono); }
+.cy-person-dialog__linkedin { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 46px; height: 46px; margin-top: 22px; padding: 0; background: var(--cyan); color: #06071a !important; font-size: 13px; clip-path: polygon(8% 0, 100% 0, 100% 82%, 94% 100%, 0 100%, 0 18%); text-decoration: none; animation: cy-dialog-item-in 350ms var(--ease) 280ms both; }
+.cy-person-dialog__linkedin:hover { box-shadow: 0 0 34px rgba(59, 232, 247, 0.5); transform: translateY(-2px); }
+.cy-person-dialog__linkedin-text { display: none; }
+@keyframes cy-dialog-item-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cy-dialog-glitch { 0%, 100% { transform: translate(0); } 25% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 75% { transform: translate(-1px, 0); } }
+@media (max-width: 640px) {
+  /* Compact phone layout: photo + name header, close top right, bio and LinkedIn below. */
+  .cy-person-dialog {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-rows: 44px auto auto auto;
+    align-items: start;
+    align-content: start;
+    column-gap: 12px;
+    row-gap: 12px;
+    width: calc(100vw - 32px);
+    max-width: calc(100vw - 32px);
+    height: fit-content;
+    max-height: 75vh;
+    max-height: 75dvh;
+    margin: auto;
+    padding: 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    clip-path: polygon(0 4%, 7% 0, 100% 0, 100% 96%, 93% 100%, 0 100%);
+  }
+  /* Close sits in its own 44px space at the top right (grid row 1) and stays visible while scrolling. */
+  .cy-person-dialog__top {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    justify-self: end;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    background: #0b0b24;
+  }
+  .cy-person-dialog__close {
+    position: static;
+    width: 44px;
+    height: 44px;
+    background: #0b0b24;
+  }
+  .cy-person-dialog__photo {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 96px;
+    height: 120px;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+  .cy-person-dialog__portrait { height: 100%; }
+  .cy-person-dialog__portrait img { object-fit: cover; object-position: center top; }
+  .cy-person-dialog__copy { display: contents; }
+  .cy-person-dialog__copy > .cy-label { display: none; }
+  .cy-person-dialog__head {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .cy-person-dialog h2 {
+    margin: 0;
+    font-size: clamp(1.25rem, 6vw, 1.6rem);
+    line-height: 1.1;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+    text-shadow: -1px 0 var(--cyan), 1px 0 var(--warm);
+  }
+  .cy-person-dialog__title { margin-top: 4px; }
+  .cy-person-dialog__bio {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 0 12px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .cy-person-dialog__linkedin {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: flex;
+    width: 100%;
+    height: 48px;
+    margin-top: 0;
+    padding: 0 16px;
+    gap: 8px;
+  }
+  .cy-person-dialog__linkedin-text { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cy-person-dialog, .cy-person-dialog.is-closing, .cy-person-dialog::backdrop, .cy-person-dialog.is-closing::backdrop, .cy-person-dialog__portrait::after, .cy-person-dialog h2, .cy-person-dialog__copy > .cy-label, .cy-person-dialog__title, .cy-person-dialog__bio, .cy-person-dialog__linkedin { animation: none; transition: none; }
 }
 
 /* Join the team cards */
@@ -3245,7 +3670,8 @@ html.lenis body {
     grid-template-columns: 1fr;
   }
   .cy-people {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 200px));
+    justify-content: center;
   }
   .cy-joincard__cta {
     align-self: stretch;
@@ -3612,3 +4038,834 @@ html.lenis body {
     mask-image: linear-gradient(transparent, #000 90px calc(100% - 90px), transparent);
   }
 }
+
+/* ---------- Phones (below 640px): form pages and cards ---------- */
+@media (max-width: 639.98px) {
+  .cy-register > .cy-wrap,
+  .cy-sponsor > .cy-wrap,
+  .cy-join-apply > .cy-wrap {
+    padding-inline: 16px;
+  }
+
+  .cy-form-panel,
+  .cy-sponsor__panel,
+  .cy-join-apply__panel {
+    padding: 20px;
+    background: #0b0b24;
+  }
+
+  .cy-sponsor__submit {
+    justify-items: stretch;
+  }
+
+  .cy-sponsor__submit .lk {
+    width: 100%;
+    height: 52px;
+  }
+}
+
+/* ==========================================================================
+   Phones (below 640px) — calm scale, from the --m-* tokens in index.css.
+   ========================================================================== */
+@media (max-width: 639.98px) {
+  .cy {
+    --gx: var(--m-page);
+    font-size: var(--m-body);
+    line-height: var(--m-lh-body);
+  }
+  .cy h1 {
+    font-size: var(--m-h1);
+    line-height: var(--m-lh-heading);
+  }
+  .cy h2 {
+    font-size: var(--m-h2);
+    line-height: var(--m-lh-heading);
+    letter-spacing: 0;
+  }
+  .cy h3 {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy h4 {
+    font-size: var(--m-body);
+    line-height: 1.4;
+  }
+  .cy .cy-label,
+  .cy legend.cy-label {
+    font-size: var(--m-label);
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+  }
+  .cy .cy-h2,
+  .cy .cy-intro__panel .cy-h2,
+  .cy .cy-timeline .cy-h2,
+  .cy .cy-register__title,
+  .cy .cy-done__title {
+    margin-top: 10px;
+    font-size: var(--m-h2);
+    line-height: var(--m-lh-heading);
+    letter-spacing: 0;
+  }
+  .cy .cy-lead,
+  .cy .cy-lead--sm {
+    margin-top: 12px;
+    font-size: var(--m-body);
+    line-height: var(--m-lh-body);
+  }
+  .cy p,
+  .cy li,
+  .cy dd {
+    line-height: var(--m-lh-body);
+  }
+
+  /* Lighter scenery, no glows on text or plates. */
+  .cy-canvas {
+    opacity: 0.45 !important;
+  }
+  .cy-shade {
+    background: rgba(6, 7, 26, 0.62);
+  }
+  .cy-section p,
+  .cy-section h2,
+  .cy-section h3,
+  .cy-hero__tagline,
+  .cy-why__title,
+  .cy-panel,
+  .cy-plate,
+  .cy-days__tab[aria-selected="true"],
+  .cy-joincard,
+  .cy-person-dialog {
+    text-shadow: none;
+    box-shadow: none;
+  }
+  .cy-panel {
+    padding: var(--m-card);
+    background: rgba(6, 7, 26, 0.9);
+  }
+  .cy-panel::before {
+    height: 1px;
+    background: var(--line-2);
+  }
+
+  /* Navigation: 56px. */
+  .cy-nav {
+    height: var(--m-nav);
+    gap: 12px;
+    padding: 0 var(--m-page);
+  }
+  .cy-nav__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m-tap);
+  }
+  .cy-menu-backdrop,
+  .cy-menu {
+    top: var(--m-nav);
+  }
+  .cy-mark {
+    font-size: 16px;
+  }
+  .cy-menu a,
+  .cy-menu .lk {
+    height: var(--m-control);
+    font-size: 15px;
+  }
+  .cy-menu .lk {
+    height: var(--m-tap);
+  }
+  .cy-rules [id] {
+    scroll-margin-top: calc(var(--m-nav) + 16px);
+  }
+
+  /* Hero: set by its content; Register is in the first screen. */
+  .cy-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+    min-height: 0;
+    padding: calc(var(--m-nav) + 16px) var(--m-page) 16px;
+    background: linear-gradient(180deg, rgba(6, 7, 26, 0.56), rgba(6, 7, 26, 0.88));
+  }
+  .cy-hero__partner {
+    position: static;
+    align-items: flex-start;
+    gap: 4px;
+    width: auto;
+    transform: none;
+  }
+  .cy-hero__partner-label {
+    font-size: var(--m-label);
+    letter-spacing: 0.08em;
+  }
+  .cy-hero__partner-brand {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .cy-hero__partner-brand img {
+    width: auto;
+    height: 26px;
+    aspect-ratio: auto;
+    padding: 0 6px;
+    border-width: 1px;
+    box-shadow: none;
+  }
+  .cy-hero__block {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    max-width: none;
+    order: 2;
+  }
+  .cy-hero__block::before,
+  .cy-hero__count,
+  .cy-hero__cue,
+  .cy-sky {
+    display: none;
+  }
+  .cy-hero__tagline {
+    margin-top: 8px;
+    font-size: var(--m-h1);
+    line-height: var(--m-lh-heading);
+    text-shadow: none;
+  }
+  .cy-hero__venue {
+    margin-top: 8px;
+    font-size: var(--m-body);
+    line-height: var(--m-lh-body);
+  }
+  .cy-hero__reg {
+    margin-top: 10px;
+    font-size: var(--m-label);
+  }
+  .cy-hero__reg strong {
+    font-size: 15px;
+  }
+  .cy-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .cy-hero__actions .lk {
+    width: 100%;
+    height: var(--m-control);
+  }
+  .cy-hero__actions .cy-link {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m-tap);
+  }
+
+  /* Sections: 48px apart. */
+  .cy-section {
+    padding: var(--m-section) 0;
+  }
+  .cy-intro {
+    min-height: 0;
+    padding: var(--m-section) 0;
+  }
+  .cy-intro__panel {
+    max-width: none;
+    margin-left: 0;
+  }
+  .cy-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--m-gap);
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+  .cy-facts dd {
+    margin-top: 2px;
+    font-size: var(--m-h3);
+  }
+
+  /* Why: captions stack in the page, no pin. */
+  .cy-why {
+    height: auto;
+    padding: var(--m-section) 0;
+  }
+  .cy-why__stage {
+    height: auto;
+    padding: 0;
+  }
+  .cy-why__kicker,
+  .cy-why__ticks {
+    position: static;
+    margin: 0 var(--m-page) 12px;
+  }
+  .cy-why__ticks li {
+    width: 22px;
+  }
+  .cy-why__captions {
+    position: static;
+    display: grid;
+    gap: var(--m-gap);
+    width: auto;
+    margin: 0 var(--m-page);
+  }
+  .cy-why__cap {
+    position: static;
+    width: 100%;
+    padding: var(--m-card);
+    visibility: visible;
+    background: rgba(6, 7, 26, 0.88);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--cyan);
+  }
+  .cy-why__fig {
+    font-size: var(--m-h3);
+    line-height: 1.15;
+  }
+  .cy-why__title {
+    margin-top: 4px;
+    font-size: var(--m-h3);
+  }
+  .cy-why__body {
+    margin-top: 6px;
+    font-size: var(--m-body);
+    line-height: var(--m-lh-body);
+  }
+
+  /* Tracks and districts. */
+  .cy-districts {
+    margin-top: 20px;
+  }
+  .cy-district__hit {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+  }
+  .cy-district__name {
+    font-size: var(--m-h3);
+  }
+  .cy-district__detail {
+    padding-bottom: 12px;
+    font-size: var(--m-body);
+  }
+  .cy-district__detail p:first-child,
+  .cy-district__detail p.cy-label {
+    padding-left: 44px;
+  }
+
+  /* Timeline: all levels visible, no pin. */
+  .cy-timeline {
+    height: auto;
+    padding: var(--m-section) 0;
+  }
+  .cy-timeline__grid {
+    height: auto;
+    padding: 0 var(--m-page);
+  }
+  .cy-timeline__col {
+    padding: var(--m-card);
+  }
+  .cy-timeline .cy-h2 {
+    margin-top: 0;
+    font-size: var(--m-h2);
+  }
+  .cy-levels {
+    margin-top: 12px;
+  }
+  .cy-level {
+    padding: 8px 0 8px 12px;
+  }
+  .cy-level__title {
+    font-size: var(--m-body);
+  }
+  .cy-level__detail {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Rewards, judges and credits. */
+  .cy-rewards__panel {
+    padding: var(--m-card);
+  }
+  .cy-rewards__pool {
+    font-size: var(--m-h1);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-rewards__grand strong {
+    font-size: var(--m-h2);
+  }
+  .cy-ledger li {
+    padding: 10px 0;
+  }
+  .cy-ledger__amt {
+    font-size: var(--m-body);
+  }
+  .cy-ledger__note {
+    font-size: 14px;
+  }
+  .cy-credits__head {
+    margin-bottom: 20px;
+  }
+  .cy-credits {
+    gap: 16px;
+  }
+  .cy-credit__name {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-credit__focus {
+    font-size: 14px;
+  }
+
+  /* People cards: compact; organizer photo sits beside the name. */
+  .cy-people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: var(--m-gap);
+    margin-top: 20px;
+  }
+  .cy-person {
+    padding: 10px 10px 12px;
+  }
+  .cy-person:hover,
+  .cy-person:focus-within {
+    transform: none;
+  }
+  .cy-person__name {
+    margin-top: 8px;
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-person__title {
+    margin-top: 2px;
+    font-size: var(--m-label);
+    line-height: 1.4;
+  }
+  .cy-person__in {
+    margin-top: 4px;
+    font-size: var(--m-label);
+  }
+  .cy-organizers .cy-people {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .cy-organizer-card {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    min-height: 0;
+    padding: 10px 12px;
+    background: rgba(6, 7, 26, 0.9);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: visible;
+  }
+  .cy-organizer-card::before,
+  .cy-organizer-card__panel {
+    display: none;
+  }
+  .cy-organizer-card > .cy-person__button {
+    grid-area: 1 / 1 / span 2 / 2;
+    width: 52px;
+    height: 52px;
+  }
+  .cy-organizer-card .cy-person__frame {
+    width: 52px;
+    height: 52px;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 3px;
+  }
+  .cy-organizer-card > .cy-person__name {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+  }
+  .cy-organizer-card > .cy-person__title {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin: 0;
+  }
+  .cy-person__mono {
+    font-size: var(--m-h3);
+  }
+  .cy-person-dialog {
+    padding: var(--m-card);
+    border-radius: 4px;
+  }
+  .cy-person-dialog h2 {
+    font-size: var(--m-h2);
+    line-height: var(--m-lh-heading);
+    text-shadow: none;
+  }
+  .cy-person-dialog__linkedin {
+    height: var(--m-control);
+  }
+
+  /* Partners. */
+  .cy-partners {
+    min-height: 0;
+    padding: var(--m-section) 0;
+  }
+  .cy-partners__head {
+    margin-bottom: 20px;
+  }
+  .cy-partner-grid {
+    gap: var(--m-gap);
+  }
+  .cy-partner-card__link {
+    padding: var(--m-card);
+  }
+  .cy-partner-card__visit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--m-tap);
+    min-height: var(--m-tap);
+  }
+  .cy-partner-card__name a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m-tap);
+  }
+  .cy-rewards__how {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m-tap);
+  }
+  .cy-partner-card__logo-frame {
+    min-height: 0;
+    margin-bottom: 12px;
+    padding: 12px;
+  }
+  .cy-partner-card__logo {
+    max-height: 52px;
+  }
+  .cy-partner-card__name {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-partner-card__description {
+    font-size: var(--m-body);
+  }
+
+  /* More doors. */
+  .cy-more__list {
+    margin-top: 20px;
+  }
+  .cy-more__door {
+    gap: 4px 12px;
+    padding: 14px 0;
+  }
+  .cy-more__title {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-more__body {
+    font-size: 14px;
+  }
+
+  /* FAQ accordions. */
+  .cy-faq__wrap {
+    gap: 24px;
+  }
+  .cy-faq__contact {
+    margin-top: 8px;
+    font-size: var(--m-body);
+  }
+  .cy-faq__groups {
+    gap: 12px;
+  }
+  .cy-faq__group {
+    margin-top: 12px;
+  }
+  .cy-accordion__item button {
+    min-height: var(--m-tap);
+    gap: 12px;
+    padding: 14px 0;
+    font-size: var(--m-body);
+  }
+  .cy-accordion__panel {
+    transition: none;
+  }
+  .cy-accordion__panel p {
+    padding: 0 24px 14px 0;
+    font-size: var(--m-body);
+  }
+
+  /* Register and confirmation. */
+  .cy-registration-tabs {
+    gap: 8px;
+    padding-top: var(--m-section);
+  }
+  .cy-registration-tabs button {
+    min-height: var(--m-tap);
+    padding: 0 12px;
+    font-size: 11px;
+  }
+  .cy-registration-entry .cy-register {
+    padding-top: 24px;
+  }
+  .cy-register {
+    min-height: 0;
+    padding: var(--m-section) 0;
+  }
+  .cy-register__grid {
+    gap: 24px;
+  }
+  .cy-register__intro::before,
+  .cy-partners__head::before {
+    display: none;
+  }
+  .cy-register__title {
+    margin-top: 8px;
+    font-size: var(--m-h2);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-form__heading {
+    margin: 8px 0 12px;
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-form-panel,
+  .cy-sponsor__panel,
+  .cy-join-apply__panel {
+    padding: var(--m-card);
+    background: #0b0b24;
+  }
+  .cy-form-panel {
+    scroll-margin-top: calc(var(--m-nav) + 12px);
+  }
+  .cy-team-member {
+    gap: var(--m-gap);
+    margin-top: var(--m-gap);
+    padding: 12px;
+  }
+  .cy-payment-note,
+  .cy-payment-summary {
+    padding: 12px;
+  }
+  .cy-payment-summary__total {
+    font-size: var(--m-h3);
+  }
+  .cy-done {
+    gap: 10px;
+  }
+  .cy-done__title {
+    font-size: var(--m-h2);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-done__id {
+    font-size: var(--m-h3);
+  }
+
+  /* Schedule, evaluation and sponsor lists. */
+  .cy-days {
+    gap: 8px;
+    margin: 16px 0 8px;
+  }
+  .cy-days__tab {
+    padding: 10px;
+    min-width: 0;
+  }
+  .cy-days__label {
+    font-size: var(--m-h3);
+  }
+  .cy-agenda__item {
+    gap: 8px 12px;
+    padding: 12px 0;
+  }
+  .cy-agenda__item p {
+    font-size: 14px;
+  }
+  .cy-eval__grid {
+    gap: var(--m-gap);
+    margin-top: 20px;
+  }
+  .cy-eval__card {
+    padding: var(--m-card);
+  }
+  .cy-eval__title {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-eval__list {
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .cy-eval__note,
+  .cy-crit__desc {
+    font-size: 14px;
+  }
+  .cy-sponsor {
+    min-height: 0;
+  }
+  .cy-sponsor__grid {
+    gap: 24px;
+  }
+  .cy-ways__label {
+    margin-top: 24px;
+    padding-bottom: 10px;
+  }
+  .cy-way {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 2px 10px;
+    padding: 12px 0;
+  }
+  .cy-way__title {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-way__body {
+    font-size: var(--m-body);
+  }
+  .cy-sponsor__fine {
+    font-size: 14px;
+  }
+  .cy-sponsor__submit .lk {
+    height: var(--m-control);
+  }
+  .cy-crew {
+    min-height: 0;
+    padding: var(--m-section) 0;
+  }
+  .cy-crew__grid {
+    gap: 24px;
+  }
+  .cy-joincards {
+    gap: var(--m-gap);
+    margin-top: 20px;
+  }
+  .cy-joincard {
+    padding: var(--m-card);
+  }
+  .cy-joincard__name {
+    font-size: var(--m-h2);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-joincard__sub {
+    margin-top: 12px;
+  }
+  .cy-crew__perks {
+    gap: var(--m-gap);
+    margin-top: 16px;
+  }
+
+  /* Footer. */
+  .cy-footer,
+  .cy-canvas ~ .cy-footer {
+    padding: var(--m-section) 0 24px;
+    background: linear-gradient(180deg, rgba(6, 7, 26, 0.4), var(--night) 28%);
+  }
+  .cy-footer__mark {
+    margin-bottom: 16px;
+    font-size: var(--m-h3);
+    -webkit-text-stroke-width: 1px;
+  }
+  .cy-footer__grid {
+    gap: 20px;
+    padding-top: 20px;
+  }
+  .cy-footer__tag {
+    font-size: var(--m-body);
+  }
+  .cy-footer__org strong {
+    font-size: var(--m-body);
+  }
+  .cy-footer a,
+  .cy-footer button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m-tap);
+  }
+  .cy-footer__base {
+    margin-top: 24px;
+    font-size: var(--m-label);
+  }
+  .cy-footer__legal {
+    gap: 0 12px;
+  }
+  .cy-footer__spiral-glyph {
+    box-shadow: none;
+  }
+
+  /* Organizer dialog: plain frame, no glitch title. */
+  .cy-person-dialog {
+    animation: none;
+    clip-path: none;
+  }
+  .cy-person-dialog h2 {
+    animation: none !important;
+    text-shadow: none;
+  }
+  .cy-person-dialog__close {
+    width: var(--m-tap);
+    height: var(--m-tap);
+    font-size: 22px;
+  }
+  .cy-person-dialog__linkedin {
+    clip-path: none;
+    border-radius: 2px;
+  }
+}
+
+/* Closed accordion lists added for phones (join FAQ, travel facts). */
+.m-accordion {
+  margin-top: 20px;
+  border-top: 1px solid var(--line-2);
+}
+.m-accordion__item {
+  border-bottom: 1px solid var(--line);
+}
+.m-accordion__item h3 {
+  margin: 0;
+}
+.m-accordion__item button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--m-tap);
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--m-body);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+.m-accordion__item i {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.m-accordion__item i::before,
+.m-accordion__item i::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  background: var(--cyan);
+  transition: transform var(--m-fade) ease;
+}
+.m-accordion__item i::after {
+  transform: rotate(90deg);
+}
+.m-accordion__item.is-open i::after {
+  transform: rotate(0deg);
+}
+.m-accordion__panel p {
+  margin: 0;
+  padding: 0 0 14px;
+  color: var(--ink-2);
+  font-size: var(--m-body);
+  line-height: var(--m-lh-body);
+}
+

@@ -13,11 +13,13 @@ import {
 } from "../shared/content/policies";
 import { useFontStylesheet } from "../shared/hooks";
 import { goTo } from "../shared/scroll";
-import { startRegistration } from "../shared/registration/tally";
-import { Arrow, Footer, SkylineFallback, Wordmark } from "../city/sections/Chrome";
+import { startRegistration } from "../shared/registration/start";
+import { Footer, SkylineFallback, Wordmark } from "../city/sections/Chrome";
+import { Button } from "../shared/ui/Button";
 import "../city/city.css";
 import "../rules/rules.css";
 import "./policies.css";
+import "../mobile.css";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap";
@@ -135,9 +137,9 @@ export default function PolicyPage() {
         <Link to="/" className="cy-rules-bar__back">
           <span aria-hidden>←</span> The city
         </Link>
-        <button type="button" className="cy-btn cy-btn--warm cy-rules-bar__cta" onClick={register}>
-          Register <Arrow />
-        </button>
+        <Button variant="primary" size="sm" className="cy-rules-bar__cta" onClick={register}>
+          Register
+        </Button>
       </header>
 
       <main>

@@ -8,14 +8,14 @@ import { gsap, ScrollTrigger, SplitText, useGSAP } from "../shared/gsap";
  */
 export function useCityMotion(
   root: RefObject<HTMLElement | null>,
-  { ready, reduced, onSceneActive }: { ready: boolean; reduced: boolean; onSceneActive: (on: boolean) => void },
+  { ready, reduced, phone, onSceneActive }: { ready: boolean; reduced: boolean; phone: boolean; onSceneActive: (on: boolean) => void },
 ) {
   useGSAP(
     () => {
       const q = gsap.utils.selector(root);
 
       // --- Pins first: later triggers must measure with the pin spacing included. ---
-      if (!reduced) {
+      if (!reduced && !phone) {
         // Why: one caption per billboard as the pod passes it.
         const caps = q(".cy-why__cap");
         const ticks = q(".cy-why__ticks li");
@@ -134,7 +134,7 @@ export function useCityMotion(
       // Judges roll gently like end credits.
       gsap.fromTo(".cy-credits", { y: 80 }, { y: -80, ease: "none", scrollTrigger: { trigger: "#judges", start: "top bottom", end: "bottom top", scrub: true } });
     },
-    { scope: root, dependencies: [reduced] },
+    { scope: root, dependencies: [reduced, phone] },
   );
 
   // Entrance once the city has rendered.

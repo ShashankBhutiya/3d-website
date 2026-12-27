@@ -4,10 +4,12 @@ import { useFrame } from "@react-three/fiber";
 import { SceneCanvas } from "../shared/three/SceneCanvas";
 import { useFontStylesheet, useReducedMotion } from "../shared/hooks";
 import { event } from "../shared/content/event";
+import { Button } from "../shared/ui/Button";
 import { CyberScene, CV_SECTIONS } from "../versions/cyberverse/scene/CyberScene";
 import { FrontierScene, DF_SECTIONS } from "../versions/digital-frontier/scene/FrontierScene";
 import type { Quality } from "../shared/three/quality";
 import "./design-preview.css";
+import "../mobile.css";
 
 /** The city's colours: a cool world, and one warm accent that belongs to the builder. */
 const CITY_PALETTE = [
@@ -186,12 +188,9 @@ function PreviewCard({ d, reduced }: { d: Direction; reduced: boolean }) {
             <dd>{d.motion}</dd>
           </div>
         </dl>
-        <Link to={d.path} className="dp-btn">
+        <Button to={d.path} variant="primary" className="dp-btn">
           Enter experience
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
-            <path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-          </svg>
-        </Link>
+        </Button>
       </div>
     </article>
   );
@@ -257,12 +256,9 @@ export default function DesignPreviewPage() {
               </div>
             </dl>
             <div className="dp-feature__actions">
-              <Link to="/" className="dp-btn dp-current">
+              <Button to="/" variant="primary" className="dp-btn">
                 Enter the city
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
-                  <path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                </svg>
-              </Link>
+              </Button>
               <Link to="/meridian" className="dp-link">
                 The Meridian (previous main site) →
               </Link>

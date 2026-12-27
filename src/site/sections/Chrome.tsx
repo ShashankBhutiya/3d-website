@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import { event } from "../../shared/content/event";
 import { useScrolled } from "../../shared/hooks";
 import { goTo, lockScroll } from "../scroll";
-import { startRegistration } from "../../shared/registration/tally";
+import { startRegistration } from "../../shared/registration/start";
+import { Button } from "../../shared/ui/Button";
 
 const NAV = [
   { id: "intro", label: "Event" },
@@ -37,6 +39,22 @@ export function Nav({ active }: { active: string }) {
   useEffect(() => {
     lockScroll(open);
     return () => lockScroll(false);
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const onWiden = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onWiden);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onWiden);
+    };
   }, [open]);
   const go = (id: string) => {
     setOpen(false);
@@ -75,10 +93,9 @@ export function Nav({ active }: { active: string }) {
           </a>
         ))}
       </nav>
-      <button type="button" className="mx-btn mx-btn--signal mx-nav__cta" onClick={register}>
+      <Button variant="primary" size="sm" className="mx-nav__cta" onClick={register}>
         Register
-        <Arrow />
-      </button>
+      </Button>
       <button
         type="button"
         className="mx-nav__menu"
@@ -90,30 +107,38 @@ export function Nav({ active }: { active: string }) {
         <i aria-hidden />
         <i aria-hidden />
       </button>
-      <div className="mx-menu" id="mx-menu" hidden={!open}>
-        <ul>
-          {NAV.map((l) => (
-            <li key={l.id}>
-              <a
-                href={`#${l.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  go(l.id);
-                }}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <button type="button" className="mx-btn mx-btn--signal mx-btn--block" onClick={register}>
-          Register for {event.name}
-          <Arrow />
-        </button>
-        <p className="mx-label">
-          {event.dateLabel} · {event.location.hub}
-        </p>
-      </div>
+      {open &&
+        createPortal(
+          <>
+            <div className="mx-menu-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
+            <div className="mx-menu" id="mx-menu" role="dialog" aria-label="Site menu">
+              <ul>
+                {NAV.map((l) => (
+                  <li key={l.id}>
+                    <a
+                      href={`#${l.id}`}
+                      className={active === l.id ? "is-active" : undefined}
+                      aria-current={active === l.id ? "true" : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        go(l.id);
+                      }}
+                    >
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <Button variant="primary" block onClick={register}>
+                Register for {event.name}
+              </Button>
+              <p className="mx-label">
+                {event.dateLabel} · {event.location.hub}
+              </p>
+            </div>
+          </>,
+          document.body,
+        )}
     </header>
   );
 }

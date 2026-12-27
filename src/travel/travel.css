@@ -20,10 +20,6 @@
   margin-top: 32px;
 }
 
-.cy-travel-hero__actions .cy-btn {
-  text-decoration: none;
-}
-
 /* ---------- Route map ----------------------------------------------------- */
 .cy-travel-map {
   display: block;
@@ -260,10 +256,6 @@
   color: var(--ink-2);
 }
 
-.cy-travel-soon .cy-btn {
-  text-decoration: none;
-}
-
 .cy-travel-soon__fine {
   margin-top: 16px;
   font-size: 14px;
@@ -340,3 +332,103 @@
     grid-template-columns: 40px minmax(0, 1fr);
   }
 }
+
+/* Phones (below 640px) — calm scale, from the --m-* tokens in index.css. */
+@media (max-width: 639.98px) {
+  .cy-travel-hero__grid {
+    gap: 12px;
+  }
+  .cy-travel-hero__title {
+    font-size: var(--m-h1);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-travel-hero__actions {
+    margin-top: 16px;
+  }
+  .cy-travel-map {
+    max-width: 180px;
+    margin: 0 auto;
+    opacity: 0.5;
+  }
+  .cy-travel-map__hub {
+    filter: none;
+  }
+  .cy-travel-map__route,
+  .cy-travel-map__flow,
+  .cy-travel-map__origin,
+  .cy-travel-map__pulse {
+    animation: none !important;
+    opacity: 1;
+  }
+  .cy-travel-map__flow,
+  .cy-travel-map__pulse {
+    display: none;
+  }
+  .cy-travel-signup {
+    padding: var(--m-section) 0 0;
+  }
+  .cy-travel-signup__grid {
+    gap: 24px;
+  }
+  .cy-travel-steps {
+    margin-top: 16px;
+  }
+  .cy-travel-steps li {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 4px 8px;
+    padding: 14px 0;
+  }
+  .cy-travel-steps__no {
+    padding-top: 2px;
+    font-size: var(--m-label);
+  }
+  .cy-travel-steps h3 {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-travel-steps p {
+    margin-top: 4px;
+    font-size: var(--m-body);
+  }
+  .cy-travel-bonus,
+  .cy-travel-form__done {
+    margin-top: 16px;
+    padding: 12px;
+  }
+  .cy-travel-form__card {
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  .cy-travel-soon__title {
+    margin-top: 12px;
+    font-size: var(--m-h2);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-travel-soon__body {
+    margin: 10px 0 16px;
+    font-size: var(--m-body);
+  }
+  .cy-travel-know {
+    padding-top: var(--m-section);
+  }
+  .cy-travel-facts {
+    margin-top: 16px;
+    column-gap: 24px;
+  }
+  .cy-travel-facts li {
+    padding: 14px 0;
+  }
+  .cy-travel-facts h3 {
+    font-size: var(--m-h3);
+    line-height: var(--m-lh-heading);
+  }
+  .cy-travel-facts p {
+    margin-top: 6px;
+    font-size: var(--m-body);
+  }
+  .cy-travel .m-accordion {
+    margin-top: 16px;
+  }
+}
+

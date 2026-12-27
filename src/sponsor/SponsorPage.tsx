@@ -7,6 +7,7 @@ import { Sponsor } from "../city/sections/Sponsor";
 import "../city/city.css";
 import "../rules/rules.css";
 import "./sponsor.css";
+import "../mobile.css";
 
 /* /sponsor: the pitch and the enquiry form. Copy: `sponsorship` in shared/content/event.ts. */
 

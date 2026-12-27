@@ -1,0 +1,8903 @@
+[
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 11876,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 617,
+   "top": 0,
+   "bottom": 617
+  },
+  "heroCta": {
+   "text": "Register now",
+   "t": 503,
+   "b": 549,
+   "w": 288,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.sr-only",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Yugma 1.0 — 36-hour hackatho"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "One person.A city-sized idea"
+   },
+   {
+    "el": "h2.cy-label.cy-plate.cy-why__kicker",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Why Yugma"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "One build sprint"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Builders per team"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "In AI credits"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Early bird entry"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Sealed for now"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The climb"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Results"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "36-hour finale in Indore"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlisted teams confirm"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlist announced"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Round 1: online PPT screenin"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration closes"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration is open"
+   },
+   {
+    "el": "h2.cy-rewards__pool",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "AI credits prize pool: ₹10–1"
+   },
+   {
+    "el": "h2.cy-h2.cy-h2--center",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Classified"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "p.cy-hero__tagline",
+    "fs": "32px",
+    "txt": "36 hours to build what the nex"
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-intro__panel",
+    "pad": "16px",
+    "h": 423,
+    "minH": "0px"
+   },
+   {
+    "el": "div.cy-panel.cy-rewards__panel",
+    "pad": "16px",
+    "h": 631,
+    "minH": "0px"
+   },
+   {
+    "el": "div.cy-partner-card__link",
+    "pad": "16px",
+    "h": 248,
+    "minH": "100%"
+   },
+   {
+    "el": "div.cy-partner-card__link",
+    "pad": "16px",
+    "h": 271,
+    "minH": "100%"
+   },
+   {
+    "el": "div.cy-partner-card__link",
+    "pad": "16px",
+    "h": 340,
+    "minH": "100%"
+   }
+  ],
+  "organizers": [
+   {
+    "w": 288,
+    "h": 74,
+    "photo": {
+     "t": 6460,
+     "b": 6512,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   },
+   {
+    "w": 288,
+    "h": 74,
+    "photo": {
+     "t": 6544,
+     "b": 6596,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   }
+  ],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 17
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-section.cy-timeline",
+    "h": 1261,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-section.cy-partners",
+    "h": 1185,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-section.cy-register.cy-participant",
+    "h": 1621,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-section.cy-faq",
+    "h": 1322,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   }
+  ],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "home",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 9508,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 521,
+   "top": 0,
+   "bottom": 521
+  },
+  "heroCta": {
+   "text": "Register now",
+   "t": 407,
+   "b": 453,
+   "w": 288,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.sr-only",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Yugma 1.0 — 36-hour hackatho"
+   },
+   {
+    "el": "h2.mx-statement",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "YUGMA is a 36-hour hackathon"
+   },
+   {
+    "el": "h2.sr-only",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Why take part in Yugma 1.0"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "36h One build sprint"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "1–5 Builders per team"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "₹10–15L In AI credits"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "₹119 Early bird entry"
+   },
+   {
+    "el": "h2.mx-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Sealed for now"
+   },
+   {
+    "el": "h2.mx-h2.mx-h2--center",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The road to the finale"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration is open"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration closes"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Round 1: online PPT screenin"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlist announced"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlisted teams confirm"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "36-hour finale in Indore"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Results"
+   },
+   {
+    "el": "h2.mx-pool",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "₹01234567890123456789–012345"
+   },
+   {
+    "el": "h2.mx-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Classified"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "p.mx-hero__tagline",
+    "fs": "32px",
+    "txt": "36 hours to build what the nex"
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 176,
+    "minH": "auto"
+   },
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 176,
+    "minH": "auto"
+   },
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 200,
+    "minH": "auto"
+   },
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 176,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.mx-section.mx-timeline",
+    "h": 1203,
+    "minH": "0px"
+   },
+   {
+    "el": "section.mx-section.mx-register",
+    "h": 1148,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "meridian",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 7945,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 844,
+   "top": 0,
+   "bottom": 844
+  },
+  "heroCta": {
+   "text": "Register now",
+   "t": 542,
+   "b": 588,
+   "w": 288,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.cv-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "CYBERVERSE"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "One city of builders. 36 hou"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Sectors sealed"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Mission timeline"
+   },
+   {
+    "el": "h3.cv-timeline__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The finale begins"
+   },
+   {
+    "el": "h3.cv-timeline__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The schedule is sealed"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Rewards unlocked"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Identities classified"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Under wraps"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Questions, answered"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Who can take part?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">How big can a team be?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Is there a registration fee"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Do I get cashback on the en"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">What if I need financial ai"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Where and when is it?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Can I join online?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Can you help with travel to"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span.cv-glitch",
+    "fs": "32px",
+    "txt": "CYBER"
+   },
+   {
+    "el": "span.cv-glitch.cv-glitch--alt",
+    "fs": "32px",
+    "txt": "VERSE"
+   },
+   {
+    "el": "p.cv-prize__amount",
+    "fs": "32px",
+    "txt": "₹10–15L"
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "article.cv-prize.cv-prize--grand.cv-frame",
+    "pad": "16px",
+    "h": 166,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 13
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cv-section",
+    "h": 1010,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cv-section.cv-register-section",
+    "h": 1654,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [
+   {
+    "el": "span.cv-glitch",
+    "shadow": "none",
+    "before": "none",
+    "after": "none"
+   },
+   {
+    "el": "span.cv-glitch.cv-glitch--alt",
+    "shadow": "none",
+    "before": "none",
+    "after": "none"
+   }
+  ],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "cyberverse",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 7963,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 728,
+   "top": 0,
+   "bottom": 728
+  },
+  "heroCta": {
+   "text": "Claim your pass",
+   "t": 556,
+   "b": 602,
+   "w": 288,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.df-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "DigitalFrontier"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Where the next era of softwa"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The frontiers are sealed"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "36 hours, one clock"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Day 1"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "19.5px",
+    "txt": "The finale begins"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Day 3"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "19.5px",
+    "txt": "The 36 hours end"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The rewards"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The jury is classified"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Under wraps"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Before you arrive"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Who can take part?"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "How big can a team be?"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Is there a registration fee?"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Do I get cashback on the ent"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "What if I need financial aid"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Where and when is it?"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span.df-hero__line.df-hero__line--light",
+    "fs": "32px",
+    "txt": "Digital"
+   },
+   {
+    "el": "span.df-hero__line",
+    "fs": "32px",
+    "txt": "Frontier"
+   },
+   {
+    "el": "p.df-grand__amount",
+    "fs": "32px",
+    "txt": "₹10–15L"
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "article.df-day",
+    "pad": "16px",
+    "h": 192,
+    "minH": "auto"
+   },
+   {
+    "el": "article.df-day",
+    "pad": "16px",
+    "h": 147,
+    "minH": "auto"
+   },
+   {
+    "el": "li.df-judge.df-judge--sealed",
+    "pad": "16px",
+    "h": 130,
+    "minH": "0px"
+   },
+   {
+    "el": "li.df-judge.df-judge--sealed",
+    "pad": "16px",
+    "h": 130,
+    "minH": "0px"
+   },
+   {
+    "el": "li.df-judge.df-judge--sealed",
+    "pad": "16px",
+    "h": 130,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 13
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.df-section",
+    "h": 1085,
+    "minH": "0px"
+   },
+   {
+    "el": "section.df-section.df-register-section",
+    "h": 1516,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [
+   {
+    "el": "span.df-hero__line.df-hero__line--light",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "span.df-hero__line",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   }
+  ],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "digital-frontier",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 8581,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -401,
+    "r": 721,
+    "w": 1122
+   },
+   {
+    "el": "rect",
+    "l": 317,
+    "r": 343,
+    "w": 25
+   },
+   {
+    "el": "rect",
+    "l": 346,
+    "r": 388,
+    "w": 42
+   },
+   {
+    "el": "rect",
+    "l": 390,
+    "r": 446,
+    "w": 56
+   },
+   {
+    "el": "rect",
+    "l": 449,
+    "r": 487,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 490,
+    "r": 556,
+    "w": 66
+   },
+   {
+    "el": "rect",
+    "l": 559,
+    "r": 611,
+    "w": 52
+   },
+   {
+    "el": "rect",
+    "l": 614,
+    "r": 668,
+    "w": 55
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Build hard.Play fair."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Guidelines"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G01Who can take part"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open to students and working"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone registers"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Bring a photo ID"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G02Teams"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "1 to 5 builders"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "One team each"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone builds on-site"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G03Building"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Start when the clock starts"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open source is fair game"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "AI tools are allowed"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Your work stays yours"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "No recycled projects"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G04Submitting & judging"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Submit before time's up"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Build hard."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Play fair."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "section.cy-panel.cy-rules-report",
+    "pad": "16px",
+    "h": 497,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-rules-doc",
+    "h": 3188,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2872,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "guidelines",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 8581,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -401,
+    "r": 721,
+    "w": 1122
+   },
+   {
+    "el": "rect",
+    "l": 317,
+    "r": 343,
+    "w": 25
+   },
+   {
+    "el": "rect",
+    "l": 346,
+    "r": 388,
+    "w": 42
+   },
+   {
+    "el": "rect",
+    "l": 390,
+    "r": 446,
+    "w": 56
+   },
+   {
+    "el": "rect",
+    "l": 449,
+    "r": 487,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 490,
+    "r": 556,
+    "w": 66
+   },
+   {
+    "el": "rect",
+    "l": 559,
+    "r": 611,
+    "w": 52
+   },
+   {
+    "el": "rect",
+    "l": 614,
+    "r": 668,
+    "w": 55
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Build hard.Play fair."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Guidelines"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G01Who can take part"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open to students and working"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone registers"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Bring a photo ID"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G02Teams"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "1 to 5 builders"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "One team each"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone builds on-site"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G03Building"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Start when the clock starts"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open source is fair game"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "AI tools are allowed"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Your work stays yours"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "No recycled projects"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G04Submitting & judging"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Submit before time's up"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Build hard."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Play fair."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "section.cy-panel.cy-rules-report",
+    "pad": "16px",
+    "h": 497,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-rules-doc",
+    "h": 3188,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2872,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "code-of-conduct",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 3735,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -420,
+    "r": 740,
+    "w": 1159
+   },
+   {
+    "el": "rect",
+    "l": 323,
+    "r": 349,
+    "w": 26
+   },
+   {
+    "el": "rect",
+    "l": 352,
+    "r": 395,
+    "w": 43
+   },
+   {
+    "el": "rect",
+    "l": 398,
+    "r": 455,
+    "w": 57
+   },
+   {
+    "el": "rect",
+    "l": 458,
+    "r": 498,
+    "w": 40
+   },
+   {
+    "el": "rect",
+    "l": 501,
+    "r": 569,
+    "w": 68
+   },
+   {
+    "el": "rect",
+    "l": 572,
+    "r": 626,
+    "w": 54
+   },
+   {
+    "el": "rect",
+    "l": 629,
+    "r": 685,
+    "w": 56
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title.cy-travel-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Same city.Same journey."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "From your city to Indore"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Tell us your city"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Meet your group"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Plan the trip"
+   },
+   {
+    "el": "h3.cy-travel-soon__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Opens shortly"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "What we do, and don't"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "We only make introductions"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Your details stay in your gr"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Before or after you register"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Travel safe"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Same city."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Same journey."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-travel-soon",
+    "pad": "16px",
+    "h": 351,
+    "minH": "auto"
+   },
+   {
+    "el": "div.m-accordion",
+    "pad": "0px",
+    "h": 204,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 1,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "travel",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 8236,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -602,
+    "r": 922,
+    "w": 1525
+   },
+   {
+    "el": "rect",
+    "l": 318,
+    "r": 370,
+    "w": 52
+   },
+   {
+    "el": "rect",
+    "l": 374,
+    "r": 408,
+    "w": 34
+   },
+   {
+    "el": "rect",
+    "l": 412,
+    "r": 469,
+    "w": 57
+   },
+   {
+    "el": "rect",
+    "l": 473,
+    "r": 549,
+    "w": 76
+   },
+   {
+    "el": "rect",
+    "l": 552,
+    "r": 605,
+    "w": 52
+   },
+   {
+    "el": "rect",
+    "l": 609,
+    "r": 698,
+    "w": 90
+   },
+   {
+    "el": "rect",
+    "l": 702,
+    "r": 773,
+    "w": 71
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title.cy-travel-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Make Yugmahappen."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Core committee or volunteer"
+   },
+   {
+    "el": "h3.cy-join-path__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Core Managing Committee"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What it takes"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What you get"
+   },
+   {
+    "el": "h4.cy-label.cy-join-path__teams-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Teams"
+   },
+   {
+    "el": "h3.cy-join-path__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Student Volunteers"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What it takes"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What you get"
+   },
+   {
+    "el": "h4.cy-label.cy-join-path__teams-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Where you can help"
+   },
+   {
+    "el": "h2.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Side by side"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Three steps in"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Apply"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Talk"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Start"
+   },
+   {
+    "el": "h3.fm-progress__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Join the team"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "About you"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Experience"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Make Yugma"
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "happen."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   52,
+   52
+  ],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-join-apply__panel",
+    "pad": "16px",
+    "h": 1271,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cy-person.cy-person--warm",
+    "pad": "0px",
+    "h": 74,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cy-person.cy-person--warm",
+    "pad": "0px",
+    "h": 74,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cy-person.cy-person--warm",
+    "pad": "0px",
+    "h": 74,
+    "minH": "auto"
+   },
+   {
+    "el": "div.m-accordion",
+    "pad": "0px",
+    "h": 371,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [
+   {
+    "w": 288,
+    "h": 74,
+    "photo": {
+     "t": 5650,
+     "b": 5702,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   },
+   {
+    "w": 288,
+    "h": 74,
+    "photo": {
+     "t": 5734,
+     "b": 5786,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   }
+  ],
+  "accordions": {
+   "m": 1,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-join-paths",
+    "h": 2838,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-travel-signup.cy-join-apply",
+    "h": 1806,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "join",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 4949,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -111,
+    "r": 431,
+    "w": 541
+   },
+   {
+    "el": "rect",
+    "l": 319,
+    "r": 351,
+    "w": 32
+   },
+   {
+    "el": "rect",
+    "l": 352,
+    "r": 377,
+    "w": 25
+   },
+   {
+    "el": "rect",
+    "l": 379,
+    "r": 405,
+    "w": 26
+   },
+   {
+    "el": "rect",
+    "l": 406,
+    "r": 436,
+    "w": 30
+   },
+   {
+    "el": "rect",
+    "l": 248,
+    "r": 390,
+    "w": 142
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title.cy-travel-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Get selected.Then win it."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Selection"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Round 1: online PPT screenin"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlist announced"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlisted teams confirm"
+   },
+   {
+    "el": "h3.cy-eval__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "PPT Round (Round 1)"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Winning"
+   },
+   {
+    "el": "h3.cy-eval__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Final Round"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "36 hours"
+   },
+   {
+    "el": "h3.cy-agenda__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The finale begins"
+   },
+   {
+    "el": "h3.cy-agenda__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The schedule is sealed"
+   },
+   {
+    "el": "h3.cy-agenda__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The 36 hours end"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Get selected."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Then win it."
+   },
+   {
+    "el": "p.cy-rewards__pool",
+    "fs": "32px",
+    "txt": "₹10–15L"
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "div.cy-panel",
+    "pad": "16px",
+    "h": 563,
+    "minH": "auto"
+   },
+   {
+    "el": "div.cy-panel",
+    "pad": "16px",
+    "h": 563,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-criteria__round",
+    "h": 1233,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "criteria",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 3480,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Your name on the skyline"
+   },
+   {
+    "el": "h2.cy-label.cy-ways__label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Ways to back it"
+   },
+   {
+    "el": "h2.fm-heading",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Become a sponsor"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "About you"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "How you'd like to help"
+   }
+  ],
+  "bigText": [],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   52,
+   52,
+   52
+  ],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-sponsor__panel",
+    "pad": "16px",
+    "h": 1012,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-section.cy-sponsor",
+    "h": 1858,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "sponsor",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 2849,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -183,
+    "r": 503,
+    "w": 686
+   },
+   {
+    "el": "rect",
+    "l": 301,
+    "r": 335,
+    "w": 34
+   },
+   {
+    "el": "rect",
+    "l": 337,
+    "r": 360,
+    "w": 24
+   },
+   {
+    "el": "rect",
+    "l": 362,
+    "r": 402,
+    "w": 40
+   },
+   {
+    "el": "rect",
+    "l": 404,
+    "r": 436,
+    "w": 32
+   },
+   {
+    "el": "rect",
+    "l": 437,
+    "r": 471,
+    "w": 33
+   },
+   {
+    "el": "rect",
+    "l": 472,
+    "r": 510,
+    "w": 38
+   },
+   {
+    "el": "rect",
+    "l": 272,
+    "r": 452,
+    "w": 180
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Contact us"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01What to write about"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Contact us"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "section.cy-panel.cy-policy-card",
+    "pad": "16px",
+    "h": 239,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "contact",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 4768,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -237,
+    "r": 557,
+    "w": 794
+   },
+   {
+    "el": "rect",
+    "l": 291,
+    "r": 321,
+    "w": 30
+   },
+   {
+    "el": "rect",
+    "l": 323,
+    "r": 362,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 364,
+    "r": 392,
+    "w": 27
+   },
+   {
+    "el": "rect",
+    "l": 394,
+    "r": 440,
+    "w": 47
+   },
+   {
+    "el": "rect",
+    "l": 442,
+    "r": 479,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 481,
+    "r": 520,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 522,
+    "r": 565,
+    "w": 44
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Terms & Conditions"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01The event"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02Registering"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03Fees and payment"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Product or service"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "05Cancellations and refunds"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "06Rules and conduct"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "07Changes to the event"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "08Your work"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "09Photos and video"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "10Belongings and liability"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "11Your data"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "12Governing law"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "13Changes to these terms"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Terms & Conditions"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "terms",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 5828,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -247,
+    "r": 567,
+    "w": 814
+   },
+   {
+    "el": "rect",
+    "l": 295,
+    "r": 325,
+    "w": 30
+   },
+   {
+    "el": "rect",
+    "l": 327,
+    "r": 367,
+    "w": 40
+   },
+   {
+    "el": "rect",
+    "l": 369,
+    "r": 397,
+    "w": 28
+   },
+   {
+    "el": "rect",
+    "l": 399,
+    "r": 447,
+    "w": 48
+   },
+   {
+    "el": "rect",
+    "l": 449,
+    "r": 487,
+    "w": 38
+   },
+   {
+    "el": "rect",
+    "l": 489,
+    "r": 529,
+    "w": 40
+   },
+   {
+    "el": "rect",
+    "l": 531,
+    "r": 575,
+    "w": 45
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Privacy Policy"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01What we collect"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02How we use it"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03Who we share it with"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Cookies"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "05How long we keep it"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "06Your rights"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "07Security"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "08Questions and complaints"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Privacy Policy"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "privacy",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 3366,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -173,
+    "r": 493,
+    "w": 666
+   },
+   {
+    "el": "rect",
+    "l": 297,
+    "r": 330,
+    "w": 33
+   },
+   {
+    "el": "rect",
+    "l": 331,
+    "r": 354,
+    "w": 23
+   },
+   {
+    "el": "rect",
+    "l": 356,
+    "r": 395,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 397,
+    "r": 428,
+    "w": 31
+   },
+   {
+    "el": "rect",
+    "l": 429,
+    "r": 462,
+    "w": 32
+   },
+   {
+    "el": "rect",
+    "l": 463,
+    "r": 500,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 268,
+    "r": 443,
+    "w": 175
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Cancellation & Refund Policy"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01If you cancel"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02If we cancel or change the"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03If you're removed from the"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Duplicate or failed paymen"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "05How refunds are paid"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "06How to ask for a refund"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Cancellation & Refund Policy"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "refunds",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 2873,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -173,
+    "r": 493,
+    "w": 666
+   },
+   {
+    "el": "rect",
+    "l": 297,
+    "r": 330,
+    "w": 33
+   },
+   {
+    "el": "rect",
+    "l": 331,
+    "r": 354,
+    "w": 23
+   },
+   {
+    "el": "rect",
+    "l": 356,
+    "r": 395,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 397,
+    "r": 428,
+    "w": 31
+   },
+   {
+    "el": "rect",
+    "l": 429,
+    "r": 462,
+    "w": 32
+   },
+   {
+    "el": "rect",
+    "l": 463,
+    "r": 500,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 268,
+    "r": 443,
+    "w": 175
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Shipping & Delivery Policy"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01What you receive"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02When you receive it"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03Where the event takes plac"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Physical goods"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Shipping & Delivery Policy"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "shipping",
+  "width": 320
+ },
+ {
+  "iw": 320,
+  "ih": 812,
+  "sw": 320,
+  "sh": 2876,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": null,
+  "headings": [
+   {
+    "el": "h1.dp-h1",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "One person, one city."
+   },
+   {
+    "el": "h2.dp-card__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Cyberverse: One person, one "
+   },
+   {
+    "el": "h2.dp-kicker.dp-section-title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Earlier directions"
+   },
+   {
+    "el": "h2.dp-card__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Cyberverse"
+   },
+   {
+    "el": "h2.dp-card__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Digital Frontier"
+   },
+   {
+    "el": "h2.dp-kicker",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Shared by every direction"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.dp-h1",
+    "fs": "32px",
+    "txt": "One person, one city."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "article.dp-feature",
+    "pad": "0px",
+    "h": 762,
+    "minH": "0px"
+   },
+   {
+    "el": "article.dp-card.dp-card--cyberverse",
+    "pad": "0px",
+    "h": 611,
+    "minH": "auto"
+   },
+   {
+    "el": "article.dp-card.dp-card--digital-frontier",
+    "pad": "0px",
+    "h": 657,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "design-preview",
+  "width": 320
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 11289,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 505,
+   "top": 0,
+   "bottom": 505
+  },
+  "heroCta": {
+   "text": "Register now",
+   "t": 391,
+   "b": 437,
+   "w": 343,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.sr-only",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Yugma 1.0 — 36-hour hackatho"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "One person.A city-sized idea"
+   },
+   {
+    "el": "h2.cy-label.cy-plate.cy-why__kicker",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Why Yugma"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "One build sprint"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Builders per team"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "In AI credits"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Early bird entry"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Sealed for now"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The climb"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Results"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "36-hour finale in Indore"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlisted teams confirm"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlist announced"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Round 1: online PPT screenin"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration closes"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration is open"
+   },
+   {
+    "el": "h2.cy-rewards__pool",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "AI credits prize pool: ₹10–1"
+   },
+   {
+    "el": "h2.cy-h2.cy-h2--center",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Classified"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "p.cy-hero__tagline",
+    "fs": "32px",
+    "txt": "36 hours to build what the nex"
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-intro__panel",
+    "pad": "16px",
+    "h": 399,
+    "minH": "0px"
+   },
+   {
+    "el": "div.cy-panel.cy-rewards__panel",
+    "pad": "16px",
+    "h": 611,
+    "minH": "0px"
+   },
+   {
+    "el": "div.cy-partner-card__link",
+    "pad": "16px",
+    "h": 248,
+    "minH": "100%"
+   },
+   {
+    "el": "div.cy-partner-card__link",
+    "pad": "16px",
+    "h": 280,
+    "minH": "100%"
+   },
+   {
+    "el": "div.cy-partner-card__link",
+    "pad": "16px",
+    "h": 340,
+    "minH": "100%"
+   }
+  ],
+  "organizers": [
+   {
+    "w": 343,
+    "h": 74,
+    "photo": {
+     "t": 6048,
+     "b": 6100,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   },
+   {
+    "w": 343,
+    "h": 74,
+    "photo": {
+     "t": 6132,
+     "b": 6184,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   }
+  ],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 17
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-section.cy-timeline",
+    "h": 1119,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-section.cy-partners",
+    "h": 1166,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-section.cy-register.cy-participant",
+    "h": 1566,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-section.cy-faq",
+    "h": 1247,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   }
+  ],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "home",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 8864,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 470,
+   "top": 0,
+   "bottom": 470
+  },
+  "heroCta": {
+   "text": "Register now",
+   "t": 356,
+   "b": 402,
+   "w": 343,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.sr-only",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Yugma 1.0 — 36-hour hackatho"
+   },
+   {
+    "el": "h2.mx-statement",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "YUGMA is a 36-hour hackathon"
+   },
+   {
+    "el": "h2.sr-only",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Why take part in Yugma 1.0"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "36h One build sprint"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "1–5 Builders per team"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "₹10–15L In AI credits"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "₹119 Early bird entry"
+   },
+   {
+    "el": "h2.mx-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Sealed for now"
+   },
+   {
+    "el": "h2.mx-h2.mx-h2--center",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The road to the finale"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration is open"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration closes"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Round 1: online PPT screenin"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlist announced"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlisted teams confirm"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "36-hour finale in Indore"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Results"
+   },
+   {
+    "el": "h2.mx-pool",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "₹01234567890123456789–012345"
+   },
+   {
+    "el": "h2.mx-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Classified"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "p.mx-hero__tagline",
+    "fs": "32px",
+    "txt": "36 hours to build what the nex"
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 152,
+    "minH": "auto"
+   },
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 152,
+    "minH": "auto"
+   },
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 176,
+    "minH": "auto"
+   },
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 152,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.mx-section.mx-timeline",
+    "h": 1100,
+    "minH": "0px"
+   },
+   {
+    "el": "section.mx-section.mx-register",
+    "h": 1124,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "meridian",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 7734,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 820,
+   "top": 0,
+   "bottom": 820
+  },
+  "heroCta": {
+   "text": "Register now",
+   "t": 518,
+   "b": 564,
+   "w": 343,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.cv-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "CYBERVERSE"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "One city of builders. 36 hou"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Sectors sealed"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Mission timeline"
+   },
+   {
+    "el": "h3.cv-timeline__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The finale begins"
+   },
+   {
+    "el": "h3.cv-timeline__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The schedule is sealed"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Rewards unlocked"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Identities classified"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Under wraps"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Questions, answered"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Who can take part?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">How big can a team be?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Is there a registration fee"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Do I get cashback on the en"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">What if I need financial ai"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Where and when is it?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Can I join online?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Can you help with travel to"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span.cv-glitch",
+    "fs": "32px",
+    "txt": "CYBER"
+   },
+   {
+    "el": "span.cv-glitch.cv-glitch--alt",
+    "fs": "32px",
+    "txt": "VERSE"
+   },
+   {
+    "el": "p.cv-prize__amount",
+    "fs": "32px",
+    "txt": "₹10–15L"
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "article.cv-prize.cv-prize--grand.cv-frame",
+    "pad": "16px",
+    "h": 166,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 13
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cv-section",
+    "h": 974,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cv-section.cv-register-section",
+    "h": 1590,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [
+   {
+    "el": "span.cv-glitch",
+    "shadow": "none",
+    "before": "none",
+    "after": "none"
+   },
+   {
+    "el": "span.cv-glitch.cv-glitch--alt",
+    "shadow": "none",
+    "before": "none",
+    "after": "none"
+   }
+  ],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "cyberverse",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 7619,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 696,
+   "top": 0,
+   "bottom": 696
+  },
+  "heroCta": {
+   "text": "Claim your pass",
+   "t": 524,
+   "b": 570,
+   "w": 343,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.df-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "DigitalFrontier"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Where the next era of softwa"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The frontiers are sealed"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "36 hours, one clock"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Day 1"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "19.5px",
+    "txt": "The finale begins"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Day 3"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "19.5px",
+    "txt": "The 36 hours end"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The rewards"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The jury is classified"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Under wraps"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Before you arrive"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Who can take part?"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "How big can a team be?"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Is there a registration fee?"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Do I get cashback on the ent"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "What if I need financial aid"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Where and when is it?"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span.df-hero__line.df-hero__line--light",
+    "fs": "32px",
+    "txt": "Digital"
+   },
+   {
+    "el": "span.df-hero__line",
+    "fs": "32px",
+    "txt": "Frontier"
+   },
+   {
+    "el": "p.df-grand__amount",
+    "fs": "32px",
+    "txt": "₹10–15L"
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "article.df-day",
+    "pad": "16px",
+    "h": 170,
+    "minH": "auto"
+   },
+   {
+    "el": "article.df-day",
+    "pad": "16px",
+    "h": 147,
+    "minH": "auto"
+   },
+   {
+    "el": "li.df-judge.df-judge--sealed",
+    "pad": "16px",
+    "h": 130,
+    "minH": "0px"
+   },
+   {
+    "el": "li.df-judge.df-judge--sealed",
+    "pad": "16px",
+    "h": 130,
+    "minH": "0px"
+   },
+   {
+    "el": "li.df-judge.df-judge--sealed",
+    "pad": "16px",
+    "h": 130,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 13
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.df-section",
+    "h": 989,
+    "minH": "0px"
+   },
+   {
+    "el": "section.df-section.df-register-section",
+    "h": 1503,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [
+   {
+    "el": "span.df-hero__line.df-hero__line--light",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "span.df-hero__line",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   }
+  ],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "digital-frontier",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 8030,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -352,
+    "r": 727,
+    "w": 1080
+   },
+   {
+    "el": "rect",
+    "l": 366,
+    "r": 406,
+    "w": 40
+   },
+   {
+    "el": "rect",
+    "l": 409,
+    "r": 463,
+    "w": 53
+   },
+   {
+    "el": "rect",
+    "l": 465,
+    "r": 502,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 505,
+    "r": 568,
+    "w": 63
+   },
+   {
+    "el": "rect",
+    "l": 571,
+    "r": 621,
+    "w": 50
+   },
+   {
+    "el": "rect",
+    "l": 624,
+    "r": 676,
+    "w": 53
+   },
+   {
+    "el": "rect",
+    "l": 679,
+    "r": 738,
+    "w": 59
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Build hard.Play fair."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Guidelines"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G01Who can take part"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open to students and working"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone registers"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Bring a photo ID"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G02Teams"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "1 to 5 builders"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "One team each"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone builds on-site"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G03Building"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Start when the clock starts"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open source is fair game"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "AI tools are allowed"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Your work stays yours"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "No recycled projects"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G04Submitting & judging"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Submit before time's up"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Build hard."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Play fair."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "section.cy-panel.cy-rules-report",
+    "pad": "16px",
+    "h": 473,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2948,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2606,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "guidelines",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 8030,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -352,
+    "r": 727,
+    "w": 1080
+   },
+   {
+    "el": "rect",
+    "l": 366,
+    "r": 406,
+    "w": 40
+   },
+   {
+    "el": "rect",
+    "l": 409,
+    "r": 463,
+    "w": 53
+   },
+   {
+    "el": "rect",
+    "l": 465,
+    "r": 502,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 505,
+    "r": 568,
+    "w": 63
+   },
+   {
+    "el": "rect",
+    "l": 571,
+    "r": 621,
+    "w": 50
+   },
+   {
+    "el": "rect",
+    "l": 624,
+    "r": 676,
+    "w": 53
+   },
+   {
+    "el": "rect",
+    "l": 679,
+    "r": 738,
+    "w": 59
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Build hard.Play fair."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Guidelines"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G01Who can take part"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open to students and working"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone registers"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Bring a photo ID"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G02Teams"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "1 to 5 builders"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "One team each"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone builds on-site"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G03Building"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Start when the clock starts"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open source is fair game"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "AI tools are allowed"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Your work stays yours"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "No recycled projects"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G04Submitting & judging"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Submit before time's up"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Build hard."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Play fair."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "section.cy-panel.cy-rules-report",
+    "pad": "16px",
+    "h": 473,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2948,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2606,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "code-of-conduct",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 3587,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -371,
+    "r": 746,
+    "w": 1116
+   },
+   {
+    "el": "rect",
+    "l": 372,
+    "r": 414,
+    "w": 42
+   },
+   {
+    "el": "rect",
+    "l": 417,
+    "r": 472,
+    "w": 55
+   },
+   {
+    "el": "rect",
+    "l": 475,
+    "r": 513,
+    "w": 38
+   },
+   {
+    "el": "rect",
+    "l": 516,
+    "r": 581,
+    "w": 66
+   },
+   {
+    "el": "rect",
+    "l": 584,
+    "r": 636,
+    "w": 52
+   },
+   {
+    "el": "rect",
+    "l": 639,
+    "r": 693,
+    "w": 54
+   },
+   {
+    "el": "rect",
+    "l": 696,
+    "r": 757,
+    "w": 61
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title.cy-travel-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Same city.Same journey."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "From your city to Indore"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Tell us your city"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Meet your group"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Plan the trip"
+   },
+   {
+    "el": "h3.cy-travel-soon__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Opens shortly"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "What we do, and don't"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "We only make introductions"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Your details stay in your gr"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Before or after you register"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Travel safe"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Same city."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Same journey."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-travel-soon",
+    "pad": "16px",
+    "h": 327,
+    "minH": "auto"
+   },
+   {
+    "el": "div.m-accordion",
+    "pad": "0px",
+    "h": 204,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 1,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "travel",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 7974,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -554,
+    "r": 929,
+    "w": 1482
+   },
+   {
+    "el": "rect",
+    "l": 341,
+    "r": 392,
+    "w": 51
+   },
+   {
+    "el": "rect",
+    "l": 395,
+    "r": 429,
+    "w": 34
+   },
+   {
+    "el": "rect",
+    "l": 433,
+    "r": 488,
+    "w": 55
+   },
+   {
+    "el": "rect",
+    "l": 492,
+    "r": 565,
+    "w": 73
+   },
+   {
+    "el": "rect",
+    "l": 569,
+    "r": 620,
+    "w": 51
+   },
+   {
+    "el": "rect",
+    "l": 623,
+    "r": 710,
+    "w": 87
+   },
+   {
+    "el": "rect",
+    "l": 714,
+    "r": 783,
+    "w": 69
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title.cy-travel-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Make Yugmahappen."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Core committee or volunteer"
+   },
+   {
+    "el": "h3.cy-join-path__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Core Managing Committee"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What it takes"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What you get"
+   },
+   {
+    "el": "h4.cy-label.cy-join-path__teams-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Teams"
+   },
+   {
+    "el": "h3.cy-join-path__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Student Volunteers"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What it takes"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What you get"
+   },
+   {
+    "el": "h4.cy-label.cy-join-path__teams-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Where you can help"
+   },
+   {
+    "el": "h2.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Side by side"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Three steps in"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Apply"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Talk"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Start"
+   },
+   {
+    "el": "h3.fm-progress__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Join the team"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "About you"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Experience"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Make Yugma"
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "happen."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-join-apply__panel",
+    "pad": "16px",
+    "h": 1228,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cy-person.cy-person--warm",
+    "pad": "0px",
+    "h": 74,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cy-person.cy-person--warm",
+    "pad": "0px",
+    "h": 74,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cy-person.cy-person--warm",
+    "pad": "0px",
+    "h": 74,
+    "minH": "auto"
+   },
+   {
+    "el": "div.m-accordion",
+    "pad": "0px",
+    "h": 349,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [
+   {
+    "w": 343,
+    "h": 74,
+    "photo": {
+     "t": 5409,
+     "b": 5461,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   },
+   {
+    "w": 343,
+    "h": 74,
+    "photo": {
+     "t": 5493,
+     "b": 5545,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   }
+  ],
+  "accordions": {
+   "m": 1,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-join-paths",
+    "h": 2736,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-travel-signup.cy-join-apply",
+    "h": 1692,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "join",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 4764,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -62,
+    "r": 437,
+    "w": 498
+   },
+   {
+    "el": "rect",
+    "l": 365,
+    "r": 388,
+    "w": 23
+   },
+   {
+    "el": "rect",
+    "l": 389,
+    "r": 413,
+    "w": 24
+   },
+   {
+    "el": "rect",
+    "l": 415,
+    "r": 442,
+    "w": 27
+   },
+   {
+    "el": "rect",
+    "l": 269,
+    "r": 399,
+    "w": 131
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title.cy-travel-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Get selected.Then win it."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Selection"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Round 1: online PPT screenin"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlist announced"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlisted teams confirm"
+   },
+   {
+    "el": "h3.cy-eval__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "PPT Round (Round 1)"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Winning"
+   },
+   {
+    "el": "h3.cy-eval__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Final Round"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "36 hours"
+   },
+   {
+    "el": "h3.cy-agenda__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The finale begins"
+   },
+   {
+    "el": "h3.cy-agenda__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The schedule is sealed"
+   },
+   {
+    "el": "h3.cy-agenda__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The 36 hours end"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Get selected."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Then win it."
+   },
+   {
+    "el": "p.cy-rewards__pool",
+    "fs": "32px",
+    "txt": "₹10–15L"
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "div.cy-panel",
+    "pad": "16px",
+    "h": 563,
+    "minH": "auto"
+   },
+   {
+    "el": "div.cy-panel",
+    "pad": "16px",
+    "h": 518,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-criteria__round",
+    "h": 1164,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "criteria",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 3446,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Your name on the skyline"
+   },
+   {
+    "el": "h2.cy-label.cy-ways__label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Ways to back it"
+   },
+   {
+    "el": "h2.fm-heading",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Become a sponsor"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "About you"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "How you'd like to help"
+   }
+  ],
+  "bigText": [],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   52
+  ],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-sponsor__panel",
+    "pad": "16px",
+    "h": 978,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-section.cy-sponsor",
+    "h": 1824,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "sponsor",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 2775,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -134,
+    "r": 509,
+    "w": 644
+   },
+   {
+    "el": "rect",
+    "l": 377,
+    "r": 415,
+    "w": 38
+   },
+   {
+    "el": "rect",
+    "l": 416,
+    "r": 446,
+    "w": 30
+   },
+   {
+    "el": "rect",
+    "l": 448,
+    "r": 479,
+    "w": 31
+   },
+   {
+    "el": "rect",
+    "l": 481,
+    "r": 516,
+    "w": 35
+   },
+   {
+    "el": "rect",
+    "l": 292,
+    "r": 461,
+    "w": 169
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Contact us"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01What to write about"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Contact us"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "section.cy-panel.cy-policy-card",
+    "pad": "16px",
+    "h": 239,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "contact",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 4425,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -188,
+    "r": 563,
+    "w": 752
+   },
+   {
+    "el": "rect",
+    "l": 342,
+    "r": 379,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 381,
+    "r": 407,
+    "w": 26
+   },
+   {
+    "el": "rect",
+    "l": 409,
+    "r": 453,
+    "w": 44
+   },
+   {
+    "el": "rect",
+    "l": 455,
+    "r": 489,
+    "w": 35
+   },
+   {
+    "el": "rect",
+    "l": 491,
+    "r": 528,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 530,
+    "r": 571,
+    "w": 41
+   },
+   {
+    "el": "rect",
+    "l": 310,
+    "r": 507,
+    "w": 197
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Terms & Conditions"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01The event"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02Registering"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03Fees and payment"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Product or service"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "05Cancellations and refunds"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "06Rules and conduct"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "07Changes to the event"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "08Your work"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "09Photos and video"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "10Belongings and liability"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "11Your data"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "12Governing law"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "13Changes to these terms"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Terms & Conditions"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "terms",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 5271,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -177,
+    "r": 552,
+    "w": 729
+   },
+   {
+    "el": "rect",
+    "l": 375,
+    "r": 400,
+    "w": 25
+   },
+   {
+    "el": "rect",
+    "l": 402,
+    "r": 445,
+    "w": 43
+   },
+   {
+    "el": "rect",
+    "l": 446,
+    "r": 480,
+    "w": 34
+   },
+   {
+    "el": "rect",
+    "l": 482,
+    "r": 518,
+    "w": 35
+   },
+   {
+    "el": "rect",
+    "l": 519,
+    "r": 559,
+    "w": 40
+   },
+   {
+    "el": "rect",
+    "l": 306,
+    "r": 497,
+    "w": 191
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Privacy Policy"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01What we collect"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02How we use it"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03Who we share it with"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Cookies"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "05How long we keep it"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "06Your rights"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "07Security"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "08Questions and complaints"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Privacy Policy"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "privacy",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 3244,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -146,
+    "r": 521,
+    "w": 666
+   },
+   {
+    "el": "rect",
+    "l": 359,
+    "r": 382,
+    "w": 23
+   },
+   {
+    "el": "rect",
+    "l": 383,
+    "r": 423,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 424,
+    "r": 455,
+    "w": 31
+   },
+   {
+    "el": "rect",
+    "l": 457,
+    "r": 489,
+    "w": 32
+   },
+   {
+    "el": "rect",
+    "l": 491,
+    "r": 528,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 296,
+    "r": 471,
+    "w": 175
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Cancellation & Refund Policy"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01If you cancel"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02If we cancel or change the"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03If you're removed from the"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Duplicate or failed paymen"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "05How refunds are paid"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "06How to ask for a refund"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Cancellation & Refund Policy"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "refunds",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 2751,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -146,
+    "r": 521,
+    "w": 666
+   },
+   {
+    "el": "rect",
+    "l": 359,
+    "r": 382,
+    "w": 23
+   },
+   {
+    "el": "rect",
+    "l": 383,
+    "r": 423,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 424,
+    "r": 455,
+    "w": 31
+   },
+   {
+    "el": "rect",
+    "l": 457,
+    "r": 489,
+    "w": 32
+   },
+   {
+    "el": "rect",
+    "l": 491,
+    "r": 528,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 296,
+    "r": 471,
+    "w": 175
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Shipping & Delivery Policy"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01What you receive"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02When you receive it"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03Where the event takes plac"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Physical goods"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Shipping & Delivery Policy"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "shipping",
+  "width": 375
+ },
+ {
+  "iw": 375,
+  "ih": 812,
+  "sw": 375,
+  "sh": 2729,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": null,
+  "headings": [
+   {
+    "el": "h1.dp-h1",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "One person, one city."
+   },
+   {
+    "el": "h2.dp-card__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Cyberverse: One person, one "
+   },
+   {
+    "el": "h2.dp-kicker.dp-section-title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Earlier directions"
+   },
+   {
+    "el": "h2.dp-card__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Cyberverse"
+   },
+   {
+    "el": "h2.dp-card__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Digital Frontier"
+   },
+   {
+    "el": "h2.dp-kicker",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Shared by every direction"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.dp-h1",
+    "fs": "32px",
+    "txt": "One person, one city."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "article.dp-feature",
+    "pad": "0px",
+    "h": 726,
+    "minH": "0px"
+   },
+   {
+    "el": "article.dp-card.dp-card--cyberverse",
+    "pad": "0px",
+    "h": 645,
+    "minH": "auto"
+   },
+   {
+    "el": "article.dp-card.dp-card--digital-frontier",
+    "pad": "0px",
+    "h": 623,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "design-preview",
+  "width": 375
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 10863,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 505,
+   "top": 0,
+   "bottom": 505
+  },
+  "heroCta": {
+   "text": "Register now",
+   "t": 391,
+   "b": 437,
+   "w": 398,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.sr-only",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Yugma 1.0 — 36-hour hackatho"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "One person.A city-sized idea"
+   },
+   {
+    "el": "h2.cy-label.cy-plate.cy-why__kicker",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Why Yugma"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "One build sprint"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Builders per team"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "In AI credits"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Early bird entry"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Sealed for now"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The climb"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Results"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "36-hour finale in Indore"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlisted teams confirm"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlist announced"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Round 1: online PPT screenin"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration closes"
+   },
+   {
+    "el": "h3.cy-level__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration is open"
+   },
+   {
+    "el": "h2.cy-rewards__pool",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "AI credits prize pool: ₹10–1"
+   },
+   {
+    "el": "h2.cy-h2.cy-h2--center",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Classified"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "p.cy-hero__tagline",
+    "fs": "32px",
+    "txt": "36 hours to build what the nex"
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-intro__panel",
+    "pad": "16px",
+    "h": 375,
+    "minH": "0px"
+   },
+   {
+    "el": "div.cy-panel.cy-rewards__panel",
+    "pad": "16px",
+    "h": 549,
+    "minH": "0px"
+   },
+   {
+    "el": "div.cy-partner-card__link",
+    "pad": "16px",
+    "h": 248,
+    "minH": "100%"
+   },
+   {
+    "el": "div.cy-partner-card__link",
+    "pad": "16px",
+    "h": 290,
+    "minH": "100%"
+   },
+   {
+    "el": "div.cy-partner-card__link",
+    "pad": "16px",
+    "h": 316,
+    "minH": "100%"
+   }
+  ],
+  "organizers": [
+   {
+    "w": 398,
+    "h": 74,
+    "photo": {
+     "t": 5739,
+     "b": 5791,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   },
+   {
+    "w": 398,
+    "h": 74,
+    "photo": {
+     "t": 5823,
+     "b": 5875,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   }
+  ],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 17
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-section.cy-timeline",
+    "h": 987,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-section.cy-partners",
+    "h": 1127,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-section.cy-register.cy-participant",
+    "h": 1533,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-section.cy-faq",
+    "h": 1199,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "h3.cy-why__title",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   }
+  ],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "home",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 8692,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 470,
+   "top": 0,
+   "bottom": 470
+  },
+  "heroCta": {
+   "text": "Register now",
+   "t": 356,
+   "b": 402,
+   "w": 398,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.sr-only",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Yugma 1.0 — 36-hour hackatho"
+   },
+   {
+    "el": "h2.mx-statement",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "YUGMA is a 36-hour hackathon"
+   },
+   {
+    "el": "h2.sr-only",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Why take part in Yugma 1.0"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "36h One build sprint"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "1–5 Builders per team"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "₹10–15L In AI credits"
+   },
+   {
+    "el": "h3.mx-why__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "₹119 Early bird entry"
+   },
+   {
+    "el": "h2.mx-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Sealed for now"
+   },
+   {
+    "el": "h2.mx-h2.mx-h2--center",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The road to the finale"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration is open"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Registration closes"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Round 1: online PPT screenin"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlist announced"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlisted teams confirm"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "36-hour finale in Indore"
+   },
+   {
+    "el": "h3.mx-axis__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Results"
+   },
+   {
+    "el": "h2.mx-pool",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "₹01234567890123456789–012345"
+   },
+   {
+    "el": "h2.mx-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Classified"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "p.mx-hero__tagline",
+    "fs": "32px",
+    "txt": "36 hours to build what the nex"
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 152,
+    "minH": "auto"
+   },
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 152,
+    "minH": "auto"
+   },
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 176,
+    "minH": "auto"
+   },
+   {
+    "el": "li.mx-why__frame",
+    "pad": "16px",
+    "h": 152,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.mx-section.mx-timeline",
+    "h": 1075,
+    "minH": "0px"
+   },
+   {
+    "el": "section.mx-section.mx-register",
+    "h": 1115,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "meridian",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 7533,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 803,
+   "top": 0,
+   "bottom": 803
+  },
+  "heroCta": {
+   "text": "Register now",
+   "t": 518,
+   "b": 564,
+   "w": 398,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.cv-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "CYBERVERSE"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "One city of builders. 36 hou"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Sectors sealed"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Mission timeline"
+   },
+   {
+    "el": "h3.cv-timeline__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The finale begins"
+   },
+   {
+    "el": "h3.cv-timeline__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The schedule is sealed"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Rewards unlocked"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Identities classified"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Under wraps"
+   },
+   {
+    "el": "h2.cv-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Questions, answered"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Who can take part?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">How big can a team be?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Is there a registration fee"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Do I get cashback on the en"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">What if I need financial ai"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Where and when is it?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Can I join online?+"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": ">Can you help with travel to"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span.cv-glitch",
+    "fs": "32px",
+    "txt": "CYBER"
+   },
+   {
+    "el": "span.cv-glitch.cv-glitch--alt",
+    "fs": "32px",
+    "txt": "VERSE"
+   },
+   {
+    "el": "p.cv-prize__amount",
+    "fs": "32px",
+    "txt": "₹10–15L"
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cv-stat.cv-frame",
+    "pad": "16px",
+    "h": 105,
+    "minH": "auto"
+   },
+   {
+    "el": "article.cv-prize.cv-prize--grand.cv-frame",
+    "pad": "16px",
+    "h": 166,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 13
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cv-section",
+    "h": 946,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cv-section.cv-register-section",
+    "h": 1547,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [
+   {
+    "el": "span.cv-glitch",
+    "shadow": "none",
+    "before": "none",
+    "after": "none"
+   },
+   {
+    "el": "span.cv-glitch.cv-glitch--alt",
+    "shadow": "none",
+    "before": "none",
+    "after": "none"
+   }
+  ],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "cyberverse",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 7342,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "hero": {
+   "h": 676,
+   "top": 0,
+   "bottom": 676
+  },
+  "heroCta": {
+   "text": "Claim your pass",
+   "t": 505,
+   "b": 551,
+   "w": 398,
+   "h": 46,
+   "visibleFirst": true
+  },
+  "headings": [
+   {
+    "el": "h1.df-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "DigitalFrontier"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Where the next era of softwa"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The frontiers are sealed"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "36 hours, one clock"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Day 1"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "19.5px",
+    "txt": "The finale begins"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Day 3"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "19.5px",
+    "txt": "The 36 hours end"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The rewards"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "The jury is classified"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Under wraps"
+   },
+   {
+    "el": "h2.df-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Before you arrive"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Who can take part?"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "How big can a team be?"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Is there a registration fee?"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Do I get cashback on the ent"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "What if I need financial aid"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Where and when is it?"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span.df-hero__line.df-hero__line--light",
+    "fs": "32px",
+    "txt": "Digital"
+   },
+   {
+    "el": "span.df-hero__line",
+    "fs": "32px",
+    "txt": "Frontier"
+   },
+   {
+    "el": "p.df-grand__amount",
+    "fs": "32px",
+    "txt": "₹10–15L"
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   },
+   {
+    "el": "img",
+    "fs": "26px",
+    "txt": ""
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "article.df-day",
+    "pad": "16px",
+    "h": 147,
+    "minH": "auto"
+   },
+   {
+    "el": "article.df-day",
+    "pad": "16px",
+    "h": 147,
+    "minH": "auto"
+   },
+   {
+    "el": "li.df-judge.df-judge--sealed",
+    "pad": "16px",
+    "h": 130,
+    "minH": "0px"
+   },
+   {
+    "el": "li.df-judge.df-judge--sealed",
+    "pad": "16px",
+    "h": 130,
+    "minH": "0px"
+   },
+   {
+    "el": "li.df-judge.df-judge--sealed",
+    "pad": "16px",
+    "h": 130,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 13
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.df-section",
+    "h": 941,
+    "minH": "0px"
+   },
+   {
+    "el": "section.df-section.df-register-section",
+    "h": 1452,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [
+   {
+    "el": "span.df-hero__line.df-hero__line--light",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   },
+   {
+    "el": "span.df-hero__line",
+    "shadow": "none",
+    "before": "inline",
+    "after": "inline"
+   }
+  ],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "digital-frontier",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 7539,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -325,
+    "r": 755,
+    "w": 1080
+   },
+   {
+    "el": "rect",
+    "l": 393,
+    "r": 434,
+    "w": 40
+   },
+   {
+    "el": "rect",
+    "l": 437,
+    "r": 490,
+    "w": 53
+   },
+   {
+    "el": "rect",
+    "l": 493,
+    "r": 530,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 533,
+    "r": 596,
+    "w": 63
+   },
+   {
+    "el": "rect",
+    "l": 599,
+    "r": 649,
+    "w": 50
+   },
+   {
+    "el": "rect",
+    "l": 651,
+    "r": 704,
+    "w": 53
+   },
+   {
+    "el": "rect",
+    "l": 707,
+    "r": 766,
+    "w": 59
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Build hard.Play fair."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Guidelines"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G01Who can take part"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open to students and working"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone registers"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Bring a photo ID"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G02Teams"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "1 to 5 builders"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "One team each"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone builds on-site"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G03Building"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Start when the clock starts"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open source is fair game"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "AI tools are allowed"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Your work stays yours"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "No recycled projects"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G04Submitting & judging"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Submit before time's up"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Build hard."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Play fair."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "section.cy-panel.cy-rules-report",
+    "pad": "16px",
+    "h": 404,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2663,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2392,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "guidelines",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 7539,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -325,
+    "r": 755,
+    "w": 1080
+   },
+   {
+    "el": "rect",
+    "l": 393,
+    "r": 434,
+    "w": 40
+   },
+   {
+    "el": "rect",
+    "l": 437,
+    "r": 490,
+    "w": 53
+   },
+   {
+    "el": "rect",
+    "l": 493,
+    "r": 530,
+    "w": 37
+   },
+   {
+    "el": "rect",
+    "l": 533,
+    "r": 596,
+    "w": 63
+   },
+   {
+    "el": "rect",
+    "l": 599,
+    "r": 649,
+    "w": 50
+   },
+   {
+    "el": "rect",
+    "l": 651,
+    "r": 704,
+    "w": 53
+   },
+   {
+    "el": "rect",
+    "l": 707,
+    "r": 766,
+    "w": 59
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Build hard.Play fair."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Guidelines"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G01Who can take part"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open to students and working"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone registers"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Bring a photo ID"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G02Teams"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "1 to 5 builders"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "One team each"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Everyone builds on-site"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G03Building"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Start when the clock starts"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Open source is fair game"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "AI tools are allowed"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Your work stays yours"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "No recycled projects"
+   },
+   {
+    "el": "h3.cy-rules-group__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "G04Submitting & judging"
+   },
+   {
+    "el": "h4",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Submit before time's up"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Build hard."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Play fair."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "section.cy-panel.cy-rules-report",
+    "pad": "16px",
+    "h": 404,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2663,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-rules-doc",
+    "h": 2392,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "code-of-conduct",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 3522,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -343,
+    "r": 773,
+    "w": 1116
+   },
+   {
+    "el": "rect",
+    "l": 400,
+    "r": 441,
+    "w": 42
+   },
+   {
+    "el": "rect",
+    "l": 444,
+    "r": 499,
+    "w": 55
+   },
+   {
+    "el": "rect",
+    "l": 502,
+    "r": 541,
+    "w": 38
+   },
+   {
+    "el": "rect",
+    "l": 543,
+    "r": 609,
+    "w": 66
+   },
+   {
+    "el": "rect",
+    "l": 612,
+    "r": 663,
+    "w": 52
+   },
+   {
+    "el": "rect",
+    "l": 666,
+    "r": 721,
+    "w": 54
+   },
+   {
+    "el": "rect",
+    "l": 723,
+    "r": 785,
+    "w": 61
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title.cy-travel-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Same city.Same journey."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "From your city to Indore"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Tell us your city"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Meet your group"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Plan the trip"
+   },
+   {
+    "el": "h3.cy-travel-soon__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Opens shortly"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "What we do, and don't"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "We only make introductions"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Your details stay in your gr"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Before or after you register"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Travel safe"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Same city."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Same journey."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-travel-soon",
+    "pad": "16px",
+    "h": 303,
+    "minH": "auto"
+   },
+   {
+    "el": "div.m-accordion",
+    "pad": "0px",
+    "h": 204,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 1,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "travel",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 7683,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -492,
+    "r": 922,
+    "w": 1415
+   },
+   {
+    "el": "rect",
+    "l": 413,
+    "r": 445,
+    "w": 32
+   },
+   {
+    "el": "rect",
+    "l": 449,
+    "r": 502,
+    "w": 53
+   },
+   {
+    "el": "rect",
+    "l": 505,
+    "r": 575,
+    "w": 70
+   },
+   {
+    "el": "rect",
+    "l": 579,
+    "r": 628,
+    "w": 49
+   },
+   {
+    "el": "rect",
+    "l": 631,
+    "r": 714,
+    "w": 83
+   },
+   {
+    "el": "rect",
+    "l": 718,
+    "r": 783,
+    "w": 66
+   },
+   {
+    "el": "rect",
+    "l": 787,
+    "r": 856,
+    "w": 69
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title.cy-travel-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Make Yugmahappen."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Core committee or volunteer"
+   },
+   {
+    "el": "h3.cy-join-path__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Core Managing Committee"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What it takes"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What you get"
+   },
+   {
+    "el": "h4.cy-label.cy-join-path__teams-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Teams"
+   },
+   {
+    "el": "h3.cy-join-path__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Student Volunteers"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What it takes"
+   },
+   {
+    "el": "h4.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "What you get"
+   },
+   {
+    "el": "h4.cy-label.cy-join-path__teams-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Where you can help"
+   },
+   {
+    "el": "h2.cy-label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Side by side"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Three steps in"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Apply"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Talk"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Start"
+   },
+   {
+    "el": "h3.fm-progress__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Join the team"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "About you"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "Experience"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Make Yugma"
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "happen."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-join-apply__panel",
+    "pad": "16px",
+    "h": 1199,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cy-person.cy-person--warm",
+    "pad": "0px",
+    "h": 74,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cy-person.cy-person--warm",
+    "pad": "0px",
+    "h": 74,
+    "minH": "auto"
+   },
+   {
+    "el": "li.cy-person.cy-person--warm",
+    "pad": "0px",
+    "h": 74,
+    "minH": "auto"
+   },
+   {
+    "el": "div.m-accordion",
+    "pad": "0px",
+    "h": 327,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [
+   {
+    "w": 398,
+    "h": 74,
+    "photo": {
+     "t": 5153,
+     "b": 5205,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   },
+   {
+    "w": 398,
+    "h": 74,
+    "photo": {
+     "t": 5237,
+     "b": 5289,
+     "w": 52,
+     "h": 52,
+     "sideBySide": false
+    }
+   }
+  ],
+  "accordions": {
+   "m": 1,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-join-paths",
+    "h": 2547,
+    "minH": "0px"
+   },
+   {
+    "el": "section.cy-travel-signup.cy-join-apply",
+    "h": 1663,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "join",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 4614,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -34,
+    "r": 464,
+    "w": 498
+   },
+   {
+    "el": "rect",
+    "l": 416,
+    "r": 441,
+    "w": 24
+   },
+   {
+    "el": "rect",
+    "l": 442,
+    "r": 469,
+    "w": 27
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-rules-hero__title.cy-travel-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Get selected.Then win it."
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Selection"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Round 1: online PPT screenin"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlist announced"
+   },
+   {
+    "el": "h3",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Shortlisted teams confirm"
+   },
+   {
+    "el": "h3.cy-eval__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "PPT Round (Round 1)"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Winning"
+   },
+   {
+    "el": "h3.cy-eval__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Final Round"
+   },
+   {
+    "el": "h2.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "36 hours"
+   },
+   {
+    "el": "h3.cy-agenda__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The finale begins"
+   },
+   {
+    "el": "h3.cy-agenda__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The schedule is sealed"
+   },
+   {
+    "el": "h3.cy-agenda__title",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "The 36 hours end"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "span",
+    "fs": "32px",
+    "txt": "Get selected."
+   },
+   {
+    "el": "span.cy-rules-hero__outline",
+    "fs": "32px",
+    "txt": "Then win it."
+   },
+   {
+    "el": "p.cy-rewards__pool",
+    "fs": "32px",
+    "txt": "₹10–15L"
+   }
+  ],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "div.cy-panel",
+    "pad": "16px",
+    "h": 496,
+    "minH": "auto"
+   },
+   {
+    "el": "div.cy-panel",
+    "pad": "16px",
+    "h": 518,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-criteria__round",
+    "h": 1051,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "criteria",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 3365,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-h2",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Your name on the skyline"
+   },
+   {
+    "el": "h2.cy-label.cy-ways__label",
+    "fs": "12px",
+    "lh": "16.8px",
+    "txt": "Ways to back it"
+   },
+   {
+    "el": "h2.fm-heading",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Become a sponsor"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "About you"
+   },
+   {
+    "el": "h4.fm-group__title",
+    "fs": "15px",
+    "lh": "21px",
+    "txt": "How you'd like to help"
+   }
+  ],
+  "bigText": [],
+  "lkHeights": [
+   46,
+   46
+  ],
+  "input": {
+   "h": 46,
+   "fs": "15px"
+  },
+  "inputText": "16px",
+  "label": "12px",
+  "inputsAll": [
+   46,
+   46,
+   46,
+   46,
+   46,
+   46
+  ],
+  "panels": [
+   {
+    "el": "div.cy-panel.cy-sponsor__panel",
+    "pad": "16px",
+    "h": 965,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [
+   {
+    "el": "section.cy-section.cy-sponsor",
+    "h": 1735,
+    "minH": "0px"
+   }
+  ],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "sponsor",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 2673,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -70,
+    "r": 501,
+    "w": 571
+   },
+   {
+    "el": "rect",
+    "l": 418,
+    "r": 444,
+    "w": 26
+   },
+   {
+    "el": "rect",
+    "l": 446,
+    "r": 474,
+    "w": 28
+   },
+   {
+    "el": "rect",
+    "l": 475,
+    "r": 506,
+    "w": 31
+   },
+   {
+    "el": "rect",
+    "l": 308,
+    "r": 458,
+    "w": 150
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Contact us"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01What to write about"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Contact us"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "section.cy-panel.cy-policy-card",
+    "pad": "16px",
+    "h": 239,
+    "minH": "0px"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "contact",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 4135,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -113,
+    "r": 543,
+    "w": 656
+   },
+   {
+    "el": "rect",
+    "l": 408,
+    "r": 447,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 448,
+    "r": 479,
+    "w": 30
+   },
+   {
+    "el": "rect",
+    "l": 480,
+    "r": 512,
+    "w": 32
+   },
+   {
+    "el": "rect",
+    "l": 514,
+    "r": 550,
+    "w": 36
+   },
+   {
+    "el": "rect",
+    "l": 322,
+    "r": 494,
+    "w": 172
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Terms & Conditions"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01The event"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02Registering"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03Fees and payment"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Product or service"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "05Cancellations and refunds"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "06Rules and conduct"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "07Changes to the event"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "08Your work"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "09Photos and video"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "10Belongings and liability"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "11Your data"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "12Governing law"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "13Changes to these terms"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Terms & Conditions"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "terms",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 4927,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -113,
+    "r": 543,
+    "w": 656
+   },
+   {
+    "el": "rect",
+    "l": 408,
+    "r": 447,
+    "w": 39
+   },
+   {
+    "el": "rect",
+    "l": 448,
+    "r": 479,
+    "w": 30
+   },
+   {
+    "el": "rect",
+    "l": 480,
+    "r": 512,
+    "w": 32
+   },
+   {
+    "el": "rect",
+    "l": 514,
+    "r": 550,
+    "w": 36
+   },
+   {
+    "el": "rect",
+    "l": 322,
+    "r": 494,
+    "w": 172
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Privacy Policy"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01What we collect"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02How we use it"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03Who we share it with"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Cookies"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "05How long we keep it"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "06Your rights"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "07Security"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "08Questions and complaints"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Privacy Policy"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "privacy",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 3067,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -82,
+    "r": 512,
+    "w": 594
+   },
+   {
+    "el": "rect",
+    "l": 426,
+    "r": 454,
+    "w": 28
+   },
+   {
+    "el": "rect",
+    "l": 455,
+    "r": 484,
+    "w": 29
+   },
+   {
+    "el": "rect",
+    "l": 485,
+    "r": 518,
+    "w": 33
+   },
+   {
+    "el": "rect",
+    "l": 311,
+    "r": 467,
+    "w": 156
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Cancellation & Refund Policy"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01If you cancel"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02If we cancel or change the"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03If you're removed from the"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Duplicate or failed paymen"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "05How refunds are paid"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "06How to ask for a refund"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Cancellation & Refund Policy"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "refunds",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 2697,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [
+   {
+    "el": "rect",
+    "l": -82,
+    "r": 512,
+    "w": 594
+   },
+   {
+    "el": "rect",
+    "l": 426,
+    "r": 454,
+    "w": 28
+   },
+   {
+    "el": "rect",
+    "l": 455,
+    "r": 484,
+    "w": 29
+   },
+   {
+    "el": "rect",
+    "l": 485,
+    "r": 518,
+    "w": 33
+   },
+   {
+    "el": "rect",
+    "l": 311,
+    "r": 467,
+    "w": 156
+   }
+  ],
+  "nav": 56,
+  "headings": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "Shipping & Delivery Policy"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "01What you receive"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "02When you receive it"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "03Where the event takes plac"
+   },
+   {
+    "el": "h2.cy-rules-group__title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "04Physical goods"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.cy-policy-hero__title",
+    "fs": "32px",
+    "txt": "Shipping & Delivery Policy"
+   }
+  ],
+  "lkHeights": [
+   46
+  ],
+  "inputsAll": [],
+  "panels": [],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "shipping",
+  "width": 430
+ },
+ {
+  "iw": 430,
+  "ih": 812,
+  "sw": 430,
+  "sh": 2758,
+  "bodyFont": "15px",
+  "rootFont": "15px",
+  "overflow": [],
+  "nav": null,
+  "headings": [
+   {
+    "el": "h1.dp-h1",
+    "fs": "32px",
+    "lh": "36.8px",
+    "txt": "One person, one city."
+   },
+   {
+    "el": "h2.dp-card__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Cyberverse: One person, one "
+   },
+   {
+    "el": "h2.dp-kicker.dp-section-title",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Earlier directions"
+   },
+   {
+    "el": "h2.dp-card__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Cyberverse"
+   },
+   {
+    "el": "h2.dp-card__name",
+    "fs": "18.4px",
+    "lh": "21.16px",
+    "txt": "Digital Frontier"
+   },
+   {
+    "el": "h2.dp-kicker",
+    "fs": "24px",
+    "lh": "27.6px",
+    "txt": "Shared by every direction"
+   }
+  ],
+  "bigText": [
+   {
+    "el": "h1.dp-h1",
+    "fs": "32px",
+    "txt": "One person, one city."
+   }
+  ],
+  "lkHeights": [
+   46,
+   46,
+   46
+  ],
+  "inputsAll": [],
+  "panels": [
+   {
+    "el": "article.dp-feature",
+    "pad": "0px",
+    "h": 710,
+    "minH": "0px"
+   },
+   {
+    "el": "article.dp-card.dp-card--cyberverse",
+    "pad": "0px",
+    "h": 655,
+    "minH": "auto"
+   },
+   {
+    "el": "article.dp-card.dp-card--digital-frontier",
+    "pad": "0px",
+    "h": 657,
+    "minH": "auto"
+   }
+  ],
+  "organizers": [],
+  "accordions": {
+   "m": 0,
+   "mOpen": 0,
+   "openAll": 0,
+   "faqQ": 0
+  },
+  "smallTargets": [],
+  "smallCount": 0,
+  "tallSections": [],
+  "longAnims": [],
+  "glitch": [],
+  "tooBigHeadings": {
+   "h1": [],
+   "h2": [],
+   "h3": [],
+   "p": [],
+   "label": []
+  },
+  "slug": "design-preview",
+  "width": 430
+ }
+]

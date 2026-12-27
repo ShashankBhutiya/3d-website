@@ -4,7 +4,8 @@ import { event, rounds } from "../shared/content/event";
 import { evaluation } from "../shared/content/evaluation";
 import { criteriaPage } from "../shared/content/site";
 import { useFontStylesheet } from "../shared/hooks";
-import { Arrow, Footer, SkylineFallback } from "../city/sections/Chrome";
+import { Footer, SkylineFallback } from "../city/sections/Chrome";
+import { Button } from "../shared/ui/Button";
 import { Rubric } from "../city/sections/Evaluation";
 import { Schedule } from "../city/sections/Info";
 import { PageBar, useRegister } from "../city/sections/PageBar";
@@ -12,6 +13,7 @@ import "../city/city.css";
 import "../rules/rules.css";
 import "../travel/travel.css";
 import "./criteria.css";
+import "../mobile.css";
 
 /*
  * /criteria: how teams are selected (Round 1 and the shortlist) and how winners are judged (the final).
@@ -108,9 +110,9 @@ export default function CriteriaPage() {
         <div className="cy-wrap">
           <div className="cy-rules-end cy-criteria__end">
             <p>Registration closes on {event.registrationDeadline}.</p>
-            <button type="button" className="cy-btn cy-btn--warm cy-btn--lg" onClick={register}>
-              Register for {event.name} <Arrow />
-            </button>
+            <Button variant="primary" onClick={register}>
+              Register for {event.name}
+            </Button>
           </div>
         </div>
       </main>

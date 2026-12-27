@@ -9,8 +9,8 @@ import {
   type RegistrationField,
 } from "../../shared/registration/schema";
 import { useRegistration, type RegistrationController } from "../../shared/registration/useRegistration";
-import { registrationMode, TallyPanel } from "../../shared/registration/tally";
-import { Arrow } from "./Chrome";
+import { Button } from "../../shared/ui/Button";
+import { Checkbox, ChipGroup, FormGroup, FormGroups, FormProgress, SelectField, TextField } from "../../shared/ui/Form";
 
 const STEPS: { title: string; fields: RegistrationField[] }[] = [
   { title: "You", fields: ["fullName", "email", "city", "role"] },
@@ -18,44 +18,16 @@ const STEPS: { title: string; fields: RegistrationField[] }[] = [
   { title: "Confirm", fields: ["portfolio", "acceptCoc"] },
 ];
 
-function Err({ reg, name }: { reg: RegistrationController; name: RegistrationField }) {
-  const m = reg.errors[name];
-  return m ? (
-    <p className="mx-field__err" id={`reg-${name}-error`}>
-      {m}
-    </p>
-  ) : null;
-}
+type LegacyTextProps = {
+  reg: RegistrationController;
+  name: "fullName" | "email" | "city" | "teamName" | "portfolio";
+  label: string;
+  full?: boolean;
+} & Omit<React.InputHTMLAttributes<HTMLInputElement>, "name" | "value" | "onChange" | "onBlur" | "id">;
 
-function Choice({ reg, name, legend, options }: { reg: RegistrationController; name: RegistrationField; legend: string; options: readonly { value: string; label: string }[] }) {
-  return (
-    <fieldset className="mx-field mx-field--full" aria-describedby={reg.errors[name] ? `reg-${name}-error` : undefined}>
-      <legend className="mx-field__label">{legend}</legend>
-      <div className="mx-options">
-        {options.map((o) => (
-          <label key={o.value} className="mx-option">
-            <input type="radio" name={name} value={o.value} checked={reg.values[name] === o.value} onChange={() => reg.choose(name, o.value)} />
-            <span>{o.label}</span>
-          </label>
-        ))}
-      </div>
-      <Err reg={reg} name={name} />
-    </fieldset>
-  );
+function LegacyText({ reg, name, label, full, ...rest }: LegacyTextProps) {
+  return <TextField label={label} error={reg.errors[name]} full={full} {...reg.field(name)} {...rest} />;
 }
-
-function Text({ reg, name, label, ...rest }: { reg: RegistrationController; name: "fullName" | "email" | "city" | "teamName" | "portfolio"; label: React.ReactNode } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <div className="mx-field">
-      <label className="mx-field__label" htmlFor={`reg-${name}`}>
-        {label}
-      </label>
-      <input className="mx-input" {...rest} {...reg.field(name)} />
-      <Err reg={reg} name={name} />
-    </div>
-  );
-}
-
 
 export function Register() {
   const reg = useRegistration();
@@ -125,9 +97,7 @@ export function Register() {
         </div>
         <div className="mx-hemi__r">
           <div className="mx-form-panel" ref={panel} data-reveal="r">
-            {registrationMode !== "built-in" ? (
-              <TallyPanel p="mx" buttonClass="mx-btn mx-btn--signal mx-btn--lg" linkClass="mx-link" doneTitle="You're on the line." />
-            ) : reg.status === "success" && reg.result ? (
+            {reg.status === "success" && reg.result ? (
               <div className="mx-done" role="status" aria-live="polite">
                 <p className="mx-label mx-signal">Registered</p>
                 <p className="mx-done__id">{reg.result.id}</p>
@@ -166,95 +136,61 @@ export function Register() {
                 </button>
               </div>
             ) : (
-              <form className="mx-form" noValidate onSubmit={submit}>
-                <div className="mx-steps" aria-hidden>
-                  {STEPS.map((s, i) => (
-                    <span key={s.title} className={i === step ? "is-current" : i < step ? "is-done" : undefined}>
-                      <i>{String(i + 1).padStart(2, "0")}</i> {s.title}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="mx-form__heading" tabIndex={-1} ref={heading}>
-                  <span className="sr-only">
-                    Step {step + 1} of {STEPS.length}:{" "}
-                  </span>
-                  {STEPS[step].title}
-                </h3>
-
-                <div className="mx-form__grid" key={step}>
+              <form className="fm-form mx-form" noValidate onSubmit={submit}>
+                <FormProgress steps={STEPS.map((s) => s.title)} current={step} label="Registration progress" headingRef={heading} />
+                <FormGroups>
                   {step === 0 && (
-                    <>
-                      <Text reg={reg} name="fullName" label="Full name" autoComplete="name" placeholder="Ada Lovelace" />
-                      <Text reg={reg} name="email" label="Email" type="email" inputMode="email" autoComplete="email" placeholder="you@domain.com" />
-                      <Text reg={reg} name="city" label="City" autoComplete="address-level2" placeholder="Indore" />
-                      <Choice reg={reg} name="role" legend="Your role" options={ROLE_OPTIONS} />
-                    </>
+                    <FormGroup title="About you">
+                      <LegacyText reg={reg} name="fullName" label="Full name" autoComplete="name" enterKeyHint="next" placeholder="Ada Lovelace" />
+                      <LegacyText reg={reg} name="email" label="Email" type="email" inputMode="email" autoComplete="email" enterKeyHint="next" placeholder="you@domain.com" />
+                      <LegacyText reg={reg} name="city" label="City" autoComplete="address-level2" enterKeyHint="next" placeholder="Indore" />
+                      <ChipGroup id="reg-role" name="role" label="Your role" options={ROLE_OPTIONS} value={reg.values.role} onChange={(next) => reg.choose("role", String(next))} onBlur={() => reg.blurField("role")} error={reg.errors.role} />
+                    </FormGroup>
                   )}
                   {step === 1 && (
-                    <>
+                    <FormGroup title="Experience">
                       {ASK_TRACK && (
-                      <div className="mx-field mx-field--full">
-                        <label className="mx-field__label" htmlFor="reg-track">
-                          Track
-                        </label>
-                        <select className="mx-input mx-select" {...reg.field("track")}>
+                        <SelectField full label="Track" error={reg.errors.track} {...reg.field("track")} autoComplete="off">
                           <option value="">Select a track</option>
                           {TRACK_OPTIONS.map((t) => (
                             <option key={t.value} value={t.value}>
                               {t.label}
                             </option>
                           ))}
-                        </select>
-                        <Err reg={reg} name="track" />
-                      </div>
+                        </SelectField>
                       )}
-                      <Choice reg={reg} name="teamStatus" legend="Team" options={TEAM_OPTIONS} />
-                      {v.teamStatus === "have-team" && <Text reg={reg} name="teamName" label="Team name" placeholder="Null Pointers" />}
-                      <Choice reg={reg} name="experience" legend="Hackathon experience" options={EXPERIENCE_OPTIONS} />
-                    </>
+                      <ChipGroup id="reg-teamStatus" name="teamStatus" label="Team" options={TEAM_OPTIONS} value={reg.values.teamStatus} onChange={(next) => reg.choose("teamStatus", String(next))} onBlur={() => reg.blurField("teamStatus")} error={reg.errors.teamStatus} />
+                      {v.teamStatus === "have-team" && <LegacyText reg={reg} name="teamName" label="Team name" full placeholder="Null Pointers" autoComplete="organization" enterKeyHint="next" />}
+                      <ChipGroup id="reg-experience" name="experience" label="Hackathon experience" options={EXPERIENCE_OPTIONS} value={reg.values.experience} onChange={(next) => reg.choose("experience", String(next))} onBlur={() => reg.blurField("experience")} error={reg.errors.experience} />
+                    </FormGroup>
                   )}
                   {step === 2 && (
-                    <>
-                      <Text
-                        reg={reg}
-                        name="portfolio"
-                        label={
-                          <>
-                            GitHub or portfolio <span className="mx-dim">— optional</span>
-                          </>
-                        }
-                        inputMode="url"
-                        placeholder="github.com/you"
-                      />
-                      <div className="mx-field mx-field--full mx-checks">
-                        <label className="mx-check">
-                          <input {...reg.checkbox("acceptCoc")} />
-                          <span>I agree to the code of conduct and event rules.</span>
-                        </label>
-                        <Err reg={reg} name="acceptCoc" />
-                      </div>
-                    </>
+                    <FormGroup title="Confirm">
+                      <LegacyText reg={reg} name="portfolio" label="GitHub or portfolio URL *" full type="url" inputMode="url" autoComplete="url" enterKeyHint="done" placeholder="https://github.com/you" />
+                      <Checkbox id="reg-acceptCoc" name="acceptCoc" full checked={reg.values.acceptCoc} onChange={(checked) => reg.setChecked("acceptCoc", checked)} onBlur={() => reg.blurField("acceptCoc")} error={reg.errors.acceptCoc}>
+                        I agree to the code of conduct and event rules.
+                      </Checkbox>
+                    </FormGroup>
                   )}
-                </div>
+                </FormGroups>
 
                 {reg.serverError && (
-                  <p className="mx-form__alert" role="alert">
+                  <p className="fm-alert" role="alert">
                     {reg.serverError}
                   </p>
                 )}
 
-                <div className="mx-form__nav">
+                <div className="fm-nav">
                   {step > 0 ? (
-                    <button type="button" className="mx-link" onClick={back}>
+                    <button type="button" className="fm-back" onClick={back}>
                       ← Back
                     </button>
                   ) : (
                     <span />
                   )}
-                  <button type="submit" className="mx-btn mx-btn--signal mx-btn--lg" disabled={reg.status === "submitting"}>
+                  <Button type="submit" variant="primary" loading={reg.status === "submitting"} disabled={reg.status === "submitting"}>
                     {step < STEPS.length - 1 ? "Continue" : reg.status === "submitting" ? "Registering…" : "Register"}
-                    <Arrow />
-                  </button>
+                  </Button>
                 </div>
               </form>
             )}

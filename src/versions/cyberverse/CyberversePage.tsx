@@ -19,6 +19,7 @@ import { CvAbout, CvFaq, CvJudges, CvManifesto, CvPartners, CvPrizes, CvSchedule
 import { CvRegister } from "./sections/Register";
 import { useCyberMotion } from "./useCyberMotion";
 import "./cyberverse.css";
+import "../../mobile.css";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap";

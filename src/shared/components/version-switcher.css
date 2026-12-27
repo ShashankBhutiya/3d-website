@@ -130,3 +130,18 @@
     border-radius: 10px;
   }
 }
+
+/* Phones (below 640px): 44px tap targets. */
+@media (max-width: 639.98px) {
+  .vs__toggle {
+    height: 44px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+  .vs__item {
+    height: 44px;
+  }
+  .vs__panel {
+    transition-duration: 200ms;
+  }
+}

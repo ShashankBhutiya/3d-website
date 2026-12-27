@@ -1,211 +1,145 @@
-# Yugma 1.0 — hackathon website
+# Yugma 1.0
 
-The main site is **Cyberverse: One person, one city**, an immersive 3D
-experience at `/`. The previous main site and two earlier design explorations
-are kept alongside it for reference.
+**36 hours to build what the next decade runs on.**
 
-| Route | What it is |
+Yugma is a 36-hour, on-site hackathon in Indore for students and working professionals. Every system the world runs on in 2035 starts as a weekend prototype. Yugma gives builders one weekend, one city and one clock to make that prototype real.
+
+- **Dates:** 12–14 February 2027. The finale starts on the evening of 12 February and the clock stops on 14 February.
+- **Location:** Indore, India. On-site only; there is no online format.
+- **Who can join:** Students and working professionals. No prior hackathon experience is needed.
+- **Teams:** 1 to 5 members. Solo builders are welcome. Each person can be on one team only.
+- **Entry fee:** Early bird ₹119 per person.
+- **Registration closes:** 15 January 2027, 23:59 IST.
+- **Organised by:** Learnpilot Technologies Pvt. Ltd.
+
+## What happens at Yugma
+
+Teams register online, clear an online screening round, and then build their project at the on-site finale in Indore. Everything is built during the 36 hours: ideas and research can come with you, but code, designs and assets must be made at the event. Public libraries, frameworks, APIs and AI tools are allowed; AI use must be declared to the judges.
+
+At the end of the clock, teams submit their source code and a working demo. They present to the judges, who have the final word. Results, the prize distribution and the closing ceremony follow.
+
+## The road to the finale
+
+| When | What |
 | --- | --- |
-| `/` | **Cyberverse: One person, one city** — main site (current direction) |
-| `/join` | Volunteer or join the core team (copy in `src/shared/content/crew.ts`); the home page's Join section is the short version |
-| `/meridian` | The Meridian — previous main site (monolith and light seam) |
-| `/design-preview` | Comparison page: the main site plus the earlier directions |
-| `/cyberverse` | Earlier direction A — neon city flight |
-| `/digital-frontier` | Earlier direction B — colonnade and portal |
+| Open now – 15 January 2027 | Registration is open. Round 1 submissions run alongside it. |
+| 1 – 24 January 2027 | Round 1: online PPT screening. Registered teams submit a PPT online. |
+| 25 January 2027 | Shortlist announced. |
+| By 27 January 2027 | Shortlisted teams confirm their place and plan their travel to Indore. |
+| 12 February (evening) | The finale begins in Indore. The 36-hour clock starts. |
+| 14 February | The 36 hours end. |
 
-## Run it
+The exact reporting time and the venue will be announced.
 
-```bash
-npm install
-npm run dev        # http://localhost:5173/
-npm run build      # type-check + production build
-npm run preview    # serve the production build (registration API included)
-```
+## How teams are selected and judged
 
-## Hosting (Vercel)
+There are two rounds and two rubrics. The weights are provisional and may change before each round.
 
-Live at **https://yugmahack.vercel.app** (Vercel project `3d-website`).
+### Round 1: online PPT screening
 
-```bash
-npm run build:api               # only after changing server/ or the registration schema
-npx vercel deploy --prod        # build on Vercel and publish to the production URL
-```
+| Criterion | Weight |
+| --- | --- |
+| Problem relevance | 25% |
+| Innovation | 25% |
+| Feasibility / execution | 20% |
+| Commercial potential | 15% |
+| Presentation | 15% |
 
-- `vercel.json` builds with `npm run build`, serves `dist/`, rewrites every
-  non-API path to `index.html` (so `/meridian` etc. work on refresh) and caches
-  hashed assets for a year.
-- `POST /api/register` is `api/register.js`, a self-contained bundle of
-  `server/vercelFunction.ts` around the same `handleRegistration()` used locally.
-- **Registration needs a database before it can open online.** Without one, the
-  live function answers "Online registration opens shortly" (HTTP 503) instead of
-  accepting sign-ups into `/tmp`, which Vercel wipes. Add Upstash Redis from the
-  project's Storage tab (Vercel Marketplace), which sets `KV_REST_API_URL` /
-  `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`), then
-  redeploy. Entries land under `registration:<email>` keys and the `registrations` list.
-  (Alternative: point the Register buttons at a Tally form.)
-- **Search engines are told not to index the site** (`X-Robots-Tag: noindex`).
-  Remove that header in `vercel.json` when you're ready to be found.
+This round decides the shortlist.
 
-## AI search (AEO) files
+### Final round: live demo at the finale
 
-Generated at build time from the content files by `server/seoPlugin.ts` (`src/shared/content/seo.ts`):
-`llms.txt` (briefing for AI assistants), `llms-full.txt` (every page in one Markdown file),
-Markdown twins `index.md`, `join.md`, `travel.md`, `guidelines.md` (linked from each page's
-`<head>`), `robots.txt` (allows all crawlers, `Content-Signal` stance), `sitemap.xml`, JSON-LD
-(Hackathon, FAQPage, and JobPosting for the core team and volunteer roles on `/join`).
-After a deploy that changes pages, run `npm run indexnow` to ask Bing (which feeds ChatGPT
-search and Copilot) and other IndexNow engines to recrawl.
+| Criterion | Weight |
+| --- | --- |
+| Problem relevance | 15% |
+| Innovation | 20% |
+| Feasibility / execution | 30% |
+| Commercial potential | 20% |
+| Presentation | 15% |
 
-## One person, one city — concept
+## Prizes
 
-A small builder stands on a rooftop, seen from behind, facing a colossal neon
-city with the event name standing in its skyline. The first scroll pulls the
-camera back until the builder is a dot (a soft glow keeps them findable), then
-follows them by pod through the city: down a billboard avenue (Why), over six
-districts (Tracks), up the tallest tower floor by floor (Timeline), onto a
-sky-bridge plaza (Rewards), and finally onto the tower's crown (Register).
-Registering sends a wave of light out across the whole city.
+The prize pool is **₹10–15 lakh in AI credits**. The final amount is to be announced, and the way the credits are split is still a secret.
 
-- **Colour rule:** the city is cool (night indigo, facade blue, cyan, violet,
-  magenta). The builder carries the only warm accent (`#ff7a3c`). The Register
-  buttons deliberately share that warm, so the call to action reads as the
-  builder's.
-- **Type:** Dela Gothic One (display, also the in-world lettering), Onest
-  (text), JetBrains Mono (labels and data).
-- **Camera:** one scroll-driven flight anchored to the sections
-  (`src/city/scene/director.ts`). Keyframes are measured from the real layout,
-  pins included. Narrow screens have their own framing: the skyline name
-  shrinks to stay whole, and the hero pitch adapts to the lens.
-- **Interaction:** the builder's head follows the cursor and they glance at a
-  wrist device; hovering a district lights its landmark; the Why and Timeline
-  sections are pinned and synced with the camera.
-- **Content in the world:** facts on the avenue billboards, district labels,
-  the prize hologram and partner signs are all generated from the content file
-  and mirrored in accessible HTML.
+Early bird entry also gives **100% cashback through our sponsor VVDx**, to use at VVDx partner outlets. This is cashback, not a refund, and VVDx's terms apply. If a shop you like is not a partner yet, you can request it and the VVDx team will review it.
 
-## Where things live
+## What is still sealed
 
-```
-src/shared/content/event.ts        ← ALL event content (every site reads this)
-src/shared/content/derived.ts      ← facts/milestones derived from it (no new information)
-src/shared/registration/           ← schema + validation, API client, form hook (shared)
-server/registrationHandler.ts      ← the single registration backend (POST /api/register)
-server/registrationPlugin.ts       ← mounts it on `vite` and `vite preview`
-src/shared/three/                  ← renderer shell, adaptive quality, WebGL fallback
-src/shared/scroll.ts               ← Lenis + ScrollTrigger bridge, measured camera stops
-src/city/                          ← One person, one city (main site)
-  scene/                           ←   procedural city, landmarks, builder, signs, camera director
-  sections/                        ←   home sections, plus the ones /criteria, /sponsor and /join reuse
-  motion.ts, city.css              ←   GSAP choreography, the "cy-" design system
-src/site/                          ← The Meridian (/meridian)
-src/versions/, src/preview/        ← earlier explorations and the comparison page
-public/previews/                   ← still frame used by the comparison page
-```
+Some things are too exciting to spoil early. These will be revealed closer to the event:
 
-The builder and the city are procedural; no model files are needed. If you
-add a `.glb` to `public/models/`, wire it in `src/city/scene/Figure.tsx`.
+- Problem statements
+- Judges and mentors
+- The detailed schedule
+- The prize split
 
-**Event content** lives in `src/shared/content/event.ts`. Confirmed: Yugma 1.0,
-on-site in Indore, 12–14 February 2027 (from the evening of the 12th), 36 hours; registration open until
-15 January 2027, then Round 1 submissions 16 – 22 January, shortlist announced
-24 January and shortlisted teams confirm on 27 January; students and working professionals; teams of 1–5; early bird
-₹119 per person; AI credits prize pool worth ₹10–15 lakh (final amount TBA).
-Still to come: venue, exact reporting time, contact email (currently a placeholder),
-social links and a payment link. Problem statements, judges, partners, the
-detailed schedule and the prize split are deliberately **sealed**: every design
-shows a "kept secret because it's too exciting to spoil" treatment (copy in
-`sealed`). Fill in `tracks`, `judges`, `partners` or `schedule` and each
-design switches to the real list automatically. Set `timeAnnounced: true` with
-a real `startISO` to bring back the full countdown.
+## Good to know
 
-### Registration
+- **Financial aid:** the registration form asks whether you need financial aid.
+- **Travel together:** coming from another city? Yugma connects participants travelling from the same city so they can plan the trip as a group. Yugma does not book or pay for travel, stay or pickup. Travel group sign-ups are open by email for now: write to [core@yugmahack.xyz](mailto:core@yugmahack.xyz).
+- **Food and stay:** Yugma does not book or pay for accommodation. Meal and rest-area details will be announced with the venue.
+- **What to bring:** your laptop and charger, a valid photo ID, and anything you need to build.
+- **At the venue:** no alcohol, drugs or smoking. Follow venue rules and staff instructions.
+- **Code of conduct:** Yugma is for everyone who wants to build. Harassment is not tolerated in any form. Reports are handled confidentially; write to [core@yugmahack.xyz](mailto:core@yugmahack.xyz) or tell an organiser. In an emergency, call 112.
+- **Photos and video:** Yugma may take photos and video at the event for promotion. Tell an organiser at check-in if you would rather not appear.
+- **Refunds:** the fee is non-refundable once paid, except for a full refund if Yugma is cancelled, or if the dates change and you claim within 7 days of the announcement. The full rules are in the [Cancellation & Refund Policy](https://www.yugmahack.xyz/refunds).
 
-All sites use the same `useRegistration()` hook, the same
-`validateRegistration()` rules and the same endpoint. The city presents it as a
-three-step form (validated per step with the shared rules). The server
-re-validates, rejects duplicate emails (409) and stores entries in
-`data/registrations.json` (git-ignored).
+## Sponsor and partner with Yugma
 
-For production on a static host, wrap `handleRegistration()` in your
-platform's serverless function, or point the client elsewhere with
-`VITE_REGISTRATION_ENDPOINT=https://…`.
+Yugma is supported by:
 
-### Cashfree participant payments
+- **VVDx** — Event sponsor
+- **Skillful × OSEN** — Official collaboration partner
+- **CRAFTORA** — Platform / community partner
 
-Participant registration creates a Cashfree order on `/api/cashfree`, which also
-writes the participant to Google Sheets as `NOT PAID YET`, and opens Cashfree Web
-Checkout. The row becomes `PAID` when Cashfree reports the payment to
-`/api/cashfree?notify=1` or when the person comes back, whichever is first; both
-ask Cashfree for the order status before believing it. One row per order, so
-someone who tried twice has one unpaid row and one paid row. Keep the Cashfree
-secret on the server; never use a `VITE_` prefix for it.
+Ways to back Yugma:
 
-The sheet runs `scripts/google-sheets-apps-script.gs`. After changing that file,
-paste it into the sheet's Apps Script editor and publish it with Deploy → Manage
-deployments → edit → New version, which keeps the same URL. Tests for the whole
-path: `node --test qa/payment.test.ts`.
+- **Back the prizes:** fund a prize, or add to the pool.
+- **Set a challenge:** bring a real problem from your team for builders to take on.
+- **Send mentors:** lend engineers and designers to guide teams through the night.
+- **Give tools and credits:** put your APIs, cloud credits or hardware in builders' hands.
+- **Fuel the 36 hours:** meals, coffee and swag for the people building.
 
-Set these variables in Vercel Project Settings → Environment Variables:
+To sponsor, write to [core@yugmahack.xyz](mailto:core@yugmahack.xyz) or use the form at [yugmahack.xyz/sponsor](https://www.yugmahack.xyz/sponsor).
 
-```text
-CASHFREE_CLIENT_ID=your-app-id
-CASHFREE_CLIENT_SECRET=your-secret-key
-CASHFREE_ENVIRONMENT=production
-CASHFREE_RETURN_URL=https://your-domain.example/?cashfree_order_id={order_id}
-VITE_GOOGLE_SHEETS_ENDPOINT=https://script.google.com/macros/s/your-deployment/exec
-PARTNER_REPORT_PASSWORD=at-least-12-characters
-SHARED_REPORT_KEY=same-value-as-REPORT_KEY-in-the-sheet-script
-```
+## Join the team
 
-This integration is production-only. Use production Cashfree credentials and
-whitelist your public Cashfree domain before accepting payments.
-`CASHFREE_RETURN_URL` should be the exact public
-URL Cashfree is allowed to redirect to; the `{order_id}` placeholder is
-required. Redeploy after changing these variables because the server function
-reads them at runtime while the frontend build is deployed alongside it.
+Yugma is made by people as much as by code. There are two ways to help:
 
-### The real sky over Indore
+- **Core Managing Committee:** own a part of the event and work directly with the organisers. Teams are Marketing, Outreach, Partnerships and Event Management. Selected roles get a performance-based stipend of ₹5,000 to ₹15,000. The work is several hours a week, mostly remote, then on-site in Indore for the finale.
+- **Student Volunteers:** help in the run-up and during the event in Promotions, Registration or Event Support. Volunteers get a certificate, event experience and networking.
 
-The home page shows Indore's own time, sun, moon, stars and weather. `/api/sky`
-(weather from MET Norway, space station from CelesTrak, registration count from
-the Sheet) and `/api/visitor` are built from `server/` by `npm run build:api`.
-MET Norway requires callers to say who they are: `server/sky.ts` sends it the site
-address and contact email (`SKY_USER_AGENT` overrides them). The credit in the
-footer and sky panel must stay. Any moment can be looked at
-with `/?at=2027-01-14T17:20` (Indore time). Details:
-`docs/superpowers/specs/2026-12-24-live-indore-sky-design.md`.
+Committee members and volunteers cannot also compete in Yugma. Apply at [yugmahack.xyz/join](https://www.yugmahack.xyz/join).
 
-### Community partners
+## Community partners
 
-Partners who send people to register are listed in `src/shared/content/communityPartners.js`, and
-only there: add an entry and deploy. `/pydata-indore` opens
-`/?ref=pydata-indore#register`; a slug listed under `formerly` (`/pydata`) does the same. A valid `ref` is
-kept in the `yugma_ref` cookie for 30 days (the latest link wins), shown above the form, checked
-again by `/api/cashfree`, and saved as `partner_ref` in the sheet and as a tag on the Cashfree order.
+Community partners who send people to register are listed in the site's partner list. Their short links open the registration form and remember the partner for 30 days. Current partner: **PyData Indore** ([yugmahack.xyz/pydata-indore](https://www.yugmahack.xyz/pydata-indore)).
 
-`/partner-report` shows, per partner: total registrations, paid, refunded, net paid and the amount
-due, with dates and CSV files that hold totals only. Sign in with any name and
-`PARTNER_REPORT_PASSWORD`. It reads the order numbers from the sheet and asks Cashfree about each
-one, so the sheet alone can't earn a payout. The counting rules are in `server/partnerReport.js`.
+## Contact
 
-Set up once: paste `scripts/google-sheets-apps-script.gs` into the sheet's script and publish a new
-version; in the script's Project Settings add the Script property `REPORT_KEY`; set
-`SHARED_REPORT_KEY` (the same value) and `PARTNER_REPORT_PASSWORD` in Vercel and redeploy. The `partner_ref` column adds itself. Tests:
-`node --test qa/partners.test.ts`.
+- **Email:** [core@yugmahack.xyz](mailto:core@yugmahack.xyz)
+- **Phone:** [+91 70001 71007](tel:+917000171007)
+- **WhatsApp:** [Join the Yugma community group](https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c)
+- **Website:** [www.yugmahack.xyz](https://www.yugmahack.xyz)
+- **Organiser:** Learnpilot Technologies Pvt. Ltd.
 
-## Performance notes
+## Website
 
-- Every route is its own lazy chunk; the 3D runtime (`vendor-3d`) is shared and
-  cached once.
-- All 3D is procedural: no model or texture downloads beyond one font.
-- Towers are instanced and drawn front-to-back from the main vantage points,
-  so early depth testing rejects hidden fragments.
-- The renderer pauses entirely while the city is curtained behind the
-  editorial sections (judges, FAQ).
-- Integrated GPUs (Intel, AMD APUs, mobile) start with no MSAA, a lower DPR
-  and half-resolution bloom; quality steps down automatically if the frame
-  rate drops.
-- WebGL failure falls back to a static skyline; `prefers-reduced-motion`
-  removes pins, smooth scrolling and scroll animations, and shows every step.
-- Dev-only profiling switches:
-  `/?off=towers,signage,beacons,landmarks,spire,rooftop,figure,traffic,drones,signs,post,sky,ground,plinth`.
+The official site at [www.yugmahack.xyz](https://www.yugmahack.xyz) presents Yugma as **Cyberverse: One person, one city**. A lone builder stands on a rooftop facing a neon city of Indore. Scrolling flies the camera through the city: the event, the problem statements, the timeline, the rewards, the judges and partners, and the registration form. The sky, sun, moon, stars and weather are live from Indore. Registering lights the builder's own window in the skyline.
+
+### Pages
+
+| Path | What it covers |
+| --- | --- |
+| `/` | The event, why build at Yugma, problem statements, timeline, prizes, judges, partners, FAQ and registration |
+| `/criteria` | Selection rounds and judging criteria |
+| `/guidelines` | Participant guidelines and code of conduct |
+| `/code-of-conduct` | Opens the guidelines at the code of conduct |
+| `/travel` | Travel together sign-up |
+| `/join` | Core committee and volunteer roles |
+| `/sponsor` | Sponsoring Yugma |
+| `/terms`, `/privacy`, `/refunds`, `/shipping`, `/contact` | Policies and contact details |
+| `/partner-report` | Partner payout report, for the organisers and partners |
+
+### Legal
+
+Yugma 1.0 is organised by Learnpilot Technologies Pvt. Ltd. Payments are processed by Cashfree. Registration data is kept in Google Sheets. The site's [Privacy Policy](https://www.yugmahack.xyz/privacy), [Terms & Conditions](https://www.yugmahack.xyz/terms), [Cancellation & Refund Policy](https://www.yugmahack.xyz/refunds), [Shipping & Delivery Policy](https://www.yugmahack.xyz/shipping) and [Contact page](https://www.yugmahack.xyz/contact) explain how the site and the event are run.

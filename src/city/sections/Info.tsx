@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { useIsPhone } from "../../shared/hooks";
 import { event, faqs, schedule, sealed } from "../../shared/content/event";
 import { business, phoneHref } from "../../shared/content/policies";
 import { logistics } from "../../shared/content/logistics";
@@ -56,7 +57,8 @@ export function Schedule() {
 }
 
 function Accordion({ items, prefix, first = false }: { items: { q: string; a: string }[]; prefix: string; first?: boolean }) {
-  const [open, setOpen] = useState<number | null>(first ? 0 : null);
+  const phone = useIsPhone();
+  const [open, setOpen] = useState<number | null>(first && !phone ? 0 : null);
   return (
     <div className="cy-accordion" data-reveal>
       {items.map((f, i) => {

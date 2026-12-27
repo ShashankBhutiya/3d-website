@@ -232,7 +232,7 @@ function crewJobPosting(p: CrewPath) {
       "@type": "Place",
       address: { "@type": "PostalAddress", addressLocality: event.location.city, addressRegion: "Madhya Pradesh", addressCountry: "IN" },
     },
-    jobBenefits: p.id === "core" ? "Performance-based stipend for selected roles" : "Certificate of volunteering",
+    jobBenefits: p.id === "core" ? "Performance-based stipend of ₹5,000 to ₹15,000 for selected roles" : "Certificate of volunteering",
   };
 }
 
@@ -578,9 +578,7 @@ export function guidelinesPrerenderHtml() {
 
 /** Static twin of /travel, read from event.ts. */
 export function travelPrerenderHtml() {
-  const signup = travel.tallyUrl
-    ? `<p><a href="${esc(travel.tallyUrl)}">Sign up for a travel group</a></p>`
-    : `<p>The sign-up form opens shortly. Until then, email <a href="mailto:${esc(event.contactEmail)}">${esc(event.contactEmail)}</a> with your name, the city you're travelling from and a phone number.</p>`;
+  const signup = `<p>The sign-up form opens shortly. Until then, email <a href="mailto:${esc(event.contactEmail)}">${esc(event.contactEmail)}</a> with your name, the city you're travelling from and a phone number.</p>`;
   return `
       <div id="prerender">
         <header><a href="/">${esc(event.name)}</a> · <a href="/#register">Register</a></header>
@@ -846,7 +844,7 @@ export function llmsTxt(buildDate: Date) {
     `- [Guidelines & Code of Conduct](${abs(guidelinesPage.path)}): eligibility, teams, submissions, judging, conduct and how to report a concern (last updated ${rulesUpdated.label})`,
     `- [Selection & winning criteria](${abs(criteriaPage.path)}): the two judging rounds and the weight of each criterion`,
     `- [Travel together](${abs(travelPage.path)}): get connected with other participants travelling from your city, to plan the trip as a group (Yugma doesn't book or pay for travel)`,
-    `- [Volunteer or join the core team](${abs(joinPage.path)}): selected core committee roles get a performance-based stipend (not guaranteed for every member); volunteers help at the event and get a certificate`,
+    `- [Volunteer or join the core team](${abs(joinPage.path)}): selected core committee roles get a performance-based stipend of ₹5,000 to ₹15,000 (not guaranteed for every member); volunteers help at the event and get a certificate`,
     `- [Sponsor ${event.name}](${abs(sponsorPage.path)}): back the prizes, set a challenge, send mentors, give tools and credits, or fuel the 36 hours`,
     `- [Contact the organisers](mailto:${event.contactEmail})`,
     ...policies.map((p) => `- [${p.title}](${abs(p.path)})`),
@@ -991,9 +989,7 @@ export function travelMd() {
     ...travel.steps.map((st, i) => `${i + 1}. ${st.title}: ${st.body}`),
     "",
     ...(travel.groupNote ? [travel.groupNote, ""] : []),
-    travel.tallyUrl
-      ? `Sign up: ${travel.tallyUrl}`
-      : `The sign-up form opens shortly. Until then, email ${event.contactEmail} with your name, the city you're travelling from and a phone number.`,
+    `The sign-up form opens shortly. Until then, email ${event.contactEmail} with your name, the city you're travelling from and a phone number.`,
     "",
     "## Good to know",
     "",

@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router";
+import { createPortal } from "react-dom";
+import { Link, useLocation } from "react-router";
 import { event } from "../../shared/content/event";
 import { business, phoneHref, policies } from "../../shared/content/policies";
 import { criteriaPage, joinPage, sponsorPage } from "../../shared/content/site";
 import { useScrolled } from "../../shared/hooks";
 import { seeded } from "../../shared/three/random";
 import { goTo, lockScroll } from "../../shared/scroll";
-import { startRegistration } from "../../shared/registration/tally";
+import { startRegistration } from "../../shared/registration/start";
 import { watchSpiral } from "../../shared/loader/gate";
 import { WeatherCredit } from "./WeatherCredit";
+import { Button } from "../../shared/ui/Button";
 
 /** `to` = a page of its own; the rest are sections of the home page. */
 const NAV: { id: string; label: string; to?: string }[] = [
@@ -43,11 +45,28 @@ export function Wordmark() {
 }
 
 export function Nav({ active }: { active: string }) {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled(60);
   useEffect(() => {
     lockScroll(open);
     return () => lockScroll(false);
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 921px)");
+    const onWiden = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onWiden);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onWiden);
+    };
   }, [open]);
   const go = (id: string) => {
     setOpen(false);
@@ -92,38 +111,49 @@ export function Nav({ active }: { active: string }) {
           ),
         )}
       </nav>
-      <button type="button" className="cy-btn cy-btn--warm cy-nav__cta" onClick={register}>
-        Register <Arrow />
-      </button>
+      <Button variant="primary" size="sm" className="cy-nav__cta" onClick={register}>
+        Register
+      </Button>
       <button type="button" className="cy-nav__menu" aria-expanded={open} aria-controls="cy-menu" onClick={() => setOpen((o) => !o)}>
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         <i aria-hidden />
         <i aria-hidden />
       </button>
-      <div className="cy-menu" id="cy-menu" hidden={!open}>
-        <ul>
-          {NAV.map((l) => (
-            <li key={l.id}>
-              {l.to ? (
-                <Link to={l.to}>{l.label}</Link>
-              ) : (
-                <a
-                  href={`#${l.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    go(l.id);
-                  }}
-                >
-                  {l.label}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-        <button type="button" className="cy-btn cy-btn--warm cy-btn--block" onClick={register}>
-          Register for {event.name} <Arrow />
-        </button>
-      </div>
+      {open &&
+        createPortal(
+          <>
+            <div className="cy-menu-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
+            <div className="cy-menu" id="cy-menu" role="dialog" aria-label="Site menu">
+              <ul>
+                {NAV.map((l) => (
+                  <li key={l.id}>
+                    {l.to ? (
+                      <Link to={l.to} className={l.to === pathname ? "is-active" : undefined} onClick={() => setOpen(false)}>
+                        {l.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={`#${l.id}`}
+                        className={active === l.id ? "is-active" : undefined}
+                        aria-current={active === l.id ? "true" : undefined}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          go(l.id);
+                        }}
+                      >
+                        {l.label}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <Button variant="primary" block onClick={register}>
+                Register for {event.name}
+              </Button>
+            </div>
+          </>,
+          document.body,
+        )}
     </header>
   );
 }

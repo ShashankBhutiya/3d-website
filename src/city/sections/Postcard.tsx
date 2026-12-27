@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Card } from "../postcard";
 import { canPhotograph } from "../live/shot";
 import { lockScroll } from "../../shared/scroll";
+import { Button } from "../../shared/ui/Button";
 
 /** The button, the blink of the shutter and the finished card. */
 export function PostcardButton({ registered = false, className = "cy-link", children }: { registered?: boolean; className?: string; children: string }) {
@@ -58,13 +59,19 @@ export function PostcardButton({ registered = false, className = "cy-link", chil
           <img src={card.url} alt={card.alt} />
           <div className="cy-postcard__row">
             {canShare && (
-              <button type="button" className="cy-btn cy-btn--warm" onClick={() => void share()}>
+              <Button variant="primary" onClick={() => void share()}>
                 Share
-              </button>
+              </Button>
             )}
-            <a className={canShare ? "cy-link" : "cy-btn cy-btn--warm"} href={card.url} download={card.file.name}>
-              Save picture
-            </a>
+            {canShare ? (
+              <a className="cy-link" href={card.url} download={card.file.name}>
+                Save picture
+              </a>
+            ) : (
+              <Button href={card.url} download={card.file.name} variant="primary">
+                Save picture
+              </Button>
+            )}
             <button type="button" className="cy-link" onClick={() => dialog.current?.close()}>
               Close
             </button>

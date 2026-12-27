@@ -2,8 +2,8 @@ import type { MouseEvent } from "react";
 import { daysUntilStart, event } from "../../shared/content/event";
 import { pad, useCountdown } from "../../shared/hooks";
 import { goTo } from "../../shared/scroll";
-import { startRegistration } from "../../shared/registration/tally";
-import { Arrow } from "./Chrome";
+import { startRegistration } from "../../shared/registration/start";
+import { Button } from "../../shared/ui/Button";
 import { SkyPanel } from "./SkyPanel";
 import skillfulLogo from "../assets/partners/skillful-night.webp";
 import osenLogo from "../assets/partners/osen-night.webp";
@@ -94,9 +94,9 @@ export function Hero({ live }: { live: boolean }) {
         </p>
         <RegCountdown />
         <div className="cy-hero__actions" data-hero>
-          <button type="button" className="cy-btn cy-btn--warm cy-btn--lg" onClick={() => startRegistration(() => goTo("register"))}>
-            Register now <Arrow />
-          </button>
+          <Button variant="primary" onClick={() => startRegistration(() => goTo("register"))}>
+            Register now
+          </Button>
           <button type="button" className="cy-link" onClick={() => goTo("intro")}>
             See the city
           </button>

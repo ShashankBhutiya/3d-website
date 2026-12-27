@@ -1,0 +1,1 @@
+async function e(e,t){return await new Promise(e=>setTimeout(e,250)),console.info(`[form test mode] saved to sheet`,e,t),{ok:!0,test:!0}}export{e as t};

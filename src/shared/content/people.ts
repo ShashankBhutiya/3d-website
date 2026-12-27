@@ -5,6 +5,7 @@ import organizersData from "./organizers.json";
 export interface PersonCard {
   name: string;
   title: string;
+  bio?: string;
   linkedin?: string;
   /** Optional image path under /public, e.g. "/people/asha.jpg". */
   photo?: string;

@@ -1,0 +1,120 @@
+/* Calm mobile layer: intentionally loaded after each page stylesheet. */
+@media (max-width: 639.98px) {
+  body { font-size: var(--m-body); line-height: var(--m-lh-body); }
+  h1, h2, h3 { line-height: var(--m-lh-heading); }
+  input, select, textarea { min-height: var(--m-control); font-size: var(--m-input); }
+  button, [role="button"], a.cy-btn { min-height: var(--m-tap); }
+
+  /* Shared Yugma city/rules pages. */
+  .cy {
+    --gx: var(--m-page);
+    font-size: var(--m-body);
+    line-height: var(--m-lh-body);
+  }
+  .cy-wrap { width: auto; max-width: none; margin-inline: var(--m-page); }
+  .cy-section { padding-block: var(--m-section); }
+  .cy h1, .cy .cy-h1, .cy .cy-rules-hero__title, .cy .cy-travel-hero__title { font-size: var(--m-h1); line-height: var(--m-lh-heading); }
+  .cy h2, .cy .cy-h2 { font-size: var(--m-h2); line-height: var(--m-lh-heading); }
+  .cy h3, .cy .cy-h3 { font-size: var(--m-h3); line-height: var(--m-lh-heading); }
+  .cy .cy-lead, .cy .cy-lead--sm, .cy .cy-rules-prose { font-size: var(--m-body); line-height: var(--m-lh-body); }
+  .cy .cy-label, .cy .cy-rules-hero__meta { font-size: var(--m-label); }
+  /* Keep the city readable on phones too. The previous opaque mobile veil made
+     the hero look flat instead of like the same cinematic scene as desktop. */
+  .cy .cy-canvas { opacity: 1 !important; }
+  .cy .cy-shade {
+    background:
+      linear-gradient(0deg, rgba(6, 7, 26, 0.58) 0%, rgba(6, 7, 26, 0.08) 48%, rgba(6, 7, 26, 0) 72%),
+      linear-gradient(180deg, rgba(6, 7, 26, 0.46) 0%, rgba(6, 7, 26, 0.08) 30%, rgba(6, 7, 26, 0) 55%);
+  }
+  .cy .cy-hero { background: linear-gradient(180deg, rgba(6, 7, 26, 0.22), rgba(6, 7, 26, 0.52)); }
+  .cy .cy-hero__partner-brand { gap: 10px; font-size: 18px; }
+  .cy .cy-hero__partner-brand img { width: auto; height: 38px; aspect-ratio: auto; padding: 0 8px; }
+  .cy .cy-nav { min-height: var(--m-nav); height: var(--m-nav); }
+  .cy .cy-nav__links { gap: var(--m-gap); }
+  .cy .cy-nav__links a, .cy .cy-rules-bar__back { min-height: var(--m-tap); display: inline-flex; align-items: center; }
+  .cy .cy-btn { min-height: var(--m-control); padding-inline: 16px; }
+  .cy .cy-panel, .cy .cy-joincard, .cy .cy-sponsor__form, .cy .cy-sponsor__copy { padding: var(--m-card); }
+  .cy .cy-rules-hero, .cy .cy-travel-hero, .cy .cy-travel-signup, .cy .cy-join-apply { min-height: 0; height: auto; }
+  .cy .cy-rules-hero { padding-block: var(--m-section) 24px; }
+  .cy .cy-rules-hero__sky, .cy .cy-travel-hero__sky { opacity: 0.3; filter: none; }
+  .cy .cy-rules-hero__outline, .cy [data-glitch], .cy .cy-glitch { text-shadow: none; }
+  .cy .cy-rules-body, .cy .cy-travel-signup__grid, .cy .cy-criteria__grid { gap: var(--m-section); }
+  .cy .cy-rules-body { padding-top: var(--m-section); }
+  .cy .cy-rules-toc { position: static; max-height: none; }
+  .cy .cy-rules-doc, .cy .cy-rules-group, .cy .cy-rules-end { margin-top: var(--m-section); }
+  .cy .cy-rules-doc { padding-inline: 0; }
+  .cy .cy-rules-doors { gap: var(--m-gap); }
+  .cy .cy-rules-door { padding: var(--m-card) 0; }
+  .cy .cy-rules-group__title { font-size: var(--m-h3); }
+  .cy .cy-travel-hero__actions { margin-top: 16px; }
+  .cy .cy-travel-hero__actions .cy-btn { width: 100%; }
+  .cy .cy-people, .cy .cy-partner-grid, .cy .cy-joincards, .cy .cy-eval__grid { grid-template-columns: 1fr; gap: var(--m-gap); }
+  .cy .cy-person { min-height: 0; }
+  .cy .cy-joincard, .cy .cy-partner-card__link { min-height: 0; }
+  .cy .cy-joincard { padding: var(--m-card); }
+  .cy .cy-join-paths, .cy .cy-join-compare { padding-top: var(--m-section); }
+  .cy .cy-join-path__cols { grid-template-columns: 1fr; gap: var(--m-gap); }
+  .cy .cy-travel-facts { gap: var(--m-gap); }
+  .cy .cy-travel-facts details > summary { min-height: var(--m-tap); padding-block: 10px; }
+
+  /* Organizer cards keep the compact row and touch modal supplied by city.css. */
+  .cy-organizers .cy-people { grid-template-columns: 1fr; }
+  .cy-person-dialog {
+    animation: cy-dialog-open 450ms var(--ease) both;
+    animation-duration: 450ms;
+    clip-path: polygon(0 4%, 3% 0, 100% 0, 100% 96%, 97% 100%, 0 100%);
+  }
+  .cy-person-dialog.is-closing { animation: cy-dialog-close 200ms ease-in both; }
+  .cy-person-dialog h2 {
+    animation: cy-dialog-item-in 350ms var(--ease) 70ms both !important;
+    text-shadow: none;
+  }
+
+  /* The mobile fallback scene can finish independently of the desktop GSAP entrance.
+     Keep the hero copy visible and give it the same short, staggered reveal instead of
+     leaving GSAP's initial opacity/translate values on the page. */
+  .cy-hero__kicker,
+  .cy-hero__tagline,
+  .cy-hero__venue,
+  .cy-hero__with,
+  .cy-hero__reg,
+  .cy-hero__actions {
+    animation: cy-mobile-hero-reveal 520ms var(--ease) both;
+  }
+  .cy-hero__kicker { animation-delay: 80ms; }
+  .cy-hero__tagline { animation-delay: 150ms; }
+  .cy-hero__venue { animation-delay: 220ms; }
+  .cy-hero__with { animation-delay: 290ms; }
+  .cy-hero__reg { animation-delay: 360ms; }
+  .cy-hero__actions { animation-delay: 430ms; }
+
+  @keyframes cy-mobile-hero-reveal {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* The alternate themes use their own roots but share the same calm type/gutters. */
+  .mx, .cv, .df, .dp { font-size: var(--m-body); }
+  .mx h1, .cv h1, .df h1, .dp h1 { font-size: var(--m-h1); line-height: var(--m-lh-heading); }
+  .mx h2, .cv h2, .df h2, .dp h2 { font-size: var(--m-h2); line-height: var(--m-lh-heading); }
+  .mx h3, .cv h3, .df h3, .dp h3 { font-size: var(--m-h3); line-height: var(--m-lh-heading); }
+  .mx section, .cv section, .df section, .dp section { min-height: 0; }
+  .mx .mx-nav, .cv .cv-nav, .df .df-nav { min-height: var(--m-nav); height: var(--m-nav); }
+  .mx .mx-wrap, .cv .cv-wrap, .df .df-wrap, .dp .dp-wrap { padding-inline: var(--m-page); }
+  .mx .mx-hero, .cv .cv-hero, .df .df-hero, .dp .dp-hero { min-height: 0; height: auto; padding-block: var(--m-section); }
+  .mx .mx-hero__title, .cv .cv-hero__title, .df .df-hero__title, .dp .dp-hero__title { font-size: var(--m-h1); }
+  .mx .mx-canvas, .cv .cv-canvas, .df .df-canvas { opacity: 0.35; }
+  .mx .mx-glow, .cv .cv-glow, .df .df-glow { opacity: 0.25; filter: none; }
+  .dp .dp-card, .dp .dp-feature { min-height: 0; padding: var(--m-card); }
+  .dp .dp-grid { gap: var(--m-gap); }
+
+  /* Forms and sponsor/travel surfaces. */
+  .cy-form, .cy-sponsor__form, .cy-crew-form, .cy-register-form { gap: var(--m-gap); }
+  .cy-form input, .cy-form select, .cy-form textarea, .cy-sponsor__form input, .cy-sponsor__form textarea { min-height: var(--m-control); font-size: var(--m-input); }
+  .cy-sponsor__grid, .cy-crew-form__grid, .cy-register-form__grid { grid-template-columns: 1fr; gap: var(--m-gap); }
+  .cy-sponsor__submit, .cy-crew-form__submit, .cy-register-form__submit { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 639.98px) {
+  *, *::before, *::after { animation: none !important; transition: opacity 200ms ease !important; transform: none !important; }
+}

@@ -49,6 +49,60 @@ html::-webkit-scrollbar-corner {
   }
 }
 
+/* Phones (below 640px): one place for every calm-mobile size.
+   Each design stylesheet reads these tokens inside its own phone block. */
+@media (max-width: 639.98px) {
+  :root {
+    --m-h1: 2rem;
+    --m-h2: 1.5rem;
+    --m-h3: 1.15rem;
+    --m-body: 15px;
+    --m-label: 12px;
+    --m-input: 16px;
+    --m-lh-heading: 1.15;
+    --m-lh-body: 1.6;
+    --m-page: 16px;
+    --m-section: 48px;
+    --m-card: 16px;
+    --m-gap: 12px;
+    --m-control: 46px;
+    --m-nav: 56px;
+    --m-tap: 44px;
+    --m-fade: 200ms;
+  }
+
+  body {
+    font-size: var(--m-body);
+    line-height: var(--m-lh-body);
+  }
+
+  /* Phones use short fades only: no long, looping or delayed motion. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--m-fade) !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--m-fade) !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Collaboration marks are links; keep their tap row at 44px. */
+  .collab-brand,
+  .collab-brand__logos a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m-tap);
+  }
+
+  .route-fallback__ring,
+  .lk__spinner {
+    animation-duration: 0.9s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
 body {
   margin: 0;
   background: #05060a;

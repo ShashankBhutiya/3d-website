@@ -12,14 +12,16 @@ const event = {
 	manifesto: "Every system the world runs on in 2035 starts as a weekend prototype.",
 	coordinates: "22.72° N · 75.86° E",
 	description: "Yugma brings students and working professionals together in Indore for one 36-hour, on-site build sprint. Form a team of up to five, build something real, and demo it before the clock runs out.",
-	/** Date only: the start time is still to be announced. */
+	/** Date only: it starts in the evening, and the exact time is still to be announced. */
 	startISO: "2027-02-12T00:00:00+05:30",
-	/** False while the date is being re-set: hides the countdown and the exact start date from the page and search data. */
-	dateAnnounced: false,
+	/** Last day. The finale starts in the evening of the 12th, so its 36 hours end on the 14th. */
+	endISO: "2027-02-14T00:00:00+05:30",
+	/** Set to false if the date is ever re-set: hides the countdown and the exact start date from the page and search data. */
+	dateAnnounced: true,
 	timeAnnounced: false,
 	durationHours: 36,
-	dateLabel: "February 2027",
-	dateShort: "Feb 2027",
+	dateLabel: "12–14 February 2027",
+	dateShort: "12–14 Feb 2027",
 	location: {
 		hub: "Indore, India",
 		city: "Indore",
@@ -62,16 +64,6 @@ const event = {
 	community: {
 		label: "WhatsApp group",
 		href: "https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c"
-	},
-	/**
-	* Registration runs on a Tally form, opened in a popup over the site.
-	* Paste the form's share link (https://tally.so/r/…) into tallyUrl. While it's empty,
-	* every Register button says registration opens shortly.
-	* "built-in" switches back to the site's own form + /api/register (needs Redis on Vercel).
-	*/
-	registration: {
-		provider: "tally",
-		tallyUrl: "https://tally.so/r/M1REJA"
 	}
 };
 /** Problem statements are not decided yet: every design shows the sealed panel instead. */
@@ -99,13 +91,18 @@ const rounds = [
 		detail: "Shortlisted teams confirm their place, then book their travel to Indore."
 	}
 ];
-`${event.registrationDeadline}`, `${event.registrationDeadline}${rounds[0].when}${rounds[1].when}${rounds[2].when.replace(/^By /, "by ")}${{
-	startLabel: "12 February 2027",
-	startNote: "Evening, tentative",
+/**
+* The finale (confirmed by the organisers, 25 Dec 2026): 12–14 February 2027 (event.dateLabel),
+* starting in the evening of the 12th. The exact reporting time, the venue and the closing programme
+* are still to come. Edit here and the timeline and FAQ follow.
+*/
+const finale = {
+	startLabel: "evening of 12 February",
 	/** TODO(organisers): reporting time is still to be announced. */
-	reporting: "Reporting time TBA",
+	reporting: "Exact reporting time and venue to be announced",
 	endNote: "Results, prize distribution and closing ceremony follow the 36 hours"
-}.startLabel}`;
+};
+`${event.dateLabel}${finale.startLabel}`, `${event.registrationDeadline}`, `${event.registrationDeadline}${rounds[0].when}${rounds[1].when}${rounds[2].when.replace(/^By /, "by ")}${event.dateLabel}${finale.startLabel}`;
 // src/shared/registration/schema.ts
 /**
 * Registration contract shared by the browser (every design) and the
@@ -173,7 +170,12 @@ const TRACK_OPTIONS = tracks.map((t) => ({
 }));
 const ASK_TRACK = TRACK_OPTIONS.length > 0;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const URL_RE = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/\S*)?$/i;
+/** GitHub profile or repository URL. The scheme is optional; the host must be github.com. */
+const GITHUB_URL_RE = /^(https?:\/\/)?(www\.)?github\.com\/[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?(?:\/[A-Za-z0-9._-]+)?\/?$/i;
+/** Any ordinary portfolio link on a real domain (scheme optional). */
+const PORTFOLIO_URL_RE = /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(?::\d{1,5})?(\/\S*)?$/i;
+const isGitHubUrl = (value) => GITHUB_URL_RE.test(value.trim());
+const isPortfolioUrl = (value) => isGitHubUrl(value) || PORTFOLIO_URL_RE.test(value.trim());
 const oneOf = (options, v) => options.some((o) => o.value === v);
 /** Trims strings and coerces types so both sides validate the same shape. */
 function normalizeRegistration(raw) {
@@ -202,7 +204,8 @@ function validateRegistration(input) {
 	if (!oneOf(TEAM_OPTIONS, input.teamStatus)) errors.teamStatus = "Tell us how you're joining.";
 	if (input.teamStatus === "have-team" && input.teamName.length < 2) errors.teamName = "Add your team's name.";
 	if (!oneOf(EXPERIENCE_OPTIONS, input.experience)) errors.experience = "Choose your hackathon experience.";
-	if (input.portfolio && !URL_RE.test(input.portfolio)) errors.portfolio = "Enter a full link, like github.com/you.";
+	if (!input.portfolio) errors.portfolio = "Enter your GitHub or portfolio URL.";
+	else if (!isPortfolioUrl(input.portfolio)) errors.portfolio = "Enter a valid URL, like github.com/you or yourname.dev.";
 	if (!input.acceptCoc) errors.acceptCoc = "Accept the code of conduct to register.";
 	return errors;
 }

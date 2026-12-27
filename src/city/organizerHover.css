@@ -1,0 +1,223 @@
+/* Organizer hover panel. It is portaled to <body>, outside the .cy page root, so it carries
+   its own variables and every rule starts at its own root class. No parent selectors. */
+
+.org-hover__bridge {
+  position: fixed;
+  z-index: 79;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.org-hover__outer {
+  position: fixed;
+  z-index: 80;
+}
+
+.org-hover {
+  --oh-bg: #0b0b24;
+  --oh-cyan: #3ee8f7;
+  --oh-orange: #ff7a3d;
+  --oh-ink: #eaf1ff;
+  --oh-muted: #bfc2e0;
+  --oh-dark: #06071a;
+  --oh-line: rgba(140, 190, 255, 0.32);
+  --oh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --oh-display: "Dela Gothic One", "Arial Black", sans-serif;
+  --oh-mono: "JetBrains Mono", ui-monospace, monospace;
+  --oh-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px;
+  overflow: hidden;
+  color: var(--oh-ink);
+  background: var(--oh-bg);
+  border: 1px solid var(--oh-line);
+  border-top: 2px solid var(--oh-cyan);
+  box-shadow: 0 0 50px -18px rgba(62, 232, 247, 0.65), 0 0 32px -18px rgba(255, 122, 61, 0.7);
+  font-family: var(--oh-body);
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: left;
+  clip-path: polygon(0 8%, 7% 0, 100% 0, 100% 92%, 93% 100%, 0 100%);
+  transform: none;
+}
+
+.org-hover__outer > .org-hover { height: 100%; max-height: 100%; }
+
+.org-hover.is-opening { animation: org-hover-expand 450ms var(--oh-ease) both; }
+.org-hover.is-closing { animation: org-hover-collapse 200ms ease-in both; }
+.org-hover:focus-visible { outline: 2px solid var(--oh-cyan); outline-offset: 4px; }
+
+.org-hover__content { display: contents; }
+
+.org-hover__content.is-opening .org-hover__photo { animation: org-hover-rise 260ms var(--oh-ease) 0ms both; }
+.org-hover__content.is-opening .org-hover__kicker { animation: org-hover-rise 260ms var(--oh-ease) 70ms both; }
+.org-hover__content.is-opening .org-hover__name { animation: org-hover-name 520ms var(--oh-ease) 140ms both; }
+.org-hover__content.is-opening .org-hover__role { animation: org-hover-rise 260ms var(--oh-ease) 210ms both; }
+.org-hover__content.is-opening .org-hover__bio { animation: org-hover-rise 260ms var(--oh-ease) 280ms both; }
+.org-hover__content.is-opening .org-hover__linkedin { animation: org-hover-rise 260ms var(--oh-ease) 350ms both; }
+
+.org-hover__content.is-swapping .org-hover__photo,
+.org-hover__content.is-swapping .org-hover__copy { animation: org-hover-swap 150ms ease both; }
+
+.org-hover__photo {
+  position: relative;
+  width: 150px;
+  height: 188px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #0b0d2a;
+  border: 1px solid var(--oh-orange);
+  box-shadow: 0 0 26px -12px var(--oh-orange);
+  clip-path: polygon(0 8%, 10% 0, 100% 0, 100% 92%, 90% 100%, 0 100%);
+}
+
+.org-hover__photo::after {
+  content: "";
+  position: absolute;
+  inset: -20% 0 auto;
+  height: 2px;
+  background: var(--oh-cyan);
+  box-shadow: 0 0 12px 2px var(--oh-cyan);
+  opacity: 0;
+}
+
+.org-hover__content.is-opening .org-hover__photo::after { animation: org-hover-scan 650ms ease-out 120ms both; }
+.org-hover__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.org-hover__mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--oh-display);
+  font-size: 48px;
+  color: var(--oh-cyan);
+}
+
+.org-hover__copy { min-width: 0; align-self: center; }
+
+.org-hover__kicker {
+  margin: 0;
+  font-family: var(--oh-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oh-cyan);
+}
+
+.org-hover__name {
+  margin: 7px 0 0;
+  font-family: var(--oh-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--oh-ink);
+  text-shadow: -2px 0 var(--oh-cyan), 2px 0 var(--oh-orange);
+}
+
+.org-hover__role {
+  margin: 8px 0 0;
+  color: var(--oh-orange);
+  font-family: var(--oh-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.org-hover__bio {
+  margin: 12px 0 0;
+  padding: 2px 0 2px 12px;
+  color: var(--oh-muted);
+  font-family: var(--oh-body);
+  font-size: 14px;
+  line-height: 1.45;
+  border-left: 3px solid var(--oh-orange);
+}
+
+.org-hover__linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 12px;
+  padding: 0;
+  color: var(--oh-dark);
+  background: var(--oh-cyan);
+  border: 0;
+  font-family: var(--oh-mono);
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: polygon(8% 0, 100% 0, 100% 82%, 94% 100%, 0 100%, 0 18%);
+  transition: box-shadow 0.3s var(--oh-ease), transform 0.3s var(--oh-ease);
+}
+
+.org-hover__linkedin:hover,
+.org-hover__linkedin:focus-visible {
+  color: var(--oh-dark);
+  box-shadow: 0 0 30px rgba(62, 232, 247, 0.55);
+  transform: translateY(-2px);
+}
+
+.org-hover__linkedin:focus-visible { outline: 2px solid var(--oh-orange); outline-offset: 3px; }
+.org-hover__linkedin svg { width: 20px; height: 20px; flex: 0 0 auto; fill: currentColor; }
+
+@keyframes org-hover-expand {
+  from { opacity: 0; transform: scaleX(0.08) scaleY(0.02); clip-path: inset(49% 0 49% 0); }
+  to { opacity: 1; transform: scale(1); clip-path: polygon(0 8%, 7% 0, 100% 0, 100% 92%, 93% 100%, 0 100%); }
+}
+
+@keyframes org-hover-collapse {
+  from { opacity: 1; transform: scale(1); clip-path: polygon(0 8%, 7% 0, 100% 0, 100% 92%, 93% 100%, 0 100%); }
+  to { opacity: 0; transform: scaleX(0.08) scaleY(0.02); clip-path: inset(49% 0 49% 0); }
+}
+
+@keyframes org-hover-swap {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes org-hover-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Rises in, then one short glitch pass on the name. */
+@keyframes org-hover-name {
+  0% { opacity: 0; transform: translateY(12px); }
+  42% { opacity: 1; transform: translateY(0); }
+  55% { transform: translate(-3px, 1px); }
+  66% { transform: translate(3px, -1px); }
+  77% { transform: translate(-2px, 0); }
+  88% { transform: translate(2px, 0); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+
+@keyframes org-hover-scan {
+  from { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translateY(270px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .org-hover,
+  .org-hover__content.is-swapping .org-hover__photo,
+  .org-hover__content.is-swapping .org-hover__copy,
+  .org-hover__content.is-opening .org-hover__photo,
+  .org-hover__content.is-opening .org-hover__kicker,
+  .org-hover__content.is-opening .org-hover__name,
+  .org-hover__content.is-opening .org-hover__role,
+  .org-hover__content.is-opening .org-hover__bio,
+  .org-hover__content.is-opening .org-hover__linkedin,
+  .org-hover__content.is-opening .org-hover__photo::after {
+    animation: none;
+  }
+}

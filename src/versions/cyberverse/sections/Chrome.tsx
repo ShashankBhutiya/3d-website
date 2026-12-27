@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { event, navLinks } from "../../../shared/content/event";
 import { useBodyLock, useScrolled } from "../../../shared/hooks";
 import { scrollToId } from "../../../shared/components/utils";
-import { startRegistration } from "../../../shared/registration/tally";
+import { startRegistration } from "../../../shared/registration/start";
+import { Button } from "../../../shared/ui/Button";
 import { CV_SECTIONS } from "../scene/CyberScene";
 
 const SECTION_LABELS: Record<string, string> = {
@@ -37,6 +39,22 @@ export function CvNav({ active }: { active: string }) {
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled(40);
   useBodyLock(open);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 861px)");
+    const onWiden = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onWiden);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onWiden);
+    };
+  }, [open]);
   const go = (id: string) => {
     setOpen(false);
     scrollToId(id);
@@ -74,9 +92,9 @@ export function CvNav({ active }: { active: string }) {
           </a>
         ))}
       </nav>
-      <button type="button" className="cv-btn cv-btn--primary cv-nav__cta" onClick={register}>
+      <Button variant="primary" size="sm" className="cv-nav__cta" onClick={register}>
         Register
-      </button>
+      </Button>
       <button
         type="button"
         className="cv-nav__burger"
@@ -88,27 +106,36 @@ export function CvNav({ active }: { active: string }) {
         <span />
         <span />
       </button>
-      <div className="cv-menu" id="cv-mobile-menu" hidden={!open}>
-        <ul>
-          {navLinks.map((l, i) => (
-            <li key={l.id}>
-              <a
-                href={`#${l.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  go(l.id);
-                }}
-              >
-                <span className="cv-mono">0{i + 1}</span>
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <button type="button" className="cv-btn cv-btn--primary cv-btn--block" onClick={register}>
-          Register for {event.name}
-        </button>
-      </div>
+      {open &&
+        createPortal(
+          <>
+            <div className="cv-menu-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
+            <div className="cv-menu" id="cv-mobile-menu" role="dialog" aria-label="Site menu">
+              <ul>
+                {navLinks.map((l, i) => (
+                  <li key={l.id}>
+                    <a
+                      href={`#${l.id}`}
+                      className={active === l.id ? "is-active" : undefined}
+                      aria-current={active === l.id ? "true" : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        go(l.id);
+                      }}
+                    >
+                      <span className="cv-mono">0{i + 1}</span>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <Button variant="primary" block onClick={register}>
+                Register for {event.name}
+              </Button>
+            </div>
+          </>,
+          document.body,
+        )}
     </header>
   );
 }

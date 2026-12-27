@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
 import { event } from "../../shared/content/event";
 import { goTo } from "../../shared/scroll";
-import { startRegistration } from "../../shared/registration/tally";
-import { Arrow, Wordmark } from "./Chrome";
+import { startRegistration } from "../../shared/registration/start";
+import { Wordmark } from "./Chrome";
+import { Button } from "../../shared/ui/Button";
 
 /** In-page jump that keeps the URL shareable and moves focus for keyboard users. */
 export function Jump({ to, className, children }: { to: string; className?: string; children: ReactNode }) {
@@ -45,9 +46,9 @@ export function PageBar({ links }: { links: { to: string; label: string }[] }) {
       <Link to="/" className="cy-rules-bar__back">
         <span aria-hidden>←</span> The city
       </Link>
-      <button type="button" className="cy-btn cy-btn--warm cy-rules-bar__cta" onClick={register}>
-        Register <Arrow />
-      </button>
+      <Button variant="primary" size="sm" className="cy-rules-bar__cta" onClick={register}>
+        Register
+      </Button>
     </header>
   );
 }

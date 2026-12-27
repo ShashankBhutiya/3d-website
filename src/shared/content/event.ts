@@ -99,13 +99,6 @@ export const event = {
    * details; an empty href hides it.
    */
   community: { label: "WhatsApp group", href: "https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c" as string },
-  /**
-   * Registration runs on a Tally form, opened in a popup over the site.
-   * Paste the form's share link (https://tally.so/r/…) into tallyUrl. While it's empty,
-   * every Register button says registration opens shortly.
-   * "built-in" switches back to the site's own form + /api/register (needs Redis on Vercel).
-   */
-  registration: { provider: "tally" as "tally" | "built-in", tallyUrl: "https://tally.so/r/M1REJA" as string },
 } as const;
 
 /** Headline numbers, all confirmed. `display` overrides the counted figure where a number can't count up. */
@@ -217,12 +210,10 @@ export const sponsorship = {
  * Travel together (/travel). Confirmed by the organisers (28 Nov 2026): Yugma connects participants
  * travelling from the same city so they can plan the trip as a group. That is the whole offer:
  * no booking, travel money, stay or pickup. Copy drafted by Claude (28 Nov 2026).
- * Sign-ups go through a separate Tally form: paste its share link (https://tally.so/r/…) into
- * tallyUrl. While it's empty, the page says the form opens shortly and offers email instead.
+ * Sign-ups go by email for now: the page says the form opens shortly and offers a pre-filled email.
  */
 export const travel = {
   path: "/travel",
-  tallyUrl: "" as string,
   /** A possible group bonus is undecided (28 Nov 2026). Fill this in to show one line on the page. */
   groupNote: "" as string,
   updated: { iso: "2026-11-28", label: "28 November 2026" },
@@ -261,7 +252,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Can I volunteer or join the organising team?",
-    a: "Yes, in two ways. Join the Core Managing Committee (Marketing, Outreach, Partnerships, Event Management), where selected roles get a performance-based stipend, or volunteer (Promotions, Registration, Event Support) and get a certificate. Apply at yugmahack.xyz/join.",
+    a: "Yes, in two ways. Join the Core Managing Committee (Marketing, Outreach, Partnerships, Event Management), where selected roles get a performance-based stipend of ₹5,000 to ₹15,000, or volunteer (Promotions, Registration, Event Support) and get a certificate. Apply at yugmahack.xyz/join.",
   },
   {
     q: "How can my company sponsor Yugma?",

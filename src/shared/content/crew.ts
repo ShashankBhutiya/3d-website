@@ -8,8 +8,9 @@
  * Confirmed by the organisers (29 Nov 2026): two separate ways in. Core team members are paid
  * a stipend and the role is a lot of work; volunteers get a certificate.
  * Everything else was drafted by Claude and approved as written by the organisers (29 Nov 2026):
- * the teams, the commitment wording, the process, the eligibility line and the FAQ. No stipend
- * amount, meals, swag or letters of recommendation are promised until the organisers confirm them.
+ * the teams, the commitment wording, the process, the eligibility line and the FAQ. Stipend range
+ * confirmed by the organisers (27 Dec 2026): ₹5,000 to ₹15,000, performance-based, selected roles
+ * only. No meals, swag or letters of recommendation are promised until the organisers confirm them.
  */
 import { event } from "./event";
 
@@ -40,8 +41,8 @@ export const crew = {
     {
       id: "core",
       name: "Core Managing Committee",
-      reward: "Performance-based stipend for selected roles",
-      summary: "Own a part of the event, working directly with the organisers. The stipend is performance-based and goes only to selected roles, not to every member.",
+      reward: "Performance-based stipend of ₹5,000 to ₹15,000 for selected roles",
+      summary: "Own a part of the event, working directly with the organisers. Selected roles get a performance-based stipend of ₹5,000 to ₹15,000. It goes only to selected roles, not to every member.",
       commitment: [
         "Several hours every week from now until the event, with more in the final weeks",
         "Mostly remote planning, then on-site in Indore for the finale",
@@ -52,7 +53,7 @@ export const crew = {
         "Direct work with the organisers",
         "Professional networking",
         "Ownership of real event operations",
-        "Performance-based stipend for selected roles",
+        "Performance-based stipend of ₹5,000 to ₹15,000 for selected roles",
       ],
       teams: [
         { id: "marketing", title: "Marketing", body: "Posts, campaigns and the story people see before they register." },
@@ -83,7 +84,7 @@ export const crew = {
   ] as CrewPath[],
   /** Side-by-side comparison, for the page and for answer engines. */
   compare: [
-    { label: "What you get", core: "Leadership experience, networking and, for selected roles, a performance-based stipend", volunteer: "Certificate, event experience, networking" },
+    { label: "What you get", core: "Leadership experience, networking and, for selected roles, a performance-based stipend of ₹5,000 to ₹15,000", volunteer: "Certificate, event experience, networking" },
     { label: "Teams", core: "Marketing, Outreach, Partnerships, Event Management", volunteer: "Promotions, Registration, Event Support" },
     { label: "Time", core: "A lot: several hours a week, then the finale", volunteer: "Your shifts and tasks" },
     { label: "Where", core: "Remote, then on-site in Indore", volunteer: "On-site in Indore" },
@@ -101,7 +102,7 @@ export const crew = {
     },
     {
       q: "Is the Yugma core committee paid?",
-      a: "Selected roles get a performance-based stipend. It is not guaranteed for every member, and the amount is not announced yet.",
+      a: "Selected roles get a performance-based stipend of ₹5,000 to ₹15,000. It is not guaranteed for every member.",
     },
     { q: "What do Yugma volunteers get?", a: "Volunteers get a certificate, event experience and the chance to network with builders and mentors." },
     { q: "Can I volunteer and compete at the same time?", a: "No. Committee members and volunteers can't also compete in Yugma." },

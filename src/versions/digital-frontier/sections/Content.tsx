@@ -2,6 +2,8 @@ import { useState } from "react";
 import { event, faqs, judges, partners, schedule, sealed, stats, tracks } from "../../../shared/content/event";
 import { initials } from "../../../shared/components/utils";
 import { Cipher, Redacted, SealStamp } from "../../../shared/components/Sealed";
+import { Button } from "../../../shared/ui/Button";
+import { useIsPhone } from "../../../shared/hooks";
 
 /** A sealed plaque in the colonnade: what's kept back, and why. */
 function DfSealed({ label, body, bars = [86, 62, 74] }: { label: string; body?: string; bars?: number[] }) {
@@ -245,9 +247,9 @@ export function DfPartners() {
           <Head id="df-partners-title" label="Partners" title="Under wraps" intro={sealed.partners.body} align="center" />
           <div className="df-partners-sealed">
             <SealStamp p="df" />
-            <a className="df-btn df-btn--outline" href={`mailto:${event.contactEmail}?subject=${encodeURIComponent(`Partnering with ${event.name}`)}`}>
+            <Button href={`mailto:${event.contactEmail}?subject=${encodeURIComponent(`Partnering with ${event.name}`)}`} variant="secondary">
               {sealed.partners.cta}
-            </a>
+            </Button>
           </div>
         </div>
       </section>
@@ -275,7 +277,8 @@ export function DfPartners() {
 }
 
 export function DfFaq() {
-  const [open, setOpen] = useState<number | null>(0);
+  const phone = useIsPhone();
+  const [open, setOpen] = useState<number | null>(phone ? null : 0);
   return (
     <section id="faq" className="df-section" data-scrim="0.68" aria-labelledby="df-faq-title">
       <div className="df-container df-faq">

@@ -17,6 +17,7 @@ import { Judges, Sponsors } from "./sections/People";
 import { Faq, Schedule } from "./sections/Info";
 import { Register } from "./sections/Register";
 import "./site.css";
+import "../mobile.css";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Martian+Mono:wdth,wght@75..112.5,300..600&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap";

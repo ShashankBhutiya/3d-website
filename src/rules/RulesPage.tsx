@@ -4,10 +4,12 @@ import { event } from "../shared/content/event";
 import { conduct, conductSections, guidelines, rulesUpdated, type Rule } from "../shared/content/rules";
 import { useFontStylesheet } from "../shared/hooks";
 import { goTo } from "../shared/scroll";
-import { startRegistration } from "../shared/registration/tally";
+import { startRegistration } from "../shared/registration/start";
 import { Arrow, Footer, SkylineFallback, Wordmark } from "../city/sections/Chrome";
+import { Button } from "../shared/ui/Button";
 import "../city/city.css";
 import "./rules.css";
+import "../mobile.css";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap";
@@ -96,9 +98,9 @@ export default function RulesPage() {
         <Link to="/" className="cy-rules-bar__back">
           <span aria-hidden>←</span> The city
         </Link>
-        <button type="button" className="cy-btn cy-btn--warm cy-rules-bar__cta" onClick={register}>
-          Register <Arrow />
-        </button>
+        <Button variant="primary" size="sm" className="cy-rules-bar__cta" onClick={register}>
+          Register
+        </Button>
       </header>
 
       <main>
@@ -267,9 +269,9 @@ export default function RulesPage() {
               <p>
                 By registering for {event.name}, you agree to these guidelines and this code of conduct.
               </p>
-              <button type="button" className="cy-btn cy-btn--warm cy-btn--lg" onClick={register}>
-                Register for {event.name} <Arrow />
-              </button>
+              <Button variant="primary" onClick={register}>
+                Register for {event.name}
+              </Button>
             </div>
           </div>
         </div>

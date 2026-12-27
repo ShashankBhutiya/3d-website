@@ -1,34 +1,28 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { event, travel } from "../shared/content/event";
 import { travelPage } from "../shared/content/site";
-import { useFontStylesheet } from "../shared/hooks";
+import { useFontStylesheet, useIsPhone } from "../shared/hooks";
+import { MobileAccordion } from "../shared/components/MobileAccordion";
 import { goTo } from "../shared/scroll";
-import { startRegistration, tallyIdFrom } from "../shared/registration/tally";
-import { Arrow, Footer, SkylineFallback, Wordmark } from "../city/sections/Chrome";
+import { startRegistration } from "../shared/registration/start";
+import { Footer, SkylineFallback, Wordmark } from "../city/sections/Chrome";
+import { Button } from "../shared/ui/Button";
 import "../city/city.css";
 import "../rules/rules.css";
 import "./travel.css";
+import "../mobile.css";
 
 /*
  * /travel — "Travel together". Yugma's only travel offer: put participants from the same city in
- * touch so they can plan the trip as a group. Sign-ups go through a separate Tally form, embedded
- * inline (travel.tallyUrl). Until that link exists, the page offers email instead.
+ * touch so they can plan the trip as a group. Sign-ups go by email for now: the page says the form
+ * opens shortly and offers a pre-filled email.
  */
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap";
 
-const TALLY_EMBED_JS = "https://tally.so/widgets/embed.js";
-const FORM_ID = tallyIdFrom(travel.tallyUrl);
-
 const pad = (n: number) => String(n).padStart(2, "0");
-
-declare global {
-  interface Window {
-    Tally?: { loadEmbeds: () => void };
-  }
-}
 
 /** In-page jump that keeps the URL shareable. */
 function Jump({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) {
@@ -94,74 +88,6 @@ function RouteMap() {
 
 /* ---------- Sign-up ------------------------------------------------------------------------- */
 
-/** The travel Tally form, inline. Tally's embed script sizes it to its content; without it, a fixed height. */
-function TravelForm({ id }: { id: string }) {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    const load = () => {
-      if (window.Tally) window.Tally.loadEmbeds();
-      else if (frame.current && !frame.current.src) frame.current.src = frame.current.dataset.tallySrc ?? "";
-    };
-    if (window.Tally) {
-      load();
-      return;
-    }
-    let script = document.querySelector<HTMLScriptElement>(`script[src="${TALLY_EMBED_JS}"]`);
-    if (!script) {
-      script = document.createElement("script");
-      script.src = TALLY_EMBED_JS;
-      script.async = true;
-      document.body.appendChild(script);
-    }
-    script.addEventListener("load", load);
-    script.addEventListener("error", load);
-    // If the script never answers, show the form anyway.
-    const t = window.setTimeout(load, 4000);
-    return () => {
-      script.removeEventListener("load", load);
-      script.removeEventListener("error", load);
-      window.clearTimeout(t);
-    };
-  }, []);
-
-  useEffect(() => {
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin !== "https://tally.so" || typeof e.data !== "string" || !e.data.includes("Tally.FormSubmitted")) return;
-      if (frame.current && e.source === frame.current.contentWindow) setDone(true);
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, []);
-
-  return (
-    <div className="cy-travel-form">
-      {done && (
-        <p className="cy-travel-form__done" role="status">
-          You're signed up. We'll introduce you to others travelling from your city.
-        </p>
-      )}
-      <div className="cy-travel-form__card">
-        <iframe
-          ref={frame}
-          data-tally-src={`https://tally.so/embed/${id}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
-          loading="lazy"
-          width="100%"
-          height="560"
-          title={`${event.name} travel together sign-up form`}
-        />
-      </div>
-      <p className="cy-travel-form__alt">
-        Trouble with the form?{" "}
-        <a href={`https://tally.so/r/${id}`} target="_blank" rel="noopener noreferrer">
-          Open it in a new tab
-        </a>
-      </p>
-    </div>
-  );
-}
-
 const MAIL_HREF = `mailto:${event.contactEmail}?subject=${encodeURIComponent(`${event.name}: travel together`)}&body=${encodeURIComponent(
   [
     "Hi Yugma team,",
@@ -186,9 +112,9 @@ function FormSoon() {
         The sign-up form isn't open yet. Until it is, email us your name, the city you're travelling from and a phone number, and we'll add you to
         your city's list.
       </p>
-      <a className="cy-btn cy-btn--cool cy-btn--lg" href={MAIL_HREF}>
-        Email us your city <Arrow />
-      </a>
+      <Button href={MAIL_HREF} variant="primary">
+        Email us your city
+      </Button>
       <p className="cy-travel-soon__fine">
         Opens your email app, addressed to <a href={`mailto:${event.contactEmail}`}>{event.contactEmail}</a>.
       </p>
@@ -198,6 +124,7 @@ function FormSoon() {
 
 export default function TravelPage() {
   useFontStylesheet(FONTS);
+  const phone = useIsPhone();
   const navigate = useNavigate();
   const register = () => startRegistration(() => navigate("/#register"));
 
@@ -218,9 +145,9 @@ export default function TravelPage() {
         <Link to="/" className="cy-rules-bar__back">
           <span aria-hidden>←</span> The city
         </Link>
-        <button type="button" className="cy-btn cy-btn--warm cy-rules-bar__cta" onClick={register}>
-          Register <Arrow />
-        </button>
+        <Button variant="primary" size="sm" className="cy-rules-bar__cta" onClick={register}>
+          Register
+        </Button>
       </header>
 
       <main>
@@ -239,9 +166,16 @@ export default function TravelPage() {
               </h1>
               <p className="cy-lead">{travel.lead}</p>
               <div className="cy-travel-hero__actions">
-                <Jump to="signup" className="cy-btn cy-btn--cool cy-btn--lg">
-                  Find your travel group <Arrow />
-                </Jump>
+                <Button
+                  href="#signup"
+                  variant="primary"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goTo("signup");
+                  }}
+                >
+                  Find your travel group
+                </Button>
               </div>
               <p className="cy-label cy-rules-hero__meta">
                 For builders travelling to {event.location.city} · {event.dateLabel}
@@ -273,7 +207,7 @@ export default function TravelPage() {
               </ol>
               {travel.groupNote && <p className="cy-travel-bonus">{travel.groupNote}</p>}
             </div>
-            {FORM_ID ? <TravelForm id={FORM_ID} /> : <FormSoon />}
+            <FormSoon />
           </div>
         </section>
 
@@ -283,19 +217,23 @@ export default function TravelPage() {
             <h2 id="cy-travel-know-title" className="cy-h2">
               What we do, and don't
             </h2>
-            <ul className="cy-travel-facts">
-              {travel.facts.map((f) => (
-                <li key={f.title}>
-                  <h3>{f.title}</h3>
-                  <p>{f.body}</p>
-                </li>
-              ))}
-            </ul>
+            {phone ? (
+              <MobileAccordion items={travel.facts.map((f) => ({ q: f.title, a: f.body }))} idPrefix="travel-facts" />
+            ) : (
+              <ul className="cy-travel-facts">
+                {travel.facts.map((f) => (
+                  <li key={f.title}>
+                    <h3>{f.title}</h3>
+                    <p>{f.body}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="cy-rules-end">
               <p>Not registered yet? Registration closes on {event.registrationDeadline}.</p>
-              <button type="button" className="cy-btn cy-btn--warm cy-btn--lg" onClick={register}>
-                Register for {event.name} <Arrow />
-              </button>
+              <Button variant="primary" onClick={register}>
+                Register for {event.name}
+              </Button>
             </div>
           </div>
         </section>

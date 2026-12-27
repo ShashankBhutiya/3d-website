@@ -11,3 +11,14 @@
 .cy-sponsor-page .cy-sponsor {
   padding-bottom: 0;
 }
+
+/* Phones (below 640px) — no skyline backdrop; the form sits under the 56px bar. */
+@media (max-width: 639.98px) {
+  .cy-sponsor-page .cy-rules-hero__sky {
+    display: none;
+  }
+  .cy-sponsor-page .cy-sponsor {
+    padding-top: calc(var(--m-nav) + 24px);
+  }
+}
+

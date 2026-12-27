@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { event, faqs, schedule, sealed } from "../../shared/content/event";
+import { useIsPhone } from "../../shared/hooks";
 import { Cipher, Redacted, SealStamp } from "../../shared/components/Sealed";
 
 /* ------------------------------------------------------------------ */
@@ -85,7 +86,8 @@ export function Schedule() {
 /* 10 · FAQ                                                             */
 /* ------------------------------------------------------------------ */
 export function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
+  const phone = useIsPhone();
+  const [open, setOpen] = useState<number | null>(phone ? null : 0);
   return (
     <section id="faq" className="mx-section mx-faq" data-scene="off" aria-labelledby="mx-faq-title">
       <div className="mx-wrap mx-hemi">
