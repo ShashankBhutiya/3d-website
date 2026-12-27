@@ -29,10 +29,11 @@ function allowed(req) {
 }
 
 async function sheetRows() {
+  const reportKey = process.env.SHARED_REPORT_KEY || process.env.SHEET_REPORT_KEY || "";
   const response = await fetch(sheetUrl(), {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ form: "PartnerReport", key: process.env.SHARED_REPORT_KEY }),
+    body: JSON.stringify({ form: "PartnerReport", key: reportKey }),
     signal: AbortSignal.timeout(30_000),
   });
   const result = await response.json().catch(() => ({}));
