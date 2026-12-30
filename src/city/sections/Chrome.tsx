@@ -237,6 +237,7 @@ export function Footer() {
           <div>
             <span className="cy-label">Contact</span>
             <a href={`mailto:${event.contactEmail}`}>{event.contactEmail}</a>
+            {event.altContactEmail && <a href={`mailto:${event.altContactEmail}`}>{event.altContactEmail}</a>}
             {business.phone && <a href={phoneHref()}>{business.phone}</a>}
             {event.community.href && (
               <a href={event.community.href} target="_blank" rel="noopener noreferrer">

@@ -47,6 +47,8 @@ const event = {
 	registrationDeadline: "15 January 2027",
 	registrationDeadlineISO: "2027-01-15T23:59:59+05:30",
 	contactEmail: "core@yugmahack.xyz",
+	/** Second address, listed beside contactEmail wherever contact details are shown (from the organisers, 30 Dec 2026). An empty string hides it. */
+	altContactEmail: "shashank@skillfulglobal.com",
 	/**
 	* The company organising Yugma (confirmed by the organisers, 28 Nov 2026). Registrations and
 	* payments go to this company's account, so legalName must match the registered company name.

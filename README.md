@@ -117,6 +117,7 @@ Community partners who send people to register are listed in the site's partner 
 ## Contact
 
 - **Email:** [core@yugmahack.xyz](mailto:core@yugmahack.xyz)
+- **Alternative email:** [shashank@skillfulglobal.com](mailto:shashank@skillfulglobal.com)
 - **Phone:** [+91 70001 71007](tel:+917000171007)
 - **WhatsApp:** [Join the Yugma community group](https://chat.whatsapp.com/KY5R7yE8KBNL6w9znNcm9c)
 - **Website:** [www.yugmahack.xyz](https://www.yugmahack.xyz)

@@ -370,6 +370,7 @@ export const phoneHref = (phone = business.phone) => `tel:${phone.replace(/[^\d+
 export const contactDetails = (): { label: string; value: string; href?: string; missing?: boolean }[] => [
   { label: "Organiser", value: org },
   { label: "Email", value: event.contactEmail, href: `mailto:${event.contactEmail}` },
+  ...(event.altContactEmail ? [{ label: "Alternative email", value: event.altContactEmail, href: `mailto:${event.altContactEmail}` }] : []),
   business.phone ? { label: "Phone", value: business.phone, href: phoneHref() } : { label: "Phone", value: "To be added", missing: true },
   ...(business.address ? [{ label: "Registered office", value: business.address }] : []),
 ];
